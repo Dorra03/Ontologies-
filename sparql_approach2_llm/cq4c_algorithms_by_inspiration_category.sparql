@@ -1,0 +1,30 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# EXTRA (not one of the original CQ1-9): List all metaheuristic algorithms
+# grouped by inspiration category, with a count per category.
+# `mh:hasInspirationType` is a direct, single-hop assertion here (unlike
+# Approach 1/3's leaf-typed classes), so no `rdfs:subClassOf*` roll-up is
+# needed to group correctly.
+# NOTE: only 2 of the 5 schema categories (BiologicallyInspired,
+# PhysicallyInspired) are ever actually used -- ChemicallyInspired,
+# NatureInspired and NonNatureInspired have zero members. Several algorithms
+# (HS, TS, VNS, ILS) have NO `hasInspirationType` at all and so appear in
+# neither group -- add an `?mh a mh:MetaheuristicAlgorithm . MINUS { ?mh
+# mh:hasInspirationType ?anyCategory }` block if you want to surface those
+# uncategorised algorithms explicitly.
+#
+# TO FILTER TO A SINGLE CATEGORY: uncomment the FILTER line near the bottom,
+# e.g. `FILTER(?category = mh:PhysicallyInspired)`.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?category (COUNT(DISTINCT ?mh) AS ?count)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?mh), "#"); separator=", ") AS ?algorithms)
+WHERE {
+  ?mh mh:hasInspirationType ?category .
+
+  # FILTER(?category = mh:BiologicallyInspired)
+}
+GROUP BY ?category
+ORDER BY DESC(?count)

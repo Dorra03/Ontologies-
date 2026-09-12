@@ -1,0 +1,36 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ9: Given problem domain, constraints, and real-time requirements, which
+# algorithms are recommended?
+# NOT SUPPORTED AS POSED: this ontology models NO domain, constraint, or
+# real-time facts on any problem individual (TSP_Instance1 has only
+# `hasSolutionRequirement`). The only recommendation axis is
+# approximate-vs-exact solution requirement, and it is only derivable via the
+# SWRL rules R1/R2 -- plain SPARQL/RDFS entailment cannot produce
+# `recommendsAlgorithm` triples because the rules combine a datatype-property
+# value on ?problem with a class assertion on a DIFFERENT individual (?a) to
+# assert a brand-new relation between the two. The query below emulates R1/R2
+# in SPARQL as a substitute for a SWRL-capable reasoner (VALUES is used as a
+# lookup table rather than UNION+FILTER: a FILTER inside one UNION branch
+# cannot safely reference a variable -- ?solutionRequirement -- that is only
+# bound by a pattern OUTSIDE that branch, since each branch is evaluated on
+# its own before the join; VALUES avoids that pitfall). The outer
+# `?problem a metaheuristicOntology:problem` pattern ALSO needs the RDFS
+# subclass reasoning from CQ1 (TSP_Instance1 is only typed
+# `optimization_problems`), so this query returns EMPTY on the raw graph and
+# only starts returning rows once RDFS-level entailment is layered under the
+# still-separately-required rule emulation.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?problem ?solutionRequirement ?recommendedAlgorithm
+WHERE {
+  ?problem a metaheuristicOntology:problem ;
+           metaheuristicOntology:hasSolutionRequirement ?solutionRequirement .
+  VALUES (?solutionRequirement ?targetAlgorithmClass) {
+    ("approximate" metaheuristicOntology:ApproximateAlgorithm)
+    ("exact" metaheuristicOntology:ExactAlgorithm)
+  }
+  ?recommendedAlgorithm a ?targetAlgorithmClass .
+}

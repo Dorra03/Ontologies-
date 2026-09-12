@@ -1,0 +1,25 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ4a: Given a MH algorithm (e.g. PSO), what is its category based on source
+# of inspiration?
+# CAUTION: `praticle_swarm_optimization` (PSO, note the ontology's own typo)
+# is only typed `swarm_based` -- it is MISSING the `population_based_search`
+# type that every other swarm-based algorithm carries. This is a data bug,
+# not something any amount of reasoning can repair (no axiom links
+# swarm_based to population_based_search).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?mh ?inspirationCategory
+WHERE {
+  VALUES ?mh { metaheuristicOntology:praticle_swarm_optimization }
+  ?mh a ?leaf .
+  ?leaf rdfs:subClassOf* ?inspirationCategory .
+  FILTER(?inspirationCategory IN (
+    metaheuristicOntology:evolution_based, metaheuristicOntology:human_based,
+    metaheuristicOntology:mathematics_based, metaheuristicOntology:miscellaneous,
+    metaheuristicOntology:music_based, metaheuristicOntology:physical_law,
+    metaheuristicOntology:swarm_based
+  ))
+}

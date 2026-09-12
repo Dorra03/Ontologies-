@@ -1,0 +1,23 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# DESCRIBE the same real-world concept -- a GA+PSO hybrid metaheuristic --
+# across all three approaches, to see directly how much (or little) each
+# ontology actually says about it. Same target concept, same query shape;
+# only the individual's local name differs (GA-PSO_hybrid here and in
+# Approach 3, GA_PSO_Hybrid in Approach 2, since that individual was added
+# independently in each ontology using each one's own naming convention).
+#
+# EXPECTED / VERIFIED RESULT: 2 triples (rdf:type NamedIndividual,
+# rdf:type MH+MH). No hybridization strategy, no components, no coupling
+# level, no comment -- this individual is barely more than a name here.
+#
+# Contrast: Approach 2 -> 13 triples (label, comment, combines x2,
+#           hybridizationStrategy, hasSearchBehavior, hasSolutionType,
+#           hasInspirationType, 3 capability scores, memoryRequirement).
+#           Approach 3 -> 11 triples (comment, hasHybridComponent x2,
+#           hasHybridizationType x3, hasIntegrationStrategy,
+#           hasCouplingLevel, hasAlgorithmicDiversity).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+DESCRIBE metaheuristicOntology:GA-PSO_hybrid

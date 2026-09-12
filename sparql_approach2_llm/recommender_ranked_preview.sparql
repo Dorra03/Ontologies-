@@ -1,0 +1,39 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# Companion to recommender_construct.sparql in this folder: same scoring
+# logic as a plain ranked SELECT for human inspection. See that file's
+# header for the schema adaptations (no hasSolutionRequirement data,
+# direct hasSearchBehavior, language-tagged memoryRequirement values).
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?problem ?algorithm ?score
+       (IF(BOUND(?actualBehavior) && ?actualBehavior = ?preferredBehavior, "yes", "no") AS ?matchedSearchBehavior)
+       (IF(BOUND(?memVal) && (
+             (BOUND(?hasHard) && (STR(?memVal) = "medium" || STR(?memVal) = "high")) ||
+             (!BOUND(?hasHard) && STR(?memVal) = "low")
+           ), "yes", "no") AS ?matchedMemoryFit)
+WHERE {
+  ?problem a mh:ProblemCharacteristic .
+  ?algorithm a ?leaf .
+  ?leaf rdfs:subClassOf* mh:MetaheuristicAlgorithm .
+
+  OPTIONAL { ?problem mh:hasRealTimeRequirement ?rtValue }
+  BIND(IF(BOUND(?rtValue) && ?rtValue = mh:YesRealTime, mh:TrajectoryBased, mh:PopulationBased) AS ?preferredBehavior)
+  OPTIONAL { ?algorithm mh:hasSearchBehavior ?actualBehavior }
+
+  OPTIONAL { ?problem mh:hasConstraintType mh:HardConstraint . BIND(true AS ?hasHard) }
+  OPTIONAL { ?algorithm mh:memoryRequirement ?memVal }
+
+  BIND(
+    1
+    + IF(BOUND(?actualBehavior) && ?actualBehavior = ?preferredBehavior, 1, 0)
+    + IF(BOUND(?memVal) && (
+          (BOUND(?hasHard) && (STR(?memVal) = "medium" || STR(?memVal) = "high")) ||
+          (!BOUND(?hasHard) && STR(?memVal) = "low")
+        ), 1, 0)
+    AS ?score
+  )
+}
+ORDER BY ?problem DESC(?score) ?algorithm

@@ -1,0 +1,24 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# Ported VERBATIM from sparql_approach3_hybrid/hybrid_component_popularity.sparql
+# for cross-approach comparison. Same situation as
+# hybrid_shared_component_relations.sparql in this folder: `hasHybridComponent`
+# is never asserted in this file, so this returns EMPTY -- there is no data
+# to count. Compare directly against Approach 3's version, which returns 7
+# real hasHybridizationCount facts (genetic_algorithm=4,
+# praticle_swarm_optimization=3, simulated_annealing=2, tabu_search=2, ...)
+# from the identical query.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+CONSTRUCT {
+  ?component metaheuristicOntology:hasHybridizationCount ?count .
+}
+WHERE {
+  {
+    SELECT ?component (COUNT(DISTINCT ?hybrid) AS ?count) WHERE {
+      ?hybrid metaheuristicOntology:hasHybridComponent ?component .
+    }
+    GROUP BY ?component
+  }
+}

@@ -1,0 +1,24 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# Adapted from sparql_approach3_hybrid/hybrid_component_popularity.sparql.
+# Adjustment: `mh:combines` instead of `hasHybridComponent`. Produces 3
+# hasHybridizationCount facts: GA=3 (used by all 3 hybrids in this
+# ontology), PSO=1, SA=1, TS=1. Compare against Approach 3's 7 facts
+# (genetic_algorithm=4 out of 7 hybrids) and Approach 1's empty result (no
+# component data exists there at all) -- the same underlying "which base
+# algorithm gets hybridized most" question, three very different answers by
+# how much data each approach actually has to answer it with.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+
+CONSTRUCT {
+  ?component mh:hasHybridizationCount ?count .
+}
+WHERE {
+  {
+    SELECT ?component (COUNT(DISTINCT ?hybrid) AS ?count) WHERE {
+      ?hybrid mh:combines ?component .
+    }
+    GROUP BY ?component
+  }
+}

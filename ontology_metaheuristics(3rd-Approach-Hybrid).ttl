@@ -488,6 +488,50 @@ metaheuristicOntology:recommendsAlgorithm rdf:type owl:ObjectProperty ;
                                           rdfs:comment "Problem recommends an optimization algorithm" .
 
 
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#AlgorithmRecommendation
+###  Added to support a CONSTRUCT-based recommender: a reified recommendation
+###  event carrying WHICH problem, WHICH algorithm, a numeric confidence score
+###  and a human-readable list of matched criteria, instead of a bare
+###  recommendsAlgorithm triple with no explanation attached. Mirrors the
+###  "AlgorithmRecommendation" pattern this project's own analysis of
+###  Approach 2 already recommended but never implemented anywhere.
+metaheuristicOntology:AlgorithmRecommendation rdf:type owl:Class ;
+                                              rdfs:label "Algorithm Recommendation"@en ;
+                                              rdfs:comment "An explainable recommendation of one OptimizationAlgorithm for one problem, produced by the CONSTRUCT-based recommender query."@en .
+
+metaheuristicOntology:forProblem rdf:type owl:ObjectProperty ;
+                                 rdfs:domain metaheuristicOntology:AlgorithmRecommendation ;
+                                 rdfs:range metaheuristicOntology:problem .
+
+metaheuristicOntology:forAlgorithmCandidate rdf:type owl:ObjectProperty ;
+                                            rdfs:domain metaheuristicOntology:AlgorithmRecommendation ;
+                                            rdfs:range metaheuristicOntology:OptimizationAlgorithm .
+
+metaheuristicOntology:hasConfidenceScore rdf:type owl:DatatypeProperty ;
+                                         rdfs:domain metaheuristicOntology:AlgorithmRecommendation ;
+                                         rdfs:range xsd:integer ;
+                                         rdfs:comment "Count of independent heuristic criteria (solution requirement, resource/time tightness, constraint strictness) that matched for this candidate. Not a calibrated probability -- a simple, auditable match count."@en .
+
+metaheuristicOntology:matchedCriterion rdf:type owl:DatatypeProperty ;
+                                       rdfs:domain metaheuristicOntology:AlgorithmRecommendation ;
+                                       rdfs:range xsd:string ;
+                                       rdfs:comment "Human-readable description of one matched criterion (multiple triples per recommendation)."@en .
+
+
+###  Derived hybrid-domain properties (populated by hybrid_shared_component_relations.sparql
+###  and hybrid_component_popularity.sparql, not asserted by hand)
+metaheuristicOntology:relatedViaSharedComponent rdf:type owl:ObjectProperty ,
+                                                          owl:SymmetricProperty ;
+                                                rdfs:domain metaheuristicOntology:hybrid_MH ;
+                                                rdfs:range metaheuristicOntology:hybrid_MH ;
+                                                rdfs:comment "Two hybrid metaheuristics share at least one hasHybridComponent base algorithm (e.g. GA-PSO_hybrid and GA-SA_hybrid both combine genetic_algorithm). Both directions are asserted explicitly by the deriving query rather than relied upon via owl:SymmetricProperty inference."@en .
+
+metaheuristicOntology:hasHybridizationCount rdf:type owl:DatatypeProperty ;
+                                            rdfs:domain metaheuristicOntology:OptimizationAlgorithm ;
+                                            rdfs:range xsd:integer ;
+                                            rdfs:comment "How many distinct hybrid_MH individuals use this algorithm as a hasHybridComponent -- a measure of how often this base algorithm gets hybridized in this ontology's catalog."@en .
+
+
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#satisfies
 metaheuristicOntology:satisfies rdf:type owl:ObjectProperty ;
                                 rdfs:subPropertyOf owl:topObjectProperty ;
@@ -809,6 +853,7 @@ metaheuristicOntology:Logistics rdf:type owl:Class ;
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH
 metaheuristicOntology:MH rdf:type owl:Class ;
                          rdfs:subClassOf metaheuristicOntology:OptimizationAlgorithm ,
+                                         metaheuristicOntology:ApproximateAlgorithm ,
                                          [ rdf:type owl:Restriction ;
                                            owl:onProperty metaheuristicOntology:produces ;
                                            owl:someValuesFrom metaheuristicOntology:solution
@@ -816,7 +861,8 @@ metaheuristicOntology:MH rdf:type owl:Class ;
                                          [ rdf:type owl:Restriction ;
                                            owl:onProperty metaheuristicOntology:solves ;
                                            owl:someValuesFrom metaheuristicOntology:problem
-                                         ] .
+                                         ] ;
+                         rdfs:comment "Every metaheuristic is, by definition, an approximate algorithm: it does not guarantee an exact optimum. Added so that recommendation logic keyed on ApproximateAlgorithm/ExactAlgorithm (e.g. hasSolutionRequirement \"approximate\") can reach the full ~90-algorithm MH catalog, not just the disconnected _instance1 placeholder individuals."@en .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Manufacturing
@@ -1759,17 +1805,29 @@ metaheuristicOntology:variables rdf:type owl:Class ;
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ABC-HC_hybrid
 metaheuristicOntology:ABC-HC_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                          rdfs:comment "Hill climbing is applied as a per-solution local-refinement step inside each ABC iteration (a low-level, embedded hybrid combining heterogeneous algorithm types)."@en ;
+                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                     metaheuristicOntology:operational ,
+                                                                     metaheuristicOntology:structural ;
                           metaheuristicOntology:hasHybridComponent metaheuristicOntology:artificial_bee_colony ,
-                                                      metaheuristicOntology:hill_climbing .
+                                                      metaheuristicOntology:hill_climbing ;
+                          metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:embedded ;
+                          metaheuristicOntology:hasCouplingLevel metaheuristicOntology:low_level_hybrids ;
+                          metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ACO-GA_hybrid
 metaheuristicOntology:ACO-GA_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                          rdfs:comment "ACO builds candidate routes whose pheromone-derived solutions seed a GA population for further refinement (a high-level, pipelined hybrid combining heterogeneous algorithm types)."@en ;
+                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                     metaheuristicOntology:operational ,
+                                                                     metaheuristicOntology:structural ;
                           metaheuristicOntology:hasHybridComponent metaheuristicOntology:ant_colony_optimization ,
-                                                      metaheuristicOntology:genetic_algorithm .
+                                                      metaheuristicOntology:genetic_algorithm ;
+                          metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:pipeline ;
+                          metaheuristicOntology:hasCouplingLevel metaheuristicOntology:high_level_hybrids ;
+                          metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ACO_instance1
@@ -1945,25 +2003,43 @@ metaheuristicOntology:ForceInteractionStrength rdf:type owl:NamedIndividual ,
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA-PSO_hybrid
 metaheuristicOntology:GA-PSO_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                          rdfs:comment "GA and PSO evolve two independent, co-existing populations in parallel and periodically exchange their best-found solutions (a high-level, parallel hybrid combining heterogeneous algorithm types)."@en ;
+                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                     metaheuristicOntology:operational ,
+                                                                     metaheuristicOntology:structural ;
                           metaheuristicOntology:hasHybridComponent metaheuristicOntology:genetic_algorithm ,
-                                                      metaheuristicOntology:praticle_swarm_optimization .
+                                                      metaheuristicOntology:praticle_swarm_optimization ;
+                          metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:parallel ;
+                          metaheuristicOntology:hasCouplingLevel metaheuristicOntology:high_level_hybrids ;
+                          metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA-SA_hybrid
 metaheuristicOntology:GA-SA_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                         metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                         rdfs:comment "A simulated-annealing acceptance rule is embedded inside the GA's selection operator to admit occasional worse offspring (a low-level, embedded hybrid combining heterogeneous algorithm types)."@en ;
+                         metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                    metaheuristicOntology:operational ,
+                                                                    metaheuristicOntology:structural ;
                          metaheuristicOntology:hasHybridComponent metaheuristicOntology:genetic_algorithm ,
-                                                     metaheuristicOntology:simulated_annealing .
+                                                     metaheuristicOntology:simulated_annealing ;
+                         metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:embedded ;
+                         metaheuristicOntology:hasCouplingLevel metaheuristicOntology:low_level_hybrids ;
+                         metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA-TS_hybrid
 metaheuristicOntology:GA-TS_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                         metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                         rdfs:comment "A memetic algorithm: each GA generation is followed by an independent tabu-search intensification phase before the next selection round (a high-level, cyclic hybrid combining heterogeneous algorithm types)."@en ;
+                         metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                    metaheuristicOntology:operational ,
+                                                                    metaheuristicOntology:structural ;
                          metaheuristicOntology:hasHybridComponent metaheuristicOntology:genetic_algorithm ,
-                                                     metaheuristicOntology:tabu_search .
+                                                     metaheuristicOntology:tabu_search ;
+                         metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:cycle ;
+                         metaheuristicOntology:hasCouplingLevel metaheuristicOntology:high_level_hybrids ;
+                         metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA_PopSizePref
@@ -2095,7 +2171,9 @@ metaheuristicOntology:MutationRate rdf:type owl:NamedIndividual ,
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NSGA-II
 metaheuristicOntology:NSGA-II rdf:type owl:NamedIndividual ,
               metaheuristicOntology:hybrid_MH ;
-            metaheuristicOntology:hasHybridizationType metaheuristicOntology:pareto_based_hybrid .
+            rdfs:comment "A genetic algorithm augmented with non-dominated sorting and crowding-distance selection; its hybrid nature is a matter of objective-handling strategy rather than combining two distinct search metaheuristics, so only the operational axis applies here. (NOTE: hasObjectiveHandlingStrategy is NOT asserted here -- in this approach its domain is `problem`, not `hybrid_MH`/algorithm, so asserting it on this individual would force it to also be a problem, clashing with the OptimizationAlgorithm/OptimizationProblem disjointness; the multi-objective nature is already conveyed by the pareto_based_hybrid type above.)"@en ;
+            metaheuristicOntology:hasHybridizationType metaheuristicOntology:pareto_based_hybrid ,
+                                                       metaheuristicOntology:operational .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NeighborhoodSize
@@ -2126,17 +2204,29 @@ metaheuristicOntology:OperatorWeightingCoefficient rdf:type owl:NamedIndividual 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PSO-SA_hybrid
 metaheuristicOntology:PSO-SA_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                          rdfs:comment "A simulated-annealing acceptance rule is embedded inside PSO's velocity/position update to occasionally accept a worse position (a low-level, embedded hybrid combining heterogeneous algorithm types)."@en ;
+                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                     metaheuristicOntology:operational ,
+                                                                     metaheuristicOntology:structural ;
                           metaheuristicOntology:hasHybridComponent metaheuristicOntology:praticle_swarm_optimization ,
-                                                      metaheuristicOntology:simulated_annealing .
+                                                      metaheuristicOntology:simulated_annealing ;
+                          metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:embedded ;
+                          metaheuristicOntology:hasCouplingLevel metaheuristicOntology:low_level_hybrids ;
+                          metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PSO-TS_hybrid
 metaheuristicOntology:PSO-TS_hybrid rdf:type owl:NamedIndividual ,
                               metaheuristicOntology:hybrid_MH ;
-                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ;
+                          rdfs:comment "Tabu search refines PSO's global-best position as an independent intensification phase run each cycle (a high-level, cyclic hybrid combining heterogeneous algorithm types)."@en ;
+                          metaheuristicOntology:hasHybridizationType <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                                     metaheuristicOntology:operational ,
+                                                                     metaheuristicOntology:structural ;
                           metaheuristicOntology:hasHybridComponent metaheuristicOntology:praticle_swarm_optimization ,
-                                                      metaheuristicOntology:tabu_search .
+                                                      metaheuristicOntology:tabu_search ;
+                          metaheuristicOntology:hasIntegrationStrategy metaheuristicOntology:cycle ;
+                          metaheuristicOntology:hasCouplingLevel metaheuristicOntology:high_level_hybrids ;
+                          metaheuristicOntology:hasAlgorithmicDiversity metaheuristicOntology:heterogeneous_hybrids .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Population_size
@@ -2226,7 +2316,9 @@ metaheuristicOntology:SCA_r4 rdf:type owl:NamedIndividual ,
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SPEA2
 metaheuristicOntology:SPEA2 rdf:type owl:NamedIndividual ,
                                        metaheuristicOntology:hybrid_MH ;
-                                metaheuristicOntology:hasHybridizationType metaheuristicOntology:pareto_based_hybrid .
+                                rdfs:comment "A genetic algorithm augmented with strength-Pareto fitness assignment and archive truncation; its hybrid nature is a matter of objective-handling strategy rather than combining two distinct search metaheuristics, so only the operational axis applies here. (NOTE: hasObjectiveHandlingStrategy is NOT asserted here -- in this approach its domain is `problem`, not `hybrid_MH`/algorithm, so asserting it on this individual would force it to also be a problem, clashing with the OptimizationAlgorithm/OptimizationProblem disjointness; the multi-objective nature is already conveyed by the pareto_based_hybrid type above.)"@en ;
+                                metaheuristicOntology:hasHybridizationType metaheuristicOntology:pareto_based_hybrid ,
+                                                                           metaheuristicOntology:operational .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SelectionPressure
@@ -2281,9 +2373,102 @@ metaheuristicOntology:StrategyParameterStepSize rdf:type owl:NamedIndividual ,
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#TSP_Instance1
+###  Decision-variable individuals for the populated problem instances below
+metaheuristicOntology:TSP_RouteVariables rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:binary_variables .
+
+metaheuristicOntology:Portfolio_AssetWeights rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:continuous_variables .
+
+metaheuristicOntology:Scheduling_JobSequence rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:integer_variables .
+
+metaheuristicOntology:Allocation_AssignmentVariables rdf:type owl:NamedIndividual ,
+                                                                metaheuristicOntology:integer_variables .
+
+metaheuristicOntology:RobotPath_Waypoints rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:continuous_variables .
+
+###  Constraint individuals for the populated problem instances below
+metaheuristicOntology:TSP_CapacityConstraint rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:constraints ,
+                                                       metaheuristicOntology:Resource_constraints ;
+                                             rdfs:comment "Each vehicle/route has a maximum load capacity that cannot be exceeded."@en ;
+                                             metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints ;
+                                             metaheuristicOntology:hasConstraintNature metaheuristicOntology:Resource_constraints ;
+                                             metaheuristicOntology:hasResourceType metaheuristicOntology:Capacity_Constraint .
+
+metaheuristicOntology:Portfolio_AllocationConstraint rdf:type owl:NamedIndividual ,
+                                                                metaheuristicOntology:constraints ;
+                                                     rdfs:comment "Target sector/asset-class allocation ranges that are preferred but may be violated at a penalty (not resource-tight, not time-tight)."@en ;
+                                                     metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:Soft_constraints ;
+                                                     metaheuristicOntology:hasConstraintNature metaheuristicOntology:Mathematical_Constraint .
+
+metaheuristicOntology:Scheduling_DeadlineConstraint rdf:type owl:NamedIndividual ,
+                                                               metaheuristicOntology:constraints ,
+                                                               metaheuristicOntology:Resource_constraints ;
+                                                    rdfs:comment "Jobs must complete within a tight shop-floor scheduling window."@en ;
+                                                    metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints ;
+                                                    metaheuristicOntology:hasConstraintNature metaheuristicOntology:Resource_constraints ;
+                                                    metaheuristicOntology:hasResourceType metaheuristicOntology:time_Constraint .
+
+metaheuristicOntology:Allocation_HardConstraint rdf:type owl:NamedIndividual ,
+                                                          metaheuristicOntology:constraints ;
+                                                rdfs:comment "Each item must be assigned to exactly one bin/resource; no resource- or time-tightness signal (ample budget for an exact search)."@en ;
+                                                metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints ;
+                                                metaheuristicOntology:hasConstraintNature metaheuristicOntology:Mathematical_Constraint .
+
+metaheuristicOntology:RobotPath_TimeConstraint rdf:type owl:NamedIndividual ,
+                                                         metaheuristicOntology:constraints ,
+                                                         metaheuristicOntology:Resource_constraints ;
+                                               rdfs:comment "The path must be replanned within a very tight real-time control-loop budget."@en ;
+                                               metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints ;
+                                               metaheuristicOntology:hasConstraintNature metaheuristicOntology:Resource_constraints ;
+                                               metaheuristicOntology:hasResourceType metaheuristicOntology:time_Constraint .
+
+###  Populated problem instances (5 total) -- domain, goal, decision variable,
+###  constraint (with strictness + resource-tightness signal), and solution
+###  requirement are now asserted on every one, closing the gap that made the
+###  recommendation layer unable to answer anything beyond exact-vs-approximate.
 metaheuristicOntology:TSP_Instance1 rdf:type owl:NamedIndividual ,
                                              metaheuristicOntology:problem ;
+                                    metaheuristicOntology:hasDomain metaheuristicOntology:VehicleRoutingProblem ;
+                                    metaheuristicOntology:hasGoal metaheuristicOntology:Minimization_goal ;
+                                    metaheuristicOntology:hasDecisionVariable metaheuristicOntology:TSP_RouteVariables ;
+                                    metaheuristicOntology:hasConstraint metaheuristicOntology:TSP_CapacityConstraint ;
                                     metaheuristicOntology:hasSolutionRequirement "approximate" .
+
+metaheuristicOntology:PortfolioOptimization_Instance1 rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:problem ;
+                                                       metaheuristicOntology:hasDomain metaheuristicOntology:Fintech ;
+                                                       metaheuristicOntology:hasGoal metaheuristicOntology:Maximization_goal ;
+                                                       metaheuristicOntology:hasDecisionVariable metaheuristicOntology:Portfolio_AssetWeights ;
+                                                       metaheuristicOntology:hasConstraint metaheuristicOntology:Portfolio_AllocationConstraint ;
+                                                       metaheuristicOntology:hasSolutionRequirement "approximate" .
+
+metaheuristicOntology:ProductionScheduling_Instance1 rdf:type owl:NamedIndividual ,
+                                                               metaheuristicOntology:problem ;
+                                                     metaheuristicOntology:hasDomain metaheuristicOntology:ProductionScheduling ;
+                                                     metaheuristicOntology:hasGoal metaheuristicOntology:Minimization_goal ;
+                                                     metaheuristicOntology:hasDecisionVariable metaheuristicOntology:Scheduling_JobSequence ;
+                                                     metaheuristicOntology:hasConstraint metaheuristicOntology:Scheduling_DeadlineConstraint ;
+                                                     metaheuristicOntology:hasSolutionRequirement "approximate" .
+
+metaheuristicOntology:SmallExactAllocation_Instance1 rdf:type owl:NamedIndividual ,
+                                                               metaheuristicOntology:problem ;
+                                                     metaheuristicOntology:hasDomain metaheuristicOntology:allocation_problem ;
+                                                     metaheuristicOntology:hasGoal metaheuristicOntology:Minimization_goal ;
+                                                     metaheuristicOntology:hasDecisionVariable metaheuristicOntology:Allocation_AssignmentVariables ;
+                                                     metaheuristicOntology:hasConstraint metaheuristicOntology:Allocation_HardConstraint ;
+                                                     metaheuristicOntology:hasSolutionRequirement "exact" .
+
+metaheuristicOntology:RealTimeRobotPath_Instance1 rdf:type owl:NamedIndividual ,
+                                                            metaheuristicOntology:problem ;
+                                                  metaheuristicOntology:hasDomain metaheuristicOntology:PathPlanning ;
+                                                  metaheuristicOntology:hasGoal metaheuristicOntology:Minimization_goal ;
+                                                  metaheuristicOntology:hasDecisionVariable metaheuristicOntology:RobotPath_Waypoints ;
+                                                  metaheuristicOntology:hasConstraint metaheuristicOntology:RobotPath_TimeConstraint ;
+                                                  metaheuristicOntology:hasSolutionRequirement "approximate" .
 
 
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#TemperatureEnergyParameter
@@ -2738,7 +2923,9 @@ metaheuristicOntology:ying_yang_pair_optimization rdf:type owl:NamedIndividual ,
 ###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MOEA/D
 <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MOEA/D> rdf:type owl:NamedIndividual ,
                                                                                                 metaheuristicOntology:hybrid_MH ;
-                                                                                              metaheuristicOntology:hasHybridizationType metaheuristicOntology:decomposition_based_hybrid .
+                                                                                              rdfs:comment "A genetic algorithm augmented with decomposition of a multi-objective problem into scalar subproblems solved cooperatively; its hybrid nature is a matter of objective-handling strategy rather than combining two distinct search metaheuristics, so only the operational axis applies here. (NOTE: hasObjectiveHandlingStrategy is NOT asserted here -- in this approach its domain is `problem`, not `hybrid_MH`/algorithm, so asserting it on this individual would force it to also be a problem, clashing with the OptimizationAlgorithm/OptimizationProblem disjointness; the multi-objective nature is already conveyed by the decomposition_based_hybrid type above.)"@en ;
+                                                                                              metaheuristicOntology:hasHybridizationType metaheuristicOntology:decomposition_based_hybrid ,
+                                                                                                                                         metaheuristicOntology:operational .
 
 
 #################################################################

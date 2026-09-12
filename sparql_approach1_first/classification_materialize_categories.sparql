@@ -1,0 +1,30 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# Ported VERBATIM from sparql_approach3_hybrid/classification_materialize_categories.sparql
+# for cross-approach comparison. No adjustment was needed -- the
+# inspiration-category and search-behavior class hierarchies are identical
+# between Approach 1 and Approach 3 (this branch was not touched by the
+# Approach-3 repair). Produces the SAME 113 rollup triples here as in
+# Approach 3 (verified) -- e.g. `simulated_annealing a physical_law` becomes
+# directly assertable in both approaches equally, since this particular
+# reasoning gap has nothing to do with the class-hierarchy bugs that
+# differentiate the two approaches elsewhere (algorithm/problem confusion,
+# hybrid taxonomy).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?algorithm a ?category .
+}
+WHERE {
+  ?algorithm a ?leaf .
+  ?leaf rdfs:subClassOf* ?category .
+  FILTER(?category IN (
+    metaheuristicOntology:evolution_based, metaheuristicOntology:human_based,
+    metaheuristicOntology:mathematics_based, metaheuristicOntology:miscellaneous,
+    metaheuristicOntology:music_based, metaheuristicOntology:physical_law,
+    metaheuristicOntology:swarm_based,
+    metaheuristicOntology:population_based_search, metaheuristicOntology:single_solution_based_search
+  ))
+}

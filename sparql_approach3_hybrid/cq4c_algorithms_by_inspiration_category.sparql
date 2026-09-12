@@ -1,0 +1,34 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# EXTRA (not one of the original CQ1-9): List all metaheuristic algorithms
+# grouped by inspiration category, with a count per category.
+# Uses `a/rdfs:subClassOf*` for the same reason as CQ4b: several algorithms
+# are typed with a LEAF subclass (`physics_based`, `Chemistry_based`) rather
+# than the top-level category (`physical_law`) itself, so a plain `?mh a
+# ?category` pattern would silently drop them from their category's list.
+# (Same data as Approach 1 -- this branch of the ontology was unchanged by
+# the Approach-3 repair.)
+#
+# TO FILTER TO A SINGLE CATEGORY: uncomment the FILTER line near the bottom
+# and set it to one of the 7 values used in the first FILTER, e.g.
+# `metaheuristicOntology:swarm_based`.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?category (COUNT(DISTINCT ?mh) AS ?count)
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?mh), "#"); separator=", ") AS ?algorithms)
+WHERE {
+  ?mh a ?leaf .
+  ?leaf rdfs:subClassOf* ?category .
+  FILTER(?category IN (
+    metaheuristicOntology:evolution_based, metaheuristicOntology:human_based,
+    metaheuristicOntology:mathematics_based, metaheuristicOntology:miscellaneous,
+    metaheuristicOntology:music_based, metaheuristicOntology:physical_law,
+    metaheuristicOntology:swarm_based
+  ))
+
+  # FILTER(?category = metaheuristicOntology:swarm_based)
+}
+GROUP BY ?category
+ORDER BY DESC(?count)

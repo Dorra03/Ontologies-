@@ -1,0 +1,25 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ9: Given problem domain, constraints, and real-time requirements, which
+# algorithms are recommended?
+# TWO independent, both-populated answer paths exist here (a rare case among
+# the three approaches):
+#  (a) curated baseline: explicit mh:suitableFor assertions, filtered by the
+#      problem's own characteristics -- plain graph matching, no reasoning;
+#  (b) dynamic layer: 19 SWRL rules (e.g. Rule_RealTimeBudget,
+#      Rule_HardConstraintHandling) that would derive ADDITIONAL
+#      mh:suitableFor triples from hasProblemDomain/hasConstraintType/
+#      hasRealTimeRequirement/hasComputationalBudget -- these require a
+#      SWRL-capable reasoner (e.g. Pellet) and are NOT reflected below.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?problem ?domain ?constraintType ?realTimeRequirement ?recommendedAlgorithm
+WHERE {
+  ?problem mh:hasProblemDomain ?domain ;
+           mh:hasConstraintType ?constraintType ;
+           mh:hasRealTimeRequirement ?realTimeRequirement .
+  ?recommendedAlgorithm mh:suitableFor ?problem .
+}
+ORDER BY ?problem

@@ -1,0 +1,37 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ5: Given a specific optimization problem challenge, what integration
+# strategy should be applied?
+# UNSUPPORTED IN THIS APPROACH: no problem/challenge individual is ever
+# linked to an integration_strategy value, and `hasIntegrationStrategy` is
+# modeled with domain `integration_strategy` itself (self-referential --
+# rdfs:domain metaheuristicOntology:integration_strategy), not domain
+# `hybrid_MH`, so it cannot even be used to connect a hybrid algorithm to its
+# strategy as intended. This query is schema-correct but returns empty on
+# current data; it also lists the 5 strategy values that exist as pure
+# vocabulary (cycle, embedded, parallel, pipeline, simultaneous).
+# NOTE: the second OPTIONAL is nested inside the first (not written as a
+# sibling OPTIONAL) -- `?recommendedAlgorithm` is only ever bound by the
+# first OPTIONAL, and two sibling OPTIONALs sharing an otherwise-unbound
+# variable name would let SPARQL evaluate the second one independently,
+# incorrectly enumerating every hybrid with an integration strategy as if it
+# were "recommended" for the problem. This stays correct (returns nothing
+# extra) here because hasIntegrationStrategy has no data in this file, but
+# would silently break the moment it did -- see Approach 3's version of this
+# file, where exactly that happened and was fixed.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?problem ?recommendedAlgorithm ?integrationStrategy
+WHERE {
+  ?problem a metaheuristicOntology:problem .
+  OPTIONAL {
+    ?problem metaheuristicOntology:recommendsAlgorithm ?recommendedAlgorithm .
+    OPTIONAL {
+      ?recommendedAlgorithm a ?hybridLeaf .
+      ?hybridLeaf rdfs:subClassOf* metaheuristicOntology:hybrid_MH .
+      ?recommendedAlgorithm metaheuristicOntology:hasIntegrationStrategy ?integrationStrategy .
+    }
+  }
+}

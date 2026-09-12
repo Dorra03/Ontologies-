@@ -1,0 +1,42 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CONSTRUCT: materializes the top-level inspiration-category and
+# search-behavior-category rdf:type directly onto every algorithm
+# individual, instead of leaving it only reachable via an
+# `a/rdfs:subClassOf*` property path.
+#
+# This is the single most-repeated theme across this project's CQ1, CQ4,
+# CQ6, CQ7 and CQ8: individuals are typed with LEAF classes only
+# (`Chemistry_based`, `advanced_local_search`, ...), so a naive
+# `?x a metaheuristicOntology:physical_law` pattern misses e.g.
+# `simulated_annealing` even though it obviously belongs there. Merging this
+# query's output back into the ontology is exactly what a reasoner's RDFS
+# materialization step would do -- after that, plain single-hop queries work
+# everywhere in this ontology without needing a property path or a reasoner
+# attached at query time.
+#
+# 113 new (algorithm, category) triples are produced against the current
+# data (verified). This does NOT fix data gaps that aren't reasoning-related:
+# `praticle_swarm_optimization` still won't gain `population_based_search`
+# from this, because no axiom links `swarm_based` to `population_based_search`
+# -- that specific gap is a missing assertion, not a missing inference (see
+# the project analysis for the distinction). Re-run after any future edits
+# to the algorithm catalog to keep the materialized rollup in sync.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?algorithm a ?category .
+}
+WHERE {
+  ?algorithm a ?leaf .
+  ?leaf rdfs:subClassOf* ?category .
+  FILTER(?category IN (
+    metaheuristicOntology:evolution_based, metaheuristicOntology:human_based,
+    metaheuristicOntology:mathematics_based, metaheuristicOntology:miscellaneous,
+    metaheuristicOntology:music_based, metaheuristicOntology:physical_law,
+    metaheuristicOntology:swarm_based,
+    metaheuristicOntology:population_based_search, metaheuristicOntology:single_solution_based_search
+  ))
+}

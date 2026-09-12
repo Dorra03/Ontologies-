@@ -1,0 +1,28 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CONSTRUCT: derives relatedViaSharedComponent links between hybrid_MH
+# individuals that combine at least one of the same base algorithm.
+# NOT stated anywhere as a direct fact today -- e.g. nothing currently says
+# "GA-PSO_hybrid and GA-SA_hybrid are related", but both hasHybridComponent
+# genetic_algorithm, so they arguably should be considered related variants
+# of a "genetic-algorithm-based hybrid" family. This surfaces that.
+#
+# Both directions are asserted explicitly (A->B and B->A), not left to
+# owl:SymmetricProperty inference, consistent with this project's general
+# approach of keeping facts directly queryable without requiring a reasoner.
+#
+# Only usable in this approach: Approach 1 has no hasHybridComponent data at
+# all (see its README), so this query would return nothing there; Approach 2
+# has the equivalent mh:combines property declared but zero individuals ever
+# asserted as HybridMetaheuristic, so it would also return nothing there.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+CONSTRUCT {
+  ?hybridA metaheuristicOntology:relatedViaSharedComponent ?hybridB .
+}
+WHERE {
+  ?hybridA metaheuristicOntology:hasHybridComponent ?component .
+  ?hybridB metaheuristicOntology:hasHybridComponent ?component .
+  FILTER(?hybridA != ?hybridB)
+}

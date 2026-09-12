@@ -1,0 +1,31 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ3: What is the exact category of a given hybrid metaheuristic based on its
+# combined components?
+# NOT ANSWERABLE from data in this approach: there is no hasHybridComponent
+# (or equivalent) property, so component algorithms are not represented as
+# RDF facts anywhere -- only as substrings of the individual's local name
+# (e.g. "ACO-GA_hybrid"). The query below returns every hybrid_MH individual
+# (DISTINCT is required here: without it, individuals that satisfy the
+# subclass-path join through more than one intermediate leaf class produce
+# duplicate rows -- a materialization artifact, not new individuals; see the
+# accompanying analysis) together with whatever category descriptors exist.
+# Recognising the individuals as hybrid_MH at all already requires the 3- or
+# 4-hop subclass chains documented above.
+# Kept as-is deliberately (Approach 1 is the manually-engineered baseline):
+# see sparql_approach3_hybrid/cq3_hybrid_category_from_components.sparql for
+# the equivalent query after the taxonomy was populated there instead.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?hybrid ?hybridCategory ?hybridizationType ?couplingLevel ?algorithmicDiversity
+WHERE {
+  ?hybrid a ?leafType .
+  ?leafType rdfs:subClassOf* metaheuristicOntology:hybrid_MH .
+
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridCategory ?hybridCategory }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridizationType ?hybridizationType }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasCouplingLevel ?couplingLevel }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasAlgorithmicDiversity ?algorithmicDiversity }
+}

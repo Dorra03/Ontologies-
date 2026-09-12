@@ -1,0 +1,16 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# DESCRIBE the same real-world concept -- a GA+PSO hybrid metaheuristic --
+# across all three approaches. See sparql_approach1_first/describe_example_hybrid.sparql
+# for the full comparison and expected triple counts (2 / 13 / 11).
+#
+# EXPECTED / VERIFIED RESULT: 13 triples -- the richest of the three: label,
+# comment, mh:combines (GA, PSO), mh:hybridizationStrategy
+# (ParallelHybridization), mh:hasSearchBehavior, mh:hasSolutionType,
+# mh:hasInspirationType, plus 3 numeric capability/requirement facts
+# (convergenceSpeed, exploitationCapability, explorationCapability,
+# memoryRequirement).
+
+PREFIX mh: <http://example.org/metaheuristics#>
+
+DESCRIBE mh:GA_PSO_Hybrid

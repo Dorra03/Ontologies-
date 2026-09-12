@@ -1,0 +1,22 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# Adapted from sparql_approach3_hybrid/hybrid_shared_component_relations.sparql.
+# Adjustment: `mh:combines` instead of `hasHybridComponent`. Unlike Approach 1
+# (which returns empty -- no component data exists there at all), this DOES
+# produce real results: the 3 hybrid individuals added earlier in this
+# project (GA_PSO_Hybrid, GA_SA_Hybrid, GA_TS_Hybrid) all combine `mh:GA`, so
+# all three come back mutually related. A three-way comparison across the
+# approaches: Approach 1 = empty (no schema support at all for this),
+# Approach 2 = 6 directed relations among 3 hybrids (this file),
+# Approach 3 = 22 directed relations among 7 hybrids (richer catalog).
+
+PREFIX mh: <http://example.org/metaheuristics#>
+
+CONSTRUCT {
+  ?hybridA mh:relatedViaSharedComponent ?hybridB .
+}
+WHERE {
+  ?hybridA mh:combines ?component .
+  ?hybridB mh:combines ?component .
+  FILTER(?hybridA != ?hybridB)
+}

@@ -1,0 +1,23 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ2: What hybridization strategy does a hybrid metaheuristic use?
+# UPDATE: 3 hybrid individuals were added (GA_PSO_Hybrid, GA_TS_Hybrid,
+# GA_SA_Hybrid) with real mh:hybridizationStrategy and mh:combines
+# assertions -- this query now returns real data instead of an empty set.
+# GA_TS_Hybrid is typed only with the more specific mh:MemoryAugmented (a
+# subclass of mh:HybridMetaheuristic), not the parent class directly, so
+# `a/rdfs:subClassOf*` is used to catch it too -- a plain
+# `?hybrid a mh:HybridMetaheuristic` pattern (no path) would still miss it,
+# mirroring the same one-hop reasoning requirement seen for hybrid_MH
+# recognition in Approaches 1/3.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?hybrid ?hybridizationStrategy ?combinedAlgorithm
+WHERE {
+  ?hybrid a ?leafType .
+  ?leafType rdfs:subClassOf* mh:HybridMetaheuristic .
+  OPTIONAL { ?hybrid mh:hybridizationStrategy ?hybridizationStrategy }
+  OPTIONAL { ?hybrid mh:combines ?combinedAlgorithm }
+}

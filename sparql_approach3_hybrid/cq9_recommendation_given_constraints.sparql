@@ -1,0 +1,31 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ9: Given problem domain, constraints, and real-time requirements, which
+# algorithms are recommended?
+# Same underlying limitation as Approach 1 (no domain/constraint/real-time
+# facts on any problem individual; only the approximate-vs-exact axis via
+# SWRL rules R1/R2). The one concrete improvement: `problem`(?p) in the rule
+# body now matches TSP_Instance1 WITHOUT needing subclass inference (it is
+# typed `problem` directly), so this rule only needs SWRL execution, not
+# SWRL + RDFS together as it effectively did pre-repair -- this query already
+# returns its 1 solution-requirement match on the RAW graph (no reasoning
+# needed to bind ?problem), whereas the identical query needs RDFS closure
+# first in Approach 1. The query below emulates R1/R2 in plain SPARQL as a
+# substitute for a SWRL-capable reasoner (VALUES is used as a lookup table
+# rather than UNION+FILTER: a FILTER inside one UNION branch cannot safely
+# reference a variable -- ?solutionRequirement -- bound only outside that
+# branch, since each branch is evaluated independently before the join).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?problem ?solutionRequirement ?recommendedAlgorithm
+WHERE {
+  ?problem a metaheuristicOntology:problem ;
+           metaheuristicOntology:hasSolutionRequirement ?solutionRequirement .
+  VALUES (?solutionRequirement ?targetAlgorithmClass) {
+    ("approximate" metaheuristicOntology:ApproximateAlgorithm)
+    ("exact" metaheuristicOntology:ExactAlgorithm)
+  }
+  ?recommendedAlgorithm a ?targetAlgorithmClass .
+}

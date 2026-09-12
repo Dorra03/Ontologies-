@@ -1,0 +1,41 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ2: What hybridization strategy does a hybrid metaheuristic use?
+# DATA GAP, not a reasoning gap: `hasHybridizationType` (range: operational /
+# structural) is declared as an OBJECT PROPERTY but has zero assertions in
+# this file. Every "strategy" signal that exists is expressed by rdf:type
+# PUNNING instead: 7 individuals are typed with the coarse domain-mapping pun
+# (MH+MH / MH+ML / MH+Mathematical_programming); 3 individuals (NSGA-II,
+# SPEA2, MOEA/D) are typed with a genuinely qualitative category
+# (pareto_based_hybrid / decomposition_based_hybrid). Both signals are
+# surfaced below via rdf:type, not via hasHybridizationType.
+# Kept as-is deliberately (Approach 1 is the manually-engineered baseline):
+# see sparql_approach3_hybrid/cq2_hybridization_strategy.sparql for the
+# equivalent query after the taxonomy was populated there instead.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?hybrid ?hybridizationType ?domainMappingCategory ?qualitativeCategory
+WHERE {
+  VALUES ?hybrid { metaheuristicOntology:NSGA-II }
+
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridizationType ?hybridizationType }
+
+  OPTIONAL {
+    ?hybrid a ?domainMappingCategory .
+    FILTER(?domainMappingCategory IN (
+      <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH>,
+      <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+ML>,
+      <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+Mathematical_programming>
+    ))
+  }
+  OPTIONAL {
+    ?hybrid a ?qualitativeCategory .
+    FILTER(?qualitativeCategory IN (
+      metaheuristicOntology:pareto_based_hybrid,
+      metaheuristicOntology:decomposition_based_hybrid,
+      metaheuristicOntology:aggregation_based_hybrid
+    ))
+  }
+}

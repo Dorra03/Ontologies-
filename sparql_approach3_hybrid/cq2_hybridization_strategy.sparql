@@ -1,0 +1,38 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ2: What hybridization strategy does a hybrid metaheuristic use?
+# UPDATE: all 10 hybrid_MH individuals now carry the full taxonomy: the
+# pre-existing hasHybridizationType value (MH+MH pun for the 7 pairwise
+# hybrids, or pareto_based_hybrid/decomposition_based_hybrid for the 3
+# multi-objective ones) PLUS a proper operational/structural value on the
+# same property, and -- for the 7 pairwise hybrids -- hasIntegrationStrategy,
+# hasCouplingLevel and hasAlgorithmicDiversity underneath the structural
+# branch. Component algorithms (hasHybridComponent) were already populated
+# here from an earlier session.
+# NOTE: hasObjectiveHandlingStrategy was deliberately NOT added to
+# NSGA-II/SPEA2/MOEA-D -- in this approach its domain is `problem`, not
+# `hybrid_MH`/algorithm (a different, also-valid design choice than
+# Approach 1, where the same property's domain is `hybrid_MH`). Asserting it
+# on an algorithm individual here would force that individual to also be a
+# `problem`, which clashes with the declared `OptimizationAlgorithm` /
+# `OptimizationProblem` disjointness -- this was caught and reverted while
+# building this data (checked via a full OWL-RL disjoint-class scan: 228
+# pairs checked, 0 violations in the final version).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+SELECT ?hybrid
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?hybridizationType), "#"); separator=", ") AS ?hybridizationTypes)
+       (GROUP_CONCAT(DISTINCT IF(BOUND(?component), STRAFTER(STR(?component), "#"), ""); separator=" + ") AS ?components)
+       ?integrationStrategy ?couplingLevel ?algorithmicDiversity
+WHERE {
+  VALUES ?hybrid { metaheuristicOntology:GA-PSO_hybrid }
+
+  ?hybrid a metaheuristicOntology:hybrid_MH .
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridizationType ?hybridizationType }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridComponent ?component }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasIntegrationStrategy ?integrationStrategy }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasCouplingLevel ?couplingLevel }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasAlgorithmicDiversity ?algorithmicDiversity }
+}
+GROUP BY ?hybrid ?integrationStrategy ?couplingLevel ?algorithmicDiversity

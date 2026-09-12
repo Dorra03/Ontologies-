@@ -1,0 +1,26 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ3: What is the exact category of a given hybrid metaheuristic based on its
+# combined components?
+# UPDATE: 3 hybrid individuals were added (GA_PSO_Hybrid, GA_SA_Hybrid typed
+# directly mh:HybridMetaheuristic; GA_TS_Hybrid typed the more specific
+# mh:MemoryAugmented), each with real mh:combines assertions -- unlike
+# Approach 1, this schema has a real, non-punned component-listing property,
+# so once populated the "exact category from components" promise is fully
+# answerable in one query. ?hybridType is bound to whatever class was
+# actually asserted (a specific subclass like MemoryAugmented, or the
+# generic HybridMetaheuristic itself); `rdfs:subClassOf*` is what lets the
+# more specific individual be found at all by this query.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?hybrid ?hybridType
+       (GROUP_CONCAT(DISTINCT IF(BOUND(?component), STRAFTER(STR(?component), "#"), ""); separator=" + ") AS ?components)
+WHERE {
+  ?hybrid a ?hybridType .
+  ?hybridType rdfs:subClassOf* mh:HybridMetaheuristic .
+  OPTIONAL { ?hybrid mh:combines ?component }
+}
+GROUP BY ?hybrid ?hybridType
+ORDER BY ?hybrid

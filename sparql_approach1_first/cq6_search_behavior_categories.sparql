@@ -1,0 +1,14 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ6: What are the main search behavior categories a metaheuristic can
+# belong to?
+# Simple RDFS query -- direct children of `search_behavior` are already
+# asserted one hop away, so no deep closure is needed here.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?searchBehaviorCategory
+WHERE {
+  ?searchBehaviorCategory rdfs:subClassOf metaheuristicOntology:search_behavior .
+}

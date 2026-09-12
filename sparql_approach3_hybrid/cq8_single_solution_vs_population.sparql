@@ -1,0 +1,19 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ8: Does the algorithm operate on a single solution or a population?
+# Same multi-hop reasoning requirement as Approach 1 -- the repair did not
+# touch the search_behavior branch itself.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?mh ?mode
+WHERE {
+  VALUES ?mh { metaheuristicOntology:tabu_search }
+  ?mh a ?leaf .
+  ?leaf rdfs:subClassOf* ?mode .
+  FILTER(?mode IN (
+    metaheuristicOntology:population_based_search,
+    metaheuristicOntology:single_solution_based_search
+  ))
+}

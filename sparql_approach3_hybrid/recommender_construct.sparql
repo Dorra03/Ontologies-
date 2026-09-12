@@ -1,0 +1,157 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CONSTRUCT-based recommender: materializes recommendsAlgorithm triples plus a
+# reified AlgorithmRecommendation individual per candidate (confidence score +
+# matched-criteria explanation), instead of relying on SWRL rules that no
+# reasoner in this project's toolchain actually executes.
+#
+# ── What it needs on the problem side (all populated on the 5 problem
+#    instances added alongside this query) ──
+#   hasSolutionRequirement ("approximate" | "exact")
+#   hasConstraint -> a constraints individual, itself carrying:
+#     hasConstraintStrictness (hard_constraints | Soft_constraints)
+#     hasResourceType (time_Constraint | Capacity_Constraint | cost_Constraint) -- optional
+#
+# ── Heuristic (3 independent criteria, score 1-3; documented, not empirically
+#    validated -- same status as any hand-authored rule set, e.g. Approach 2's
+#    SWRL rules) ──
+#   1. Solution requirement match (base score, since it's how candidates were
+#      selected in the first place): "approximate" -> the ~90-strong MH
+#      catalog (detected via inspiration-category OR search-behavior OR
+#      hybrid_MH typing -- NOT via subClassOf* to ApproximateAlgorithm alone,
+#      because in this approach's repaired hierarchy `search_behavior` and
+#      `inspirationSource` are deliberately NOT subClassOf MH any more, so a
+#      naive property path can't reach the algorithm catalog through
+#      ApproximateAlgorithm without a full OWL-RL reasoner); "exact" -> the
+#      ExactAlgorithm-typed placeholder(s).
+#   2. Search-behavior fit: if the problem has a hasResourceType
+#      time_Constraint, single-solution/local-search algorithms score the
+#      point (lower cost per iteration under a tight budget); otherwise
+#      population-based algorithms do (better exploration when time isn't
+#      the binding constraint).
+#   3. Memory fit: if the problem has a hard_constraints-strict constraint,
+#      usesMemory=true algorithms score the point (memory helps avoid
+#      revisiting infeasible regions); otherwise usesMemory=false does.
+#
+# Only the TOP-SCORING tier per problem is materialized (a fixed absolute
+# threshold doesn't scale: the candidate pool is ~90 for "approximate" and 1
+# for "exact"). Note honestly: for loosely-specified problems (TSP, Portfolio)
+# the top tier is still 50+ algorithms, because most of the catalog is
+# population-based and memory-using, so 2 coarse criteria don't discriminate
+# much further -- this is a real, expected result, not a bug: it directly
+# demonstrates that a denser constraint profile (see ProductionScheduling /
+# RealTimeRobotPath, both narrowed to exactly 2 candidates) is what actually
+# earns a sharp recommendation, not a vague one.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?rec a metaheuristicOntology:AlgorithmRecommendation ;
+       metaheuristicOntology:forProblem ?problem ;
+       metaheuristicOntology:forAlgorithmCandidate ?algorithm ;
+       metaheuristicOntology:hasConfidenceScore ?score ;
+       metaheuristicOntology:matchedCriterion ?reason1 ;
+       metaheuristicOntology:matchedCriterion ?reason2 ;
+       metaheuristicOntology:matchedCriterion ?reason3 .
+  ?problem metaheuristicOntology:recommendsAlgorithm ?algorithm .
+}
+WHERE {
+  {
+    SELECT DISTINCT ?problem ?algorithm ?score ?solutionRequirement
+                     ?preferredSearchBehavior ?searchLeaf ?preferMemory ?usesMemoryVal
+    WHERE {
+      ?problem a metaheuristicOntology:problem ;
+               metaheuristicOntology:hasSolutionRequirement ?solutionRequirement .
+      ?algorithm a ?leaf .
+      OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:inspirationSource . BIND(true AS ?isCatalog1) }
+      OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:search_behavior . BIND(true AS ?isCatalog2) }
+      OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:hybrid_MH . BIND(true AS ?isHybrid) }
+      OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ApproximateAlgorithm . BIND(true AS ?isApproxDirect) }
+      OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ExactAlgorithm . BIND(true AS ?isExact) }
+      BIND(BOUND(?isCatalog1) || BOUND(?isCatalog2) || BOUND(?isHybrid) || BOUND(?isApproxDirect) AS ?isApprox)
+      FILTER(
+        (?solutionRequirement = "approximate" && ?isApprox) ||
+        (?solutionRequirement = "exact" && BOUND(?isExact))
+      )
+
+      OPTIONAL {
+        ?problem metaheuristicOntology:hasConstraint ?tc .
+        ?tc metaheuristicOntology:hasResourceType metaheuristicOntology:time_Constraint .
+      }
+      BIND(IF(BOUND(?tc), metaheuristicOntology:single_solution_based_search, metaheuristicOntology:population_based_search) AS ?preferredSearchBehavior)
+      OPTIONAL {
+        ?algorithm a ?searchLeaf .
+        ?searchLeaf rdfs:subClassOf* ?preferredSearchBehavior .
+      }
+
+      OPTIONAL {
+        ?problem metaheuristicOntology:hasConstraint ?hc .
+        ?hc metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints .
+      }
+      BIND(IF(BOUND(?hc), true, false) AS ?preferMemory)
+      OPTIONAL { ?algorithm metaheuristicOntology:usesMemory ?usesMemoryVal }
+
+      BIND(
+        1
+        + IF(BOUND(?searchLeaf), 1, 0)
+        + IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory, 1, 0)
+        AS ?score
+      )
+    }
+  }
+  {
+    SELECT ?problem (MAX(?score) AS ?maxScore) WHERE {
+      SELECT DISTINCT ?problem ?algorithm ?score WHERE {
+        ?problem a metaheuristicOntology:problem ;
+                 metaheuristicOntology:hasSolutionRequirement ?solutionRequirement .
+        ?algorithm a ?leaf .
+        OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:inspirationSource . BIND(true AS ?isCatalog1) }
+        OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:search_behavior . BIND(true AS ?isCatalog2) }
+        OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:hybrid_MH . BIND(true AS ?isHybrid) }
+        OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ApproximateAlgorithm . BIND(true AS ?isApproxDirect) }
+        OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ExactAlgorithm . BIND(true AS ?isExact) }
+        BIND(BOUND(?isCatalog1) || BOUND(?isCatalog2) || BOUND(?isHybrid) || BOUND(?isApproxDirect) AS ?isApprox)
+        FILTER(
+          (?solutionRequirement = "approximate" && ?isApprox) ||
+          (?solutionRequirement = "exact" && BOUND(?isExact))
+        )
+        OPTIONAL {
+          ?problem metaheuristicOntology:hasConstraint ?tc .
+          ?tc metaheuristicOntology:hasResourceType metaheuristicOntology:time_Constraint .
+        }
+        BIND(IF(BOUND(?tc), metaheuristicOntology:single_solution_based_search, metaheuristicOntology:population_based_search) AS ?preferredSearchBehavior)
+        OPTIONAL {
+          ?algorithm a ?searchLeaf .
+          ?searchLeaf rdfs:subClassOf* ?preferredSearchBehavior .
+        }
+        OPTIONAL {
+          ?problem metaheuristicOntology:hasConstraint ?hc .
+          ?hc metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints .
+        }
+        BIND(IF(BOUND(?hc), true, false) AS ?preferMemory)
+        OPTIONAL { ?algorithm metaheuristicOntology:usesMemory ?usesMemoryVal }
+        BIND(
+          1
+          + IF(BOUND(?searchLeaf), 1, 0)
+          + IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory, 1, 0)
+          AS ?score
+        )
+      }
+    } GROUP BY ?problem
+  }
+  FILTER(?score = ?maxScore)
+
+  BIND(IRI(CONCAT(STR(?problem), "_rec_", STRAFTER(STR(?algorithm), "#"))) AS ?rec)
+  BIND(CONCAT("solution requirement=", ?solutionRequirement, " matched") AS ?reason1)
+  BIND(
+    IF(BOUND(?searchLeaf),
+       CONCAT("search behavior matches preferred ", STRAFTER(STR(?preferredSearchBehavior), "#")),
+       CONCAT("search behavior did NOT match preferred ", STRAFTER(STR(?preferredSearchBehavior), "#")))
+    AS ?reason2)
+  BIND(
+    IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory,
+       CONCAT("usesMemory=", STR(?usesMemoryVal), " matches constraint profile (preferMemory=", STR(?preferMemory), ")"),
+       "memory usage did not match constraint profile")
+    AS ?reason3)
+}

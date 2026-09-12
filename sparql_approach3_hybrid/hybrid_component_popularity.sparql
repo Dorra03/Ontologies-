@@ -1,0 +1,27 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CONSTRUCT: derives hasHybridizationCount on each base algorithm -- how many
+# distinct hybrid_MH individuals use it as a hasHybridComponent. Not stated
+# anywhere directly; today you'd have to run a GROUP BY query every time to
+# know that genetic_algorithm is the most-hybridized base algorithm in this
+# catalog (used by 4 of the 7 pairwise hybrids). This materializes that as a
+# real, directly-queryable fact on the algorithm individual itself.
+#
+# Only usable in this approach for the same reason as
+# hybrid_shared_component_relations.sparql: Approach 1 has no
+# hasHybridComponent data; Approach 2 has zero HybridMetaheuristic
+# individuals asserted at all.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+CONSTRUCT {
+  ?component metaheuristicOntology:hasHybridizationCount ?count .
+}
+WHERE {
+  {
+    SELECT ?component (COUNT(DISTINCT ?hybrid) AS ?count) WHERE {
+      ?hybrid metaheuristicOntology:hasHybridComponent ?component .
+    }
+    GROUP BY ?component
+  }
+}

@@ -1,0 +1,37 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ5: Given a specific optimization problem challenge, what integration
+# strategy should be applied?
+# STILL UNSUPPORTED BY DATA as posed: no `problem` individual is ever linked
+# to a recommended hybrid via `recommendsAlgorithm` in the raw graph (that
+# relation is only SWRL-derivable -- see CQ9), so there is no real chain from
+# a problem to an integration strategy to report. The property itself IS
+# schema-correct (hasIntegrationStrategy: domain hybrid_MH, range
+# integration_strategy -- the circular domain=integration_strategy bug from
+# Approach 1 is fixed) and IS now populated on 7 hybrid_MH individuals (see
+# CQ2/CQ3), so this query is written to pick that up once a real
+# recommendation chain exists.
+# BUG FIX: the second OPTIONAL must be NESTED inside the first, not written
+# as two sibling OPTIONALs. `?recommendedAlgorithm` is only ever bound by the
+# first OPTIONAL (there's no other way to reach it); when written as
+# siblings, SPARQL evaluates the second OPTIONAL's pattern independently and
+# joins on the (unbound) variable name, which incorrectly enumerates EVERY
+# hybrid_MH individual with an integration strategy as if it were
+# "recommended" for the problem -- a real, easy-to-miss SPARQL scoping
+# mistake, not a data issue. (Caught because it started actually firing once
+# hasIntegrationStrategy had real data: it silently produced 7 false rows,
+# one per unrelated hybrid, before this fix.)
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+SELECT ?problem ?recommendedAlgorithm ?integrationStrategy
+WHERE {
+  ?problem a metaheuristicOntology:problem .
+  OPTIONAL {
+    ?problem metaheuristicOntology:recommendsAlgorithm ?recommendedAlgorithm .
+    OPTIONAL {
+      ?recommendedAlgorithm a metaheuristicOntology:hybrid_MH ;
+                            metaheuristicOntology:hasIntegrationStrategy ?integrationStrategy .
+    }
+  }
+}

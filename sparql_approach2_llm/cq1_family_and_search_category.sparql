@@ -1,0 +1,22 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ1: To which algorithm family and search-behavior category does a given
+# metaheuristic belong?
+# PARTIALLY REQUIRES REASONING: the "family" (e.g. EvolutionaryAlgorithm)
+# needs rdfs:subClassOf* over the asserted rdf:type; the "search category"
+# is a plain, already-materialized triple (mh:hasSearchBehavior).
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?mh ?family ?searchCategory
+WHERE {
+  VALUES ?mh { mh:GA }
+  ?mh a ?leafClass .
+  ?leafClass rdfs:subClassOf* ?family .
+  FILTER(?family IN (
+    mh:TrajectoryBasedAlgorithm, mh:EvolutionaryAlgorithm, mh:SwarmIntelligence,
+    mh:EstimationOfDistributionAlgorithm, mh:HybridMetaheuristic
+  ))
+  ?mh mh:hasSearchBehavior ?searchCategory .
+}

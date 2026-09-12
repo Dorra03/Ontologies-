@@ -773,6 +773,20 @@ mh:combines a owl:ObjectProperty ;
     rdfs:label "combines"@en ;
     rdfs:comment "Base algorithms that are combined"@en .
 
+# Derived hybrid-domain properties (populated by hybrid_shared_component_relations.sparql
+# and hybrid_component_popularity.sparql, not asserted by hand) -- added to
+# match the same vocabulary used in Approach 3's equivalent queries, for
+# cross-approach comparison.
+mh:relatedViaSharedComponent a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain mh:HybridMetaheuristic ;
+    rdfs:range mh:HybridMetaheuristic ;
+    rdfs:comment "Two hybrid metaheuristics share at least one mh:combines base algorithm. Both directions are asserted explicitly by the deriving query rather than relied upon via owl:SymmetricProperty inference."@en .
+
+mh:hasHybridizationCount a owl:DatatypeProperty ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "How many distinct HybridMetaheuristic individuals use this algorithm via mh:combines -- a measure of how often this base algorithm gets hybridized in this ontology's catalog."@en .
+
 # Suitability and Recommendations
 mh:suitableFor a owl:ObjectProperty ;
     rdfs:domain mh:OptimizationAlgorithm ;
@@ -1472,6 +1486,47 @@ mh:GP a mh:GeneticProgramming ;
     mh:populationSize 100 ;
     mh:memoryRequirement "high"@en ;
     mh:recommendedFor mh:DataMining .
+
+# ===================================================================
+# INSTANCES - HYBRID METAHEURISTICS
+# ===================================================================
+
+mh:GA_PSO_Hybrid a mh:HybridMetaheuristic ;
+    rdfs:label "GA-PSO Hybrid"@en ;
+    rdfs:comment "Runs a genetic algorithm and a particle swarm optimizer in parallel populations, periodically exchanging their best-found solutions"@en ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hybridizationStrategy mh:ParallelHybridization ;
+    mh:combines mh:GA, mh:PSO ;
+    mh:explorationCapability 0.8 ;
+    mh:exploitationCapability 0.75 ;
+    mh:convergenceSpeed "fast"@en ;
+    mh:memoryRequirement "medium"@en .
+
+mh:GA_TS_Hybrid a mh:MemoryAugmented ;
+    rdfs:label "GA-TS Hybrid (memetic algorithm)"@en ;
+    rdfs:comment "Genetic algorithm whose offspring are refined with a tabu-search local-search step each generation before the next selection round"@en ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:hybridizationStrategy mh:SequentialHybridization ;
+    mh:combines mh:GA, mh:TS ;
+    mh:explorationCapability 0.75 ;
+    mh:exploitationCapability 0.85 ;
+    mh:convergenceSpeed "medium"@en ;
+    mh:memoryRequirement "medium"@en .
+
+mh:GA_SA_Hybrid a mh:HybridMetaheuristic ;
+    rdfs:label "GA-SA Hybrid"@en ;
+    rdfs:comment "Embeds a simulated-annealing acceptance rule inside the genetic algorithm's selection operator to admit occasional worse offspring"@en ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:hybridizationStrategy mh:IntegratedHybridization ;
+    mh:combines mh:GA, mh:SA ;
+    mh:explorationCapability 0.8 ;
+    mh:exploitationCapability 0.7 ;
+    mh:convergenceSpeed "medium"@en ;
+    mh:memoryRequirement "medium"@en .
 
 # ===================================================================
 # INSTANCES - PROBLEM CHARACTERISTICS

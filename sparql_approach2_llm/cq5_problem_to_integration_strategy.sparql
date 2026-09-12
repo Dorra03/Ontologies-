@@ -1,0 +1,22 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ5: Given a specific optimization problem challenge, what integration
+# strategy should be applied?
+# NOT MODELED IN THIS APPROACH: there is no "IntegrationStrategy" concept at
+# all. The nearest analogue, mh:HybridizationType (Sequential/Parallel/
+# Integrated hybridization), describes how to BUILD a hybrid, not which
+# strategy fits a given problem -- and it is never linked to any
+# ProblemCharacteristic, nor asserted on any algorithm (see CQ2). The query
+# below is the closest schema-faithful approximation (join a problem's
+# suitable algorithms to their hybridization strategy, if any) and is
+# expected to return empty on current data.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?problem ?suitableAlgorithm ?hybridizationStrategy
+WHERE {
+  VALUES ?problem { mh:TSPProblem }
+  ?suitableAlgorithm mh:suitableFor ?problem .
+  OPTIONAL { ?suitableAlgorithm mh:hybridizationStrategy ?hybridizationStrategy }
+}

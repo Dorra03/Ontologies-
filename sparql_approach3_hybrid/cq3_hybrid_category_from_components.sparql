@@ -1,0 +1,33 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ3: What is the exact category of a given hybrid metaheuristic based on its
+# combined components?
+# UPDATE: fully answerable for all 10 hybrid_MH individuals in one query.
+# hasHybridComponent gives the real component algorithms for the 7 pairwise
+# hybrids (no string-parsing of the individual's local name needed, unlike
+# Approach 1); hasHybridizationType now carries BOTH the original category
+# label (MH+MH pun, or pareto_based_hybrid/decomposition_based_hybrid for the
+# 3 multi-objective algorithms) AND a proper operational/structural value;
+# hasIntegrationStrategy/hasCouplingLevel/hasAlgorithmicDiversity fill in the
+# structural breakdown for the 7 pairwise hybrids. NSGA-II/SPEA2/MOEA-D still
+# return an empty ?components binding (by design -- they aren't a pairwise
+# combination of two named metaheuristics, so hasHybridComponent doesn't
+# apply to them; see the accompanying README for why
+# hasObjectiveHandlingStrategy isn't used here either).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+SELECT ?hybrid
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?hybridizationType), "#"); separator=", ") AS ?hybridizationTypes)
+       (GROUP_CONCAT(DISTINCT IF(BOUND(?component), STRAFTER(STR(?component), "#"), ""); separator=" + ") AS ?components)
+       ?integrationStrategy ?couplingLevel ?algorithmicDiversity
+WHERE {
+  ?hybrid a metaheuristicOntology:hybrid_MH .
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridizationType ?hybridizationType }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasHybridComponent ?component }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasIntegrationStrategy ?integrationStrategy }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasCouplingLevel ?couplingLevel }
+  OPTIONAL { ?hybrid metaheuristicOntology:hasAlgorithmicDiversity ?algorithmicDiversity }
+}
+GROUP BY ?hybrid ?integrationStrategy ?couplingLevel ?algorithmicDiversity
+ORDER BY ?hybrid

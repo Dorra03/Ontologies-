@@ -1,0 +1,32 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# GENUINELY re-targeted, not just ported, because this approach's leaf-typing
+# gap sits on a DIFFERENT axis than Approach 1/3's. There,
+# inspiration-category and search-behavior needed rollup because individuals
+# are typed with leaf inspiration/search-behavior classes directly. HERE,
+# `hasInspirationType` and `hasSearchBehavior` are already DIRECT, asserted
+# properties on every algorithm (no reasoning needed for those at all --
+# see cq1_family_and_search_category.sparql's own header). The axis that
+# DOES need a rollup here is ALGORITHM FAMILY: `mh:GA a mh:GeneticAlgorithm`
+# is asserted, but `mh:GA a mh:EvolutionaryAlgorithm`,
+# `mh:GA a mh:PopulationBasedAlgorithm`, `mh:GA a mh:MetaheuristicAlgorithm`
+# are only reachable via `a/rdfs:subClassOf*` today, exactly like CQ1's
+# "family" half. This materializes that instead.
+#
+# 31 new (algorithm, family-class) triples produced against current data.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?algorithm a ?family .
+}
+WHERE {
+  ?algorithm a ?leaf .
+  ?leaf rdfs:subClassOf* ?family .
+  FILTER(?family IN (
+    mh:EvolutionaryAlgorithm, mh:SwarmIntelligence, mh:EstimationOfDistributionAlgorithm,
+    mh:TrajectoryBasedAlgorithm, mh:PopulationBasedAlgorithm, mh:HybridMetaheuristic,
+    mh:MemoryAugmented, mh:MultiObjective, mh:MetaheuristicAlgorithm
+  ))
+}

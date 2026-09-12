@@ -1,0 +1,17 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ7: Which algorithms have similar search behavior?
+# mh:relatedAlgorithm exists but is never asserted (see header note), so
+# similarity is read off the shared, directly-asserted mh:hasSearchBehavior
+# value. This is coarser than Approach 1/3's leaf-class grouping (only 2
+# buckets here: TrajectoryBased / PopulationBased, vs. up to 4 leaf buckets
+# there) but needs zero reasoning to compute.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?searchBehavior (GROUP_CONCAT(DISTINCT STRAFTER(STR(?mh), "#"); separator=", ") AS ?algorithms)
+WHERE {
+  ?mh mh:hasSearchBehavior ?searchBehavior .
+}
+GROUP BY ?searchBehavior

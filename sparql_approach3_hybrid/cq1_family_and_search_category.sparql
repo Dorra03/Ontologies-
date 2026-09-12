@@ -1,0 +1,31 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ1: To which algorithm family and search category does a given
+# metaheuristic belong?
+# REQUIRES REASONING, identically to Approach 1: individuals are typed with
+# LEAF classes (e.g. Chemistry_based, advanced_local_search); the family and
+# search-category axes still need rdfs:subClassOf* roll-up.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?mh ?family ?searchCategory
+WHERE {
+  VALUES ?mh { metaheuristicOntology:genetic_algorithm }
+
+  ?mh a ?familyLeaf .
+  ?familyLeaf rdfs:subClassOf* ?family .
+  FILTER(?family IN (
+    metaheuristicOntology:evolution_based, metaheuristicOntology:human_based,
+    metaheuristicOntology:mathematics_based, metaheuristicOntology:miscellaneous,
+    metaheuristicOntology:music_based, metaheuristicOntology:physical_law,
+    metaheuristicOntology:swarm_based
+  ))
+
+  ?mh a ?searchLeaf .
+  ?searchLeaf rdfs:subClassOf* ?searchCategory .
+  FILTER(?searchCategory IN (
+    metaheuristicOntology:population_based_search,
+    metaheuristicOntology:single_solution_based_search
+  ))
+}

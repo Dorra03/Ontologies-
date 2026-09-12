@@ -1,0 +1,55 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# Ported from sparql_approach3_hybrid/recommender_ranked_preview.sparql --
+# same scoring logic as recommender_construct.sparql in this folder, as a
+# plain ranked SELECT for human inspection. See that file's header for the
+# two adjustments needed (problem-type recognition needs `subClassOf*` here;
+# no other changes).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?problem ?algorithm ?score
+       (IF(BOUND(?searchLeaf), "yes", "no") AS ?matchedSearchBehavior)
+       (IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory, "yes", "no") AS ?matchedMemoryFit)
+WHERE {
+  ?problem a ?probLeaf .
+  ?probLeaf rdfs:subClassOf* metaheuristicOntology:problem .
+  ?problem metaheuristicOntology:hasSolutionRequirement ?solutionRequirement .
+  ?algorithm a ?leaf .
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:inspirationSource . BIND(true AS ?isCatalog1) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:search_behavior . BIND(true AS ?isCatalog2) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:hybrid_MH . BIND(true AS ?isHybrid) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ApproximateAlgorithm . BIND(true AS ?isApproxDirect) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ExactAlgorithm . BIND(true AS ?isExact) }
+  BIND(BOUND(?isCatalog1) || BOUND(?isCatalog2) || BOUND(?isHybrid) || BOUND(?isApproxDirect) AS ?isApprox)
+  FILTER(
+    (?solutionRequirement = "approximate" && ?isApprox) ||
+    (?solutionRequirement = "exact" && BOUND(?isExact))
+  )
+
+  OPTIONAL {
+    ?problem metaheuristicOntology:hasConstraint ?tc .
+    ?tc metaheuristicOntology:hasResourceType metaheuristicOntology:time_Constraint .
+  }
+  BIND(IF(BOUND(?tc), metaheuristicOntology:single_solution_based_search, metaheuristicOntology:population_based_search) AS ?preferredSearchBehavior)
+  OPTIONAL {
+    ?algorithm a ?searchLeaf .
+    ?searchLeaf rdfs:subClassOf* ?preferredSearchBehavior .
+  }
+
+  OPTIONAL {
+    ?problem metaheuristicOntology:hasConstraint ?hc .
+    ?hc metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints .
+  }
+  BIND(IF(BOUND(?hc), true, false) AS ?preferMemory)
+  OPTIONAL { ?algorithm metaheuristicOntology:usesMemory ?usesMemoryVal }
+
+  BIND(
+    1
+    + IF(BOUND(?searchLeaf), 1, 0)
+    + IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory, 1, 0)
+    AS ?score
+  )
+}
+ORDER BY ?problem DESC(?score) ?algorithm

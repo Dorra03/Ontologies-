@@ -1,0 +1,3036 @@
+@prefix : <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrla: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@prefix untitled-ontology-12: <http://www.semanticweb.org/asus/ontologies/2026/6/untitled-ontology-12#> .
+@prefix metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#> .
+@base <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology/> .
+
+<http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+swrla:isRuleEnabled rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#affects
+metaheuristicOntology:affects rdf:type owl:ObjectProperty ;
+                              rdfs:domain metaheuristicOntology:Parameter_Setting_Mechanism ;
+                              rdfs:range metaheuristicOntology:PerformanceMetric .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#algorithmParameterOf
+metaheuristicOntology:algorithmParameterOf rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf metaheuristicOntology:specificParameters ;
+                                           rdfs:domain metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                           rdfs:range metaheuristicOntology:MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#appliesUnderCondition
+metaheuristicOntology:appliesUnderCondition rdf:type owl:ObjectProperty ;
+                                            rdfs:subPropertyOf metaheuristicOntology:hasParameterPreference ;
+                                            rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                            rdfs:range metaheuristicOntology:problem_Specific_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#configuredBy
+metaheuristicOntology:configuredBy rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf metaheuristicOntology:hasParameter ;
+                                   owl:inverseOf metaheuristicOntology:configures ;
+                                   rdfs:domain metaheuristicOntology:MH ;
+                                   rdfs:range metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#configures
+metaheuristicOntology:configures rdf:type owl:ObjectProperty ;
+                                 rdfs:domain metaheuristicOntology:parameters ;
+                                 rdfs:range metaheuristicOntology:MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#definedBy
+metaheuristicOntology:definedBy rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty ;
+                                rdfs:domain metaheuristicOntology:state ;
+                                rdfs:range metaheuristicOntology:decision_variable .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#expressedVia
+metaheuristicOntology:expressedVia rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf owl:topObjectProperty ;
+                                   rdfs:domain metaheuristicOntology:optimization_goal ;
+                                   rdfs:range metaheuristicOntology:objective_function .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#forAlgorithm
+metaheuristicOntology:forAlgorithm rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf metaheuristicOntology:hasParameterPreference ;
+                                   rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                   rdfs:range metaheuristicOntology:MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#forParameter
+metaheuristicOntology:forParameter rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf metaheuristicOntology:hasParameterPreference ;
+                                   rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                   rdfs:range metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasAlgorithmParameter
+metaheuristicOntology:hasAlgorithmParameter rdf:type owl:ObjectProperty ;
+                                            rdfs:subPropertyOf metaheuristicOntology:hasParameter ;
+                                            rdfs:domain metaheuristicOntology:algorithm ;
+                                            rdfs:range metaheuristicOntology:parameter .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasAlgorithmicDiversity
+metaheuristicOntology:hasAlgorithmicDiversity rdf:type owl:ObjectProperty ;
+                                              rdfs:subPropertyOf owl:topObjectProperty ;
+                                              rdfs:domain metaheuristicOntology:algorithmic_diversity ;
+                                              rdfs:range [ rdf:type owl:Class ;
+                                                           owl:unionOf ( metaheuristicOntology:heterogeneous_hybrids
+                                                                         metaheuristicOntology:homogeneous_hybrids
+                                                                       )
+                                                         ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasAnswer
+metaheuristicOntology:hasAnswer rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty ;
+                                rdfs:domain metaheuristicOntology:decision_problems ;
+                                rdfs:range metaheuristicOntology:answer .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasCategory
+metaheuristicOntology:hasCategory rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasCharacteristic
+metaheuristicOntology:hasCharacteristic rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                        rdfs:domain metaheuristicOntology:algorithm ;
+                                        rdfs:range metaheuristicOntology:characteristic .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasComplexity
+metaheuristicOntology:hasComplexity rdf:type owl:ObjectProperty ;
+                                    rdfs:subPropertyOf owl:topObjectProperty ;
+                                    rdfs:domain metaheuristicOntology:algorithm ;
+                                    rdfs:range metaheuristicOntology:complexity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasComplexityType
+metaheuristicOntology:hasComplexityType rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                        rdfs:domain metaheuristicOntology:complexity ;
+                                        rdfs:range [ rdf:type owl:Class ;
+                                                     owl:unionOf ( metaheuristicOntology:space
+                                                                   metaheuristicOntology:time
+                                                                 )
+                                                   ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasConstraint
+metaheuristicOntology:hasConstraint rdf:type owl:ObjectProperty ;
+                                    rdfs:domain metaheuristicOntology:problem ;
+                                    rdfs:range metaheuristicOntology:constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasConstraintNature
+metaheuristicOntology:hasConstraintNature rdf:type owl:ObjectProperty ;
+                                          rdfs:domain metaheuristicOntology:constraint_nature ;
+                                          rdfs:range [ rdf:type owl:Class ;
+                                                       owl:unionOf ( metaheuristicOntology:DomainConstraint
+                                                                     metaheuristicOntology:Logical_Constraint
+                                                                     metaheuristicOntology:Mathematical_Constraint
+                                                                     metaheuristicOntology:solution_constraint
+                                                                   )
+                                                     ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasConstraintScope
+metaheuristicOntology:hasConstraintScope rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf owl:topObjectProperty ;
+                                         rdfs:domain metaheuristicOntology:constraints_scope ;
+                                         rdfs:range [ rdf:type owl:Class ;
+                                                      owl:unionOf ( metaheuristicOntology:GlobalConstraint
+                                                                    metaheuristicOntology:N-ary_Constraint
+                                                                    metaheuristicOntology:binary_Constraint
+                                                                    metaheuristicOntology:unary_Constraint
+                                                                  )
+                                                    ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasConstraintStrictness
+metaheuristicOntology:hasConstraintStrictness rdf:type owl:ObjectProperty ;
+                                              rdfs:subPropertyOf owl:topObjectProperty ;
+                                              rdfs:domain metaheuristicOntology:Constraint_strictness ;
+                                              rdfs:range [ rdf:type owl:Class ;
+                                                           owl:unionOf ( metaheuristicOntology:Soft_constraints
+                                                                         metaheuristicOntology:hard_constraints
+                                                                       )
+                                                         ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasCost
+metaheuristicOntology:hasCost rdf:type owl:ObjectProperty ;
+                              rdfs:subPropertyOf owl:topObjectProperty ;
+                              rdfs:domain metaheuristicOntology:constraints_Violation ;
+                              rdfs:range metaheuristicOntology:penalty_violation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasCouplingLevel
+metaheuristicOntology:hasCouplingLevel rdf:type owl:ObjectProperty ;
+                                       rdfs:domain metaheuristicOntology:coupling_level ;
+                                       rdfs:range [ rdf:type owl:Class ;
+                                                    owl:unionOf ( metaheuristicOntology:high_level_hybrids
+                                                                  metaheuristicOntology:low_level_hybrids
+                                                                )
+                                                  ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasDecisionVariable
+metaheuristicOntology:hasDecisionVariable rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf owl:topObjectProperty ;
+                                          rdfs:domain metaheuristicOntology:problem ;
+                                          rdfs:range metaheuristicOntology:decision_variable .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasDecisionVariableType
+metaheuristicOntology:hasDecisionVariableType rdf:type owl:ObjectProperty ;
+                                              rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                              rdfs:domain metaheuristicOntology:decision_variable ;
+                                              rdfs:range [ rdf:type owl:Class ;
+                                                           owl:unionOf ( metaheuristicOntology:binary_variables
+                                                                         metaheuristicOntology:continuous_variables
+                                                                         metaheuristicOntology:integer_variables
+                                                                       )
+                                                         ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasDomain
+metaheuristicOntology:hasDomain rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty ;
+                                rdfs:domain metaheuristicOntology:problem ;
+                                rdfs:range metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasDomainMapping
+metaheuristicOntology:hasDomainMapping rdf:type owl:ObjectProperty ;
+                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                       rdfs:domain metaheuristicOntology:problem_domain_mapping ;
+                                       rdfs:range <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> ,
+                                                  <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+ML> ,
+                                                  <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+Mathematical_programming> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasEvaluationCriteria
+metaheuristicOntology:hasEvaluationCriteria rdf:type owl:ObjectProperty ;
+                                            rdfs:domain metaheuristicOntology:satisfaction_goal ;
+                                            rdfs:range [ rdf:type owl:Class ;
+                                                         owl:unionOf ( metaheuristicOntology:goal_constraint
+                                                                       metaheuristicOntology:goal_feasability
+                                                                     )
+                                                       ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasFeasibility
+metaheuristicOntology:hasFeasibility rdf:type owl:ObjectProperty ;
+                                     rdfs:subPropertyOf owl:topObjectProperty ;
+                                     rdfs:domain metaheuristicOntology:solution ;
+                                     rdfs:range metaheuristicOntology:feasible_solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasGoal
+metaheuristicOntology:hasGoal rdf:type owl:ObjectProperty ;
+                              rdfs:subPropertyOf owl:topObjectProperty ;
+                              rdfs:domain metaheuristicOntology:problem ;
+                              rdfs:range metaheuristicOntology:goal .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasHybridCategory
+metaheuristicOntology:hasHybridCategory rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf metaheuristicOntology:hasCategory ;
+                                        rdfs:domain metaheuristicOntology:MH ;
+                                        rdfs:range metaheuristicOntology:hybrid_MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasHybridizationType
+metaheuristicOntology:hasHybridizationType rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                           rdfs:domain metaheuristicOntology:hybrid_MH ;
+                                           rdfs:range [ rdf:type owl:Class ;
+                                                        owl:unionOf ( metaheuristicOntology:operational
+                                                                      metaheuristicOntology:structural
+                                                                    )
+                                                      ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasInspirationSourceCategory
+metaheuristicOntology:hasInspirationSourceCategory rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf metaheuristicOntology:hasCategory ;
+                                                   rdfs:domain metaheuristicOntology:inspirationSource ;
+                                                   rdfs:range [ rdf:type owl:Class ;
+                                                                owl:unionOf ( metaheuristicOntology:evolution_based
+                                                                              metaheuristicOntology:human_based
+                                                                              metaheuristicOntology:mathematics_based
+                                                                              metaheuristicOntology:miscellaneous
+                                                                              metaheuristicOntology:music_based
+                                                                              metaheuristicOntology:physical_law
+                                                                            )
+                                                              ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasIntegrationStrategy
+metaheuristicOntology:hasIntegrationStrategy rdf:type owl:ObjectProperty ;
+                                             rdfs:subPropertyOf owl:topObjectProperty ;
+                                             rdfs:domain metaheuristicOntology:integration_strategy ;
+                                             rdfs:range metaheuristicOntology:cycle ,
+                                                        metaheuristicOntology:embedded ,
+                                                        metaheuristicOntology:parallel ,
+                                                        metaheuristicOntology:pipeline ,
+                                                        metaheuristicOntology:simultaneous .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasLocalSearchType
+metaheuristicOntology:hasLocalSearchType rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                         rdfs:domain metaheuristicOntology:single_solution_based_search .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasMethod
+metaheuristicOntology:hasMethod rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty ;
+                                rdfs:domain metaheuristicOntology:optimization_problems ;
+                                rdfs:range metaheuristicOntology:optimization_method .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasObjectiveFunction
+metaheuristicOntology:hasObjectiveFunction rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf owl:topObjectProperty ;
+                                           rdfs:domain metaheuristicOntology:problem ;
+                                           rdfs:range metaheuristicOntology:objective_function .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasObjectiveFunctionType
+metaheuristicOntology:hasObjectiveFunctionType rdf:type owl:ObjectProperty ;
+                                               rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                               rdfs:domain metaheuristicOntology:objective_function ;
+                                               rdfs:range [ rdf:type owl:Class ;
+                                                            owl:unionOf ( metaheuristicOntology:maximize_OF
+                                                                          metaheuristicOntology:minimize_OF
+                                                                        )
+                                                          ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasObjectiveGoal
+metaheuristicOntology:hasObjectiveGoal rdf:type owl:ObjectProperty ;
+                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                       rdfs:domain metaheuristicOntology:optimization_goal ;
+                                       rdfs:range [ rdf:type owl:Class ;
+                                                    owl:unionOf ( metaheuristicOntology:Maximization_goal
+                                                                  metaheuristicOntology:Minimization_goal
+                                                                )
+                                                  ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasObjectiveHandlingStrategy
+metaheuristicOntology:hasObjectiveHandlingStrategy rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf owl:topObjectProperty ;
+                                                   rdfs:domain metaheuristicOntology:objective_handling_strategy ;
+                                                   rdfs:range [ rdf:type owl:Class ;
+                                                                owl:unionOf ( metaheuristicOntology:multi_objective_handling
+                                                                              metaheuristicOntology:single_objective_handling
+                                                                            )
+                                                              ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasOptimizationType
+metaheuristicOntology:hasOptimizationType rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                          rdfs:domain metaheuristicOntology:optimization_method ;
+                                          rdfs:range metaheuristicOntology:continous_Optimization ,
+                                                     metaheuristicOntology:discrete_optimization .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasParameter
+metaheuristicOntology:hasParameter rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasParameterPreference
+metaheuristicOntology:hasParameterPreference rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasProblemFormulation
+metaheuristicOntology:hasProblemFormulation rdf:type owl:ObjectProperty ;
+                                            rdfs:domain metaheuristicOntology:problem ;
+                                            rdfs:range metaheuristicOntology:Problem_Formulation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasProblemType
+metaheuristicOntology:hasProblemType rdf:type owl:ObjectProperty ;
+                                     rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                     rdfs:domain metaheuristicOntology:problem ;
+                                     rdfs:range metaheuristicOntology:type .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasQualityReduction
+metaheuristicOntology:hasQualityReduction rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf owl:topObjectProperty ;
+                                          rdfs:domain metaheuristicOntology:constraints_Violation ;
+                                          rdfs:range metaheuristicOntology:degraded_violation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasResourceType
+metaheuristicOntology:hasResourceType rdf:type owl:ObjectProperty ;
+                                      rdfs:subPropertyOf metaheuristicOntology:hasType ;
+                                      rdfs:domain metaheuristicOntology:Resource_constraints ;
+                                      rdfs:range [ rdf:type owl:Class ;
+                                                   owl:unionOf ( metaheuristicOntology:Capacity_Constraint
+                                                                 metaheuristicOntology:cost_Constraint
+                                                                 metaheuristicOntology:time_Constraint
+                                                               )
+                                                 ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasResources
+metaheuristicOntology:hasResources rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf owl:topObjectProperty ;
+                                   rdfs:domain metaheuristicOntology:problem ;
+                                   rdfs:range metaheuristicOntology:resources .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSearch
+metaheuristicOntology:hasSearch rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSearchBehavior
+metaheuristicOntology:hasSearchBehavior rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf owl:topObjectProperty ;
+                                        rdf:type owl:FunctionalProperty ;
+                                        rdfs:domain metaheuristicOntology:MH ;
+                                        rdfs:range metaheuristicOntology:search_behavior .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSearchOutput
+metaheuristicOntology:hasSearchOutput rdf:type owl:ObjectProperty ;
+                                      rdfs:subPropertyOf metaheuristicOntology:hasSearch ;
+                                      rdfs:domain metaheuristicOntology:search_problems ;
+                                      rdfs:range metaheuristicOntology:search_output .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSearchProcess
+metaheuristicOntology:hasSearchProcess rdf:type owl:ObjectProperty ;
+                                       rdfs:subPropertyOf metaheuristicOntology:hasSearch ;
+                                       rdfs:domain metaheuristicOntology:search_problems ;
+                                       rdfs:range metaheuristicOntology:search_process .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSearchSpace
+metaheuristicOntology:hasSearchSpace rdf:type owl:ObjectProperty ;
+                                     rdfs:subPropertyOf metaheuristicOntology:hasSearch ;
+                                     rdfs:domain metaheuristicOntology:search_problems ;
+                                     rdfs:range metaheuristicOntology:search_space .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSolution
+metaheuristicOntology:hasSolution rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf owl:topObjectProperty ;
+                                  rdfs:domain metaheuristicOntology:problem ;
+                                  rdfs:range metaheuristicOntology:solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasState
+metaheuristicOntology:hasState rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf owl:topObjectProperty ;
+                               rdfs:domain metaheuristicOntology:initial_state ;
+                               rdfs:range metaheuristicOntology:state .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasType
+metaheuristicOntology:hasType rdf:type owl:ObjectProperty ;
+                              rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#isinfeasible
+metaheuristicOntology:isinfeasible rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf owl:topObjectProperty ;
+                                   rdfs:domain metaheuristicOntology:constraints_Violation ;
+                                   rdfs:range metaheuristicOntology:hard_violation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#optimizes
+metaheuristicOntology:optimizes rdf:type owl:ObjectProperty ;
+                                rdfs:domain metaheuristicOntology:solution ;
+                                rdfs:range metaheuristicOntology:objective_function .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#problemParameterOf
+metaheuristicOntology:problemParameterOf rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf metaheuristicOntology:specificParameters ;
+                                         rdfs:domain metaheuristicOntology:problem_Specific_parameters ;
+                                         rdfs:range metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#produces
+metaheuristicOntology:produces rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf owl:topObjectProperty ;
+                               rdfs:domain metaheuristicOntology:MH ;
+                               rdfs:range metaheuristicOntology:solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#realizes
+metaheuristicOntology:realizes rdf:type owl:ObjectProperty ;
+                               rdfs:domain metaheuristicOntology:specific_parameters ;
+                               rdfs:range metaheuristicOntology:Search_Control_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#recommendsAlgorithm
+metaheuristicOntology:recommendsAlgorithm rdf:type owl:ObjectProperty ;
+                                          rdfs:domain metaheuristicOntology:problem ;
+                                          rdfs:range metaheuristicOntology:algorithm ;
+                                          rdfs:comment "Problem → algorithm" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#satisfies
+metaheuristicOntology:satisfies rdf:type owl:ObjectProperty ;
+                                rdfs:subPropertyOf owl:topObjectProperty ;
+                                rdfs:domain metaheuristicOntology:solution ;
+                                rdfs:range metaheuristicOntology:solution_constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#satisfy
+metaheuristicOntology:satisfy rdf:type owl:ObjectProperty ;
+                              rdfs:domain metaheuristicOntology:constraints ;
+                              rdfs:range metaheuristicOntology:solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#solvedBy
+metaheuristicOntology:solvedBy rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf owl:topObjectProperty ;
+                               rdfs:domain metaheuristicOntology:problem ;
+                               rdfs:range metaheuristicOntology:algorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#solves
+metaheuristicOntology:solves rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf owl:topObjectProperty ;
+                             rdfs:domain metaheuristicOntology:MH ;
+                             rdfs:range metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#specificParameters
+metaheuristicOntology:specificParameters rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#uses
+metaheuristicOntology:uses rdf:type owl:ObjectProperty ;
+                           rdfs:domain metaheuristicOntology:solution ;
+                           rdfs:range metaheuristicOntology:decision_variable .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#appliesToBehavior
+metaheuristicOntology:appliesToBehavior rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain metaheuristicOntology:Search_Control_parameters ;
+                                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#familyParameterOf
+metaheuristicOntology:familyParameterOf rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain metaheuristicOntology:Family_Specific_Parameter ;
+                                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasConfidenceLevel
+metaheuristicOntology:hasConfidenceLevel rdf:type owl:DatatypeProperty ;
+                                         rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasJustification
+metaheuristicOntology:hasJustification rdf:type owl:DatatypeProperty ;
+                                       rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                       rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasPreferredLevel
+metaheuristicOntology:hasPreferredLevel rdf:type owl:DatatypeProperty ;
+                                        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSolutionRequirement
+metaheuristicOntology:hasSolutionRequirement rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain metaheuristicOntology:problem ;
+                                             rdfs:range xsd:string ;
+                                             rdfs:comment "\"requires approximate\" vs \"requires exact\"" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hasSource
+metaheuristicOntology:hasSource rdf:type owl:DatatypeProperty ;
+                                rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#isConditional
+metaheuristicOntology:isConditional rdf:type owl:DatatypeProperty ;
+                                    rdfs:domain metaheuristicOntology:Parameter_Preference ;
+                                    rdfs:range xsd:double .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#usesMemory
+metaheuristicOntology:usesMemory rdf:type owl:DatatypeProperty ;
+                                 rdfs:domain metaheuristicOntology:MH ;
+                                 rdfs:range xsd:boolean .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Agriculture
+metaheuristicOntology:Agriculture rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Agronomy_and_crop_science
+metaheuristicOntology:Agronomy_and_crop_science rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:Agriculture .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Algebraic_Constraint
+metaheuristicOntology:Algebraic_Constraint rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:Mathematical_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Algorithm_Specific_Parameter
+metaheuristicOntology:Algorithm_Specific_Parameter rdf:type owl:Class ;
+                                                   rdfs:subClassOf metaheuristicOntology:specific_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ApproximateAlgorithm
+metaheuristicOntology:ApproximateAlgorithm rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:algorithm ;
+                                           owl:disjointWith metaheuristicOntology:ExactAlgorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Biomedical_and_Pharmaceutical_Sciences
+metaheuristicOntology:Biomedical_and_Pharmaceutical_Sciences rdf:type owl:Class ;
+                                                             rdfs:subClassOf metaheuristicOntology:healthcare .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Bound_Constraint
+metaheuristicOntology:Bound_Constraint rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:Inequality_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Capacity_Constraint
+metaheuristicOntology:Capacity_Constraint rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Resource_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Chemical_and_Environmental_Engineering
+metaheuristicOntology:Chemical_and_Environmental_Engineering rdf:type owl:Class ;
+                                                             rdfs:subClassOf metaheuristicOntology:engineering .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Chemistry_based
+metaheuristicOntology:Chemistry_based rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:physical_law ;
+                                      owl:disjointWith metaheuristicOntology:physics_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Clinical_Delivery
+metaheuristicOntology:Clinical_Delivery rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:healthcare .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Completely_Observable_State
+metaheuristicOntology:Completely_Observable_State rdf:type owl:Class ;
+                                                  rdfs:subClassOf metaheuristicOntology:state ;
+                                                  owl:disjointWith metaheuristicOntology:Partially_Observable_State .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Constraint_strictness
+metaheuristicOntology:Constraint_strictness rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Corporate_Finance
+metaheuristicOntology:Corporate_Finance rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:finance .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Digital_Marketing
+metaheuristicOntology:Digital_Marketing rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:marketing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#DistributionNetworkDesign
+metaheuristicOntology:DistributionNetworkDesign rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:Logistics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#DomainConstraint
+metaheuristicOntology:DomainConstraint rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:constraint_nature .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Effectiveness
+metaheuristicOntology:Effectiveness rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:characteristic .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Electrical_and_Systems_Engineering
+metaheuristicOntology:Electrical_and_Systems_Engineering rdf:type owl:Class ;
+                                                         rdfs:subClassOf metaheuristicOntology:engineering .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Energy
+metaheuristicOntology:Energy rdf:type owl:Class ;
+                             rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Equality_Constraint
+metaheuristicOntology:Equality_Constraint rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Algebraic_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ExactAlgorithm
+metaheuristicOntology:ExactAlgorithm rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:algorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#FacilityLayoutDesign
+metaheuristicOntology:FacilityLayoutDesign rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:Manufacturing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Family_Specific_Parameter
+metaheuristicOntology:Family_Specific_Parameter rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:specific_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Finiteness
+metaheuristicOntology:Finiteness rdf:type owl:Class ;
+                                 rdfs:subClassOf metaheuristicOntology:characteristic .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Fintech
+metaheuristicOntology:Fintech rdf:type owl:Class ;
+                              rdfs:subClassOf metaheuristicOntology:finance .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GlobalConstraint
+metaheuristicOntology:GlobalConstraint rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:constraints_scope .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Health_Systems
+metaheuristicOntology:Health_Systems rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:healthcare .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Inequality_Constraint
+metaheuristicOntology:Inequality_Constraint rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:Algebraic_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#InventoryManagement
+metaheuristicOntology:InventoryManagement rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Logistics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Investment_and_Asset_Managemen
+metaheuristicOntology:Investment_and_Asset_Managemen rdf:type owl:Class ;
+                                                     rdfs:subClassOf metaheuristicOntology:finance .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Linear_Inequality_Constraint
+metaheuristicOntology:Linear_Inequality_Constraint rdf:type owl:Class ;
+                                                   rdfs:subClassOf metaheuristicOntology:Inequality_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Livestock_and_Animal_Husbandry
+metaheuristicOntology:Livestock_and_Animal_Husbandry rdf:type owl:Class ;
+                                                     rdfs:subClassOf metaheuristicOntology:Agriculture .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Logical_Constraint
+metaheuristicOntology:Logical_Constraint rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:constraint_nature .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Logistics
+metaheuristicOntology:Logistics rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH
+metaheuristicOntology:MH rdf:type owl:Class ;
+                         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                           owl:onProperty metaheuristicOntology:produces ;
+                                           owl:someValuesFrom metaheuristicOntology:solution
+                                         ] ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty metaheuristicOntology:solves ;
+                                           owl:someValuesFrom metaheuristicOntology:problem
+                                         ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Manufacturing
+metaheuristicOntology:Manufacturing rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Market_Research
+metaheuristicOntology:Market_Research rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:marketing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Marketing_Operations_and_Analytics
+metaheuristicOntology:Marketing_Operations_and_Analytics rdf:type owl:Class ;
+                                                         rdfs:subClassOf metaheuristicOntology:marketing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Mathematical_Constraint
+metaheuristicOntology:Mathematical_Constraint rdf:type owl:Class ;
+                                              rdfs:subClassOf metaheuristicOntology:constraint_nature .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Maximization_goal
+metaheuristicOntology:Maximization_goal rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:optimization_goal ;
+                                        owl:disjointWith metaheuristicOntology:Minimization_goal .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Minimization_goal
+metaheuristicOntology:Minimization_goal rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:optimization_goal .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MotionControl
+metaheuristicOntology:MotionControl rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:Robotics ;
+                                    owl:disjointWith metaheuristicOntology:PathPlanning .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#N-ary_Constraint
+metaheuristicOntology:N-ary_Constraint rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:constraints_scope .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NP
+metaheuristicOntology:NP rdf:type owl:Class ;
+                         rdfs:subClassOf metaheuristicOntology:theoretical_complexity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NP_Complete
+metaheuristicOntology:NP_Complete rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:NP .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NP_Hard
+metaheuristicOntology:NP_Hard rdf:type owl:Class ;
+                              rdfs:subClassOf metaheuristicOntology:theoretical_complexity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NetworkDesign
+metaheuristicOntology:NetworkDesign rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:Telecommunications .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Operational_and_Business_Software
+metaheuristicOntology:Operational_and_Business_Software rdf:type owl:Class ;
+                                                        rdfs:subClassOf metaheuristicOntology:Telecommunications .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#P
+metaheuristicOntology:P rdf:type owl:Class ;
+                        rdfs:subClassOf metaheuristicOntology:NP .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Parameter_Control
+metaheuristicOntology:Parameter_Control rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:Parameter_Setting_Mechanism .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Parameter_Preference
+metaheuristicOntology:Parameter_Preference rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Parameter_Setting_Mechanism
+metaheuristicOntology:Parameter_Setting_Mechanism rdf:type owl:Class ;
+                                                  rdfs:subClassOf metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Parameter_Tuning
+metaheuristicOntology:Parameter_Tuning rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:Parameter_Setting_Mechanism .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Partially_Observable_State
+metaheuristicOntology:Partially_Observable_State rdf:type owl:Class ;
+                                                 rdfs:subClassOf metaheuristicOntology:state .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PathPlanning
+metaheuristicOntology:PathPlanning rdf:type owl:Class ;
+                                   rdfs:subClassOf metaheuristicOntology:Robotics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PerformanceMetric
+metaheuristicOntology:PerformanceMetric rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Physical_Infrastructure_and_Mechanical_Systems
+metaheuristicOntology:Physical_Infrastructure_and_Mechanical_Systems rdf:type owl:Class ;
+                                                                     rdfs:subClassOf metaheuristicOntology:engineering .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PowerGridOptimization
+metaheuristicOntology:PowerGridOptimization rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:Energy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Precision_and_Smart_Farming
+metaheuristicOntology:Precision_and_Smart_Farming rdf:type owl:Class ;
+                                                  rdfs:subClassOf metaheuristicOntology:Agriculture .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Preference_Constraint
+metaheuristicOntology:Preference_Constraint rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:Soft_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Problem_Formulation
+metaheuristicOntology:Problem_Formulation rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ProcessOptimization
+metaheuristicOntology:ProcessOptimization rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Manufacturing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ProductionScheduling
+metaheuristicOntology:ProductionScheduling rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:Manufacturing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#RenewableEnergyScheduling
+metaheuristicOntology:RenewableEnergyScheduling rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:Energy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Resource_constraints
+metaheuristicOntology:Resource_constraints rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:DomainConstraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Retail_and_Commercial_Banking
+metaheuristicOntology:Retail_and_Commercial_Banking rdf:type owl:Class ;
+                                                    rdfs:subClassOf metaheuristicOntology:finance .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Robotics
+metaheuristicOntology:Robotics rdf:type owl:Class ;
+                               rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Search_Control_parameters
+metaheuristicOntology:Search_Control_parameters rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SmartGridManagement
+metaheuristicOntology:SmartGridManagement rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Energy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Soft_constraints
+metaheuristicOntology:Soft_constraints rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:Constraint_strictness ;
+                                       owl:disjointWith metaheuristicOntology:hard_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Software_and_Systems_Architecture
+metaheuristicOntology:Software_and_Systems_Architecture rdf:type owl:Class ;
+                                                        rdfs:subClassOf metaheuristicOntology:engineering .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Strategic_and_Brand_Management
+metaheuristicOntology:Strategic_and_Brand_Management rdf:type owl:Class ;
+                                                     rdfs:subClassOf metaheuristicOntology:marketing .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Telecommunications
+metaheuristicOntology:Telecommunications rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Temporal_Constraint
+metaheuristicOntology:Temporal_Constraint rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:DomainConstraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Topological_Constraint
+metaheuristicOntology:Topological_Constraint rdf:type owl:Class ;
+                                             rdfs:subClassOf metaheuristicOntology:DomainConstraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#VehicleRoutingProblem
+metaheuristicOntology:VehicleRoutingProblem rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:Logistics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Weighted_Constraint
+metaheuristicOntology:Weighted_Constraint rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Soft_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#WirelessCommunications
+metaheuristicOntology:WirelessCommunications rdf:type owl:Class ;
+                                             rdfs:subClassOf metaheuristicOntology:Telecommunications .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Wireline_and_OpticalInfrastructure
+metaheuristicOntology:Wireline_and_OpticalInfrastructure rdf:type owl:Class ;
+                                                         rdfs:subClassOf metaheuristicOntology:Telecommunications .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#advanced_local_search
+metaheuristicOntology:advanced_local_search rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:single_solution_based_search ;
+                                            owl:disjointWith metaheuristicOntology:local_search_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#aggregation_based_hybrid
+metaheuristicOntology:aggregation_based_hybrid rdf:type owl:Class ;
+                                               rdfs:subClassOf metaheuristicOntology:multi_objective_handling .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#algorithm
+metaheuristicOntology:algorithm rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#algorithm_criteria
+metaheuristicOntology:algorithm_criteria rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:algorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#algorithm_logic
+metaheuristicOntology:algorithm_logic rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:parameter .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#algorithmic_diversity
+metaheuristicOntology:algorithmic_diversity rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:structural .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#allocation_problem
+metaheuristicOntology:allocation_problem rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:operation_research .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#answer
+metaheuristicOntology:answer rdf:type owl:Class ;
+                             rdfs:subClassOf metaheuristicOntology:decision_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#asymptotic_complexity
+metaheuristicOntology:asymptotic_complexity rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:complexity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#binary_Constraint
+metaheuristicOntology:binary_Constraint rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:constraints_scope .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#binary_variables
+metaheuristicOntology:binary_variables rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:decision_variable .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#boundary_constraint
+metaheuristicOntology:boundary_constraint rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:Mathematical_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#characteristic
+metaheuristicOntology:characteristic rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:algorithm_criteria .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#classification
+metaheuristicOntology:classification rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:machine_learning_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#clustering
+metaheuristicOntology:clustering rdf:type owl:Class ;
+                                 rdfs:subClassOf metaheuristicOntology:machine_learning_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#combinatorial_Optimization
+metaheuristicOntology:combinatorial_Optimization rdf:type owl:Class ;
+                                                 rdfs:subClassOf metaheuristicOntology:discrete_optimization ;
+                                                 owl:disjointWith metaheuristicOntology:continous_Optimization .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#complexity
+metaheuristicOntology:complexity rdf:type owl:Class ;
+                                 rdfs:subClassOf metaheuristicOntology:algorithm_criteria .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#computational_problems
+metaheuristicOntology:computational_problems rdf:type owl:Class ;
+                                             rdfs:subClassOf metaheuristicOntology:type .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#computational_resources
+metaheuristicOntology:computational_resources rdf:type owl:Class ;
+                                              rdfs:subClassOf metaheuristicOntology:resources .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#computer_science
+metaheuristicOntology:computer_science rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#conjunction_constraints
+metaheuristicOntology:conjunction_constraints rdf:type owl:Class ;
+                                              rdfs:subClassOf metaheuristicOntology:Logical_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#constraint_nature
+metaheuristicOntology:constraint_nature rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#constraints
+metaheuristicOntology:constraints rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#constraints_Violation
+metaheuristicOntology:constraints_Violation rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#constraints_scope
+metaheuristicOntology:constraints_scope rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#continous_Optimization
+metaheuristicOntology:continous_Optimization rdf:type owl:Class ;
+                                             rdfs:subClassOf metaheuristicOntology:optimization_method .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#continuous_variables
+metaheuristicOntology:continuous_variables rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:decision_variable .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#cost_Constraint
+metaheuristicOntology:cost_Constraint rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:Resource_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#coupling_level
+metaheuristicOntology:coupling_level rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:structural .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#cycle
+metaheuristicOntology:cycle rdf:type owl:Class ;
+                            rdfs:subClassOf metaheuristicOntology:integration_strategy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#decision_problems
+metaheuristicOntology:decision_problems rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:computational_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#decision_variable
+metaheuristicOntology:decision_variable rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:Problem_Formulation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#decomposition_based_hybrid
+metaheuristicOntology:decomposition_based_hybrid rdf:type owl:Class ;
+                                                 rdfs:subClassOf metaheuristicOntology:multi_objective_handling .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#definiteness
+metaheuristicOntology:definiteness rdf:type owl:Class ;
+                                   rdfs:subClassOf metaheuristicOntology:characteristic .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#degraded_violation
+metaheuristicOntology:degraded_violation rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:constraints_Violation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#discrete_optimization
+metaheuristicOntology:discrete_optimization rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:optimization_method .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#disjunction_constraints
+metaheuristicOntology:disjunction_constraints rdf:type owl:Class ;
+                                              rdfs:subClassOf metaheuristicOntology:Logical_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#domain_of_application
+metaheuristicOntology:domain_of_application rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#dynamic_problem
+metaheuristicOntology:dynamic_problem rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:temporal_problem ;
+                                      owl:disjointWith metaheuristicOntology:static_problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#economics
+metaheuristicOntology:economics rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#embedded
+metaheuristicOntology:embedded rdf:type owl:Class ;
+                               rdfs:subClassOf metaheuristicOntology:integration_strategy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#engineering
+metaheuristicOntology:engineering rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#evolution_based
+metaheuristicOntology:evolution_based rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:inspirationSource ;
+                                      owl:disjointWith metaheuristicOntology:human_based ,
+                                                       metaheuristicOntology:mathematics_based ,
+                                                       metaheuristicOntology:miscellaneous ,
+                                                       metaheuristicOntology:music_based ,
+                                                       metaheuristicOntology:physical_law ,
+                                                       metaheuristicOntology:swarm_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#feasible_solution
+metaheuristicOntology:feasible_solution rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#finance
+metaheuristicOntology:finance rdf:type owl:Class ;
+                              rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#game_theory
+metaheuristicOntology:game_theory rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:economics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#general_parameters
+metaheuristicOntology:general_parameters rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#goal
+metaheuristicOntology:goal rdf:type owl:Class ;
+                           rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#goal_constraint
+metaheuristicOntology:goal_constraint rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:satisfaction_goal ;
+                                      owl:disjointWith metaheuristicOntology:goal_feasability .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#goal_feasability
+metaheuristicOntology:goal_feasability rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:satisfaction_goal .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hard_constraints
+metaheuristicOntology:hard_constraints rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:Constraint_strictness .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hard_violation
+metaheuristicOntology:hard_violation rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:constraints_Violation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#healthcare
+metaheuristicOntology:healthcare rdf:type owl:Class ;
+                                 rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#heterogeneous_hybrids
+metaheuristicOntology:heterogeneous_hybrids rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:algorithmic_diversity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#high_level_hybrids
+metaheuristicOntology:high_level_hybrids rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:coupling_level .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#homogeneous_hybrids
+metaheuristicOntology:homogeneous_hybrids rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:algorithmic_diversity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#human_based
+metaheuristicOntology:human_based rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:inspirationSource ;
+                                  owl:disjointWith metaheuristicOntology:mathematics_based ,
+                                                   metaheuristicOntology:miscellaneous ,
+                                                   metaheuristicOntology:music_based ,
+                                                   metaheuristicOntology:physical_law ,
+                                                   metaheuristicOntology:swarm_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#human_resources
+metaheuristicOntology:human_resources rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:resources .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hybrid_MH
+metaheuristicOntology:hybrid_MH rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:MH ;
+                                owl:disjointWith metaheuristicOntology:search_behavior .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#initial_state
+metaheuristicOntology:initial_state rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#input
+metaheuristicOntology:input rdf:type owl:Class ;
+                            rdfs:subClassOf metaheuristicOntology:characteristic .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#inspirationSource
+metaheuristicOntology:inspirationSource rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#integer_variables
+metaheuristicOntology:integer_variables rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:decision_variable .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#integration_strategy
+metaheuristicOntology:integration_strategy rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:operational .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#lexicographic_Constraint
+metaheuristicOntology:lexicographic_Constraint rdf:type owl:Class ;
+                                               rdfs:subClassOf metaheuristicOntology:Soft_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#local_search_based
+metaheuristicOntology:local_search_based rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:single_solution_based_search .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#low_level_hybrids
+metaheuristicOntology:low_level_hybrids rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:coupling_level .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#machine_learning_problems
+metaheuristicOntology:machine_learning_problems rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:computational_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#market_equilibrium
+metaheuristicOntology:market_equilibrium rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:economics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#marketing
+metaheuristicOntology:marketing rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#material_resources
+metaheuristicOntology:material_resources rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:resources .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#mathematics_based
+metaheuristicOntology:mathematics_based rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:inspirationSource ;
+                                        owl:disjointWith metaheuristicOntology:miscellaneous ,
+                                                         metaheuristicOntology:music_based ,
+                                                         metaheuristicOntology:physical_law ,
+                                                         metaheuristicOntology:swarm_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#maximize_OF
+metaheuristicOntology:maximize_OF rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:objective_function ;
+                                  owl:disjointWith metaheuristicOntology:minimize_OF .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#minimize_OF
+metaheuristicOntology:minimize_OF rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:objective_function .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#miscellaneous
+metaheuristicOntology:miscellaneous rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:inspirationSource ;
+                                    owl:disjointWith metaheuristicOntology:music_based ,
+                                                     metaheuristicOntology:physical_law ,
+                                                     metaheuristicOntology:swarm_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#multi_objective_handling
+metaheuristicOntology:multi_objective_handling rdf:type owl:Class ;
+                                               rdfs:subClassOf metaheuristicOntology:objective_handling_strategy ;
+                                               owl:disjointWith metaheuristicOntology:single_objective_handling .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#music_based
+metaheuristicOntology:music_based rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:inspirationSource ;
+                                  owl:disjointWith metaheuristicOntology:physical_law ,
+                                                   metaheuristicOntology:swarm_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#negation_constraints
+metaheuristicOntology:negation_constraints rdf:type owl:Class ;
+                                           rdfs:subClassOf metaheuristicOntology:Logical_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#non_Linear_Inequality_Constraint
+metaheuristicOntology:non_Linear_Inequality_Constraint rdf:type owl:Class ;
+                                                       rdfs:subClassOf metaheuristicOntology:Inequality_Constraint .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#objective_function
+metaheuristicOntology:objective_function rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:Problem_Formulation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#objective_handling_strategy
+metaheuristicOntology:objective_handling_strategy rdf:type owl:Class ;
+                                                  rdfs:subClassOf metaheuristicOntology:operational .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#operation_research
+metaheuristicOntology:operation_research rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:domain_of_application .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#operational
+metaheuristicOntology:operational rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:hybrid_MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#optimal_solution
+metaheuristicOntology:optimal_solution rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:feasible_solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#optimization_goal
+metaheuristicOntology:optimization_goal rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:goal ;
+                                        owl:disjointWith metaheuristicOntology:satisfaction_goal .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#optimization_method
+metaheuristicOntology:optimization_method rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:optimization_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#optimization_problems
+metaheuristicOntology:optimization_problems rdf:type owl:Class ;
+                                            rdfs:subClassOf metaheuristicOntology:type .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#output
+metaheuristicOntology:output rdf:type owl:Class ;
+                             rdfs:subClassOf metaheuristicOntology:characteristic .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#parallel
+metaheuristicOntology:parallel rdf:type owl:Class ;
+                               rdfs:subClassOf metaheuristicOntology:integration_strategy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#parameter
+metaheuristicOntology:parameter rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:algorithm_criteria .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#parameters
+metaheuristicOntology:parameters rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#pareto_based_hybrid
+metaheuristicOntology:pareto_based_hybrid rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:multi_objective_handling .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#penalty_violation
+metaheuristicOntology:penalty_violation rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:constraints_Violation .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#physical_law
+metaheuristicOntology:physical_law rdf:type owl:Class ;
+                                   rdfs:subClassOf metaheuristicOntology:inspirationSource ;
+                                   owl:disjointWith metaheuristicOntology:swarm_based .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#physics_based
+metaheuristicOntology:physics_based rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:physical_law .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#pipeline
+metaheuristicOntology:pipeline rdf:type owl:Class ;
+                               rdfs:subClassOf metaheuristicOntology:integration_strategy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#population_based_search
+metaheuristicOntology:population_based_search rdf:type owl:Class ;
+                                              rdfs:subClassOf metaheuristicOntology:search_behavior ;
+                                              owl:disjointWith metaheuristicOntology:single_solution_based_search .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#problem
+metaheuristicOntology:problem rdf:type owl:Class ;
+                              rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                owl:onProperty metaheuristicOntology:hasSolution ;
+                                                owl:someValuesFrom metaheuristicOntology:solution
+                                              ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#problem_Specific_parameters
+metaheuristicOntology:problem_Specific_parameters rdf:type owl:Class ;
+                                                  rdfs:subClassOf metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#problem_domain_mapping
+metaheuristicOntology:problem_domain_mapping rdf:type owl:Class ;
+                                             rdfs:subClassOf metaheuristicOntology:operational .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#regression
+metaheuristicOntology:regression rdf:type owl:Class ;
+                                 rdfs:subClassOf metaheuristicOntology:machine_learning_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#resources
+metaheuristicOntology:resources rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#routing_problem
+metaheuristicOntology:routing_problem rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:operation_research .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#satisfaction_goal
+metaheuristicOntology:satisfaction_goal rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:goal .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#scheduling_problem
+metaheuristicOntology:scheduling_problem rdf:type owl:Class ;
+                                         rdfs:subClassOf metaheuristicOntology:operation_research .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#search_behavior
+metaheuristicOntology:search_behavior rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:MH ,
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty metaheuristicOntology:hasSearchBehavior ;
+                                                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                        owl:onClass metaheuristicOntology:search_behavior
+                                                      ] .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#search_output
+metaheuristicOntology:search_output rdf:type owl:Class ;
+                                    rdfs:subClassOf metaheuristicOntology:search_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#search_problems
+metaheuristicOntology:search_problems rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:computational_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#search_process
+metaheuristicOntology:search_process rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:search_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#search_space
+metaheuristicOntology:search_space rdf:type owl:Class ;
+                                   rdfs:subClassOf metaheuristicOntology:search_problems .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#simultaneous
+metaheuristicOntology:simultaneous rdf:type owl:Class ;
+                                   rdfs:subClassOf metaheuristicOntology:integration_strategy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#single_objective_handling
+metaheuristicOntology:single_objective_handling rdf:type owl:Class ;
+                                                rdfs:subClassOf metaheuristicOntology:objective_handling_strategy .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#single_solution_based_search
+metaheuristicOntology:single_solution_based_search rdf:type owl:Class ;
+                                                   rdfs:subClassOf metaheuristicOntology:search_behavior .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#solution
+metaheuristicOntology:solution rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#solution_constraint
+metaheuristicOntology:solution_constraint rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:constraint_nature .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#space
+metaheuristicOntology:space rdf:type owl:Class ;
+                            rdfs:subClassOf metaheuristicOntology:asymptotic_complexity ;
+                            owl:disjointWith metaheuristicOntology:time .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#specific_parameters
+metaheuristicOntology:specific_parameters rdf:type owl:Class ;
+                                          rdfs:subClassOf metaheuristicOntology:parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#state
+metaheuristicOntology:state rdf:type owl:Class ;
+                            rdfs:subClassOf metaheuristicOntology:initial_state .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#static_problem
+metaheuristicOntology:static_problem rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:temporal_problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#stopping_criteria
+metaheuristicOntology:stopping_criteria rdf:type owl:Class ;
+                                        rdfs:subClassOf metaheuristicOntology:parameter .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#structural
+metaheuristicOntology:structural rdf:type owl:Class ;
+                                 rdfs:subClassOf metaheuristicOntology:hybrid_MH .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#supply_chain
+metaheuristicOntology:supply_chain rdf:type owl:Class ;
+                                   rdfs:subClassOf metaheuristicOntology:economics .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#swarm_based
+metaheuristicOntology:swarm_based rdf:type owl:Class ;
+                                  rdfs:subClassOf metaheuristicOntology:inspirationSource .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#temporal_problem
+metaheuristicOntology:temporal_problem rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:type .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#theoretical_complexity
+metaheuristicOntology:theoretical_complexity rdf:type owl:Class ;
+                                             rdfs:subClassOf metaheuristicOntology:complexity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#time
+metaheuristicOntology:time rdf:type owl:Class ;
+                           rdfs:subClassOf metaheuristicOntology:asymptotic_complexity .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#time_Constraint
+metaheuristicOntology:time_Constraint rdf:type owl:Class ;
+                                      rdfs:subClassOf metaheuristicOntology:Resource_constraints .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#time_resources
+metaheuristicOntology:time_resources rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:resources .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#type
+metaheuristicOntology:type rdf:type owl:Class ;
+                           rdfs:subClassOf metaheuristicOntology:problem .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#unary_Constraint
+metaheuristicOntology:unary_Constraint rdf:type owl:Class ;
+                                       rdfs:subClassOf metaheuristicOntology:constraints_scope .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#valid_solution
+metaheuristicOntology:valid_solution rdf:type owl:Class ;
+                                     rdfs:subClassOf metaheuristicOntology:solution .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#variables
+metaheuristicOntology:variables rdf:type owl:Class ;
+                                rdfs:subClassOf metaheuristicOntology:parameter .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH
+<http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> rdf:type owl:Class ;
+                                                                                rdfs:subClassOf metaheuristicOntology:problem_domain_mapping .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+ML
+<http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+ML> rdf:type owl:Class ;
+                                                                                rdfs:subClassOf metaheuristicOntology:problem_domain_mapping .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+Mathematical_programming
+<http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+Mathematical_programming> rdf:type owl:Class ;
+                                                                                                      rdfs:subClassOf metaheuristicOntology:problem_domain_mapping .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ABC-HC_hybrid
+metaheuristicOntology:ABC-HC_hybrid rdf:type owl:NamedIndividual ,
+                                             <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ACO-GA_hybrid
+metaheuristicOntology:ACO-GA_hybrid rdf:type owl:NamedIndividual ,
+                                             <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ACO_instance1
+metaheuristicOntology:ACO_instance1 rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:ApproximateAlgorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#AcceptanceProbability
+metaheuristicOntology:AcceptanceProbability rdf:type owl:NamedIndividual ,
+                                                     metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                            metaheuristicOntology:affects metaheuristicOntology:ExplorationExploitationBalance ;
+                                            metaheuristicOntology:algorithmParameterOf metaheuristicOntology:simulated_annealing ;
+                                            metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                                           metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#AdaptiveControl
+metaheuristicOntology:AdaptiveControl rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Parameter_Control ;
+                                      metaheuristicOntology:affects metaheuristicOntology:ConvergenceSpeed ,
+                                                                    metaheuristicOntology:ExplorationExploitationBalance .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#AdjustmentMagnitude
+metaheuristicOntology:AdjustmentMagnitude rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:Family_Specific_Parameter ;
+                                          metaheuristicOntology:realizes metaheuristicOntology:RandomnessLevel ,
+                                                                         metaheuristicOntology:StepSize ;
+                                          metaheuristicOntology:familyParameterOf "Music Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#AssimilationCoefficient
+metaheuristicOntology:AssimilationCoefficient rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                              metaheuristicOntology:algorithmParameterOf metaheuristicOntology:Imperialist_Competitive_Algorithm ;
+                                              metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#AttractionLeaderCoefficient
+metaheuristicOntology:AttractionLeaderCoefficient rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:Family_Specific_Parameter ;
+                                                  metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                                  metaheuristicOntology:familyParameterOf "Swarm Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#BranchAndBound_instance1
+metaheuristicOntology:BranchAndBound_instance1 rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:ExactAlgorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#CognitiveCoefficient
+metaheuristicOntology:CognitiveCoefficient rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                           metaheuristicOntology:algorithmParameterOf metaheuristicOntology:praticle_swarm_optimization ;
+                                           metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ComputationalCost
+metaheuristicOntology:ComputationalCost rdf:type owl:NamedIndividual ,
+                                                 metaheuristicOntology:PerformanceMetric .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ConvergenceSpeed
+metaheuristicOntology:ConvergenceSpeed rdf:type owl:NamedIndividual ,
+                                                metaheuristicOntology:PerformanceMetric .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#CoolingRate
+metaheuristicOntology:CoolingRate rdf:type owl:NamedIndividual ,
+                                           metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                  metaheuristicOntology:affects metaheuristicOntology:ConvergenceSpeed ,
+                                                                metaheuristicOntology:ExplorationExploitationBalance ;
+                                  metaheuristicOntology:algorithmParameterOf metaheuristicOntology:simulated_annealing ;
+                                  metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#CrossoverRate
+metaheuristicOntology:CrossoverRate rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                    metaheuristicOntology:affects metaheuristicOntology:ConvergenceSpeed ,
+                                                                  metaheuristicOntology:ExplorationExploitationBalance ,
+                                                                  metaheuristicOntology:SolutionQuality ;
+                                    metaheuristicOntology:algorithmParameterOf metaheuristicOntology:genetic_algorithm ;
+                                    metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#DecayFactorA
+metaheuristicOntology:DecayFactorA rdf:type owl:NamedIndividual ,
+                                            metaheuristicOntology:Family_Specific_Parameter ;
+                                   metaheuristicOntology:familyParameterOf "swarm based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#DecayScalingSchedule
+metaheuristicOntology:DecayScalingSchedule rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:Family_Specific_Parameter ;
+                                           metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                                          metaheuristicOntology:ExplorationRate ;
+                                           metaheuristicOntology:familyParameterOf "Physics Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#DesignOfExperiments
+metaheuristicOntology:DesignOfExperiments rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:Parameter_Tuning ;
+                                          metaheuristicOntology:affects metaheuristicOntology:ComputationalCost ,
+                                                                        metaheuristicOntology:SolutionQuality .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#DeterministicControl
+metaheuristicOntology:DeterministicControl rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:Parameter_Control .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ElitismRate
+metaheuristicOntology:ElitismRate rdf:type owl:NamedIndividual ,
+                                           metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                  metaheuristicOntology:algorithmParameterOf metaheuristicOntology:genetic_algorithm ;
+                                  metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#EmigrationRate
+metaheuristicOntology:EmigrationRate rdf:type owl:NamedIndividual ,
+                                              metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                     metaheuristicOntology:algorithmParameterOf metaheuristicOntology:biogeography_based_optimization ;
+                                     metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#EnergyThreshold
+metaheuristicOntology:EnergyThreshold rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Family_Specific_Parameter ;
+                                      metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                      metaheuristicOntology:familyParameterOf "Chemistry Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#EvaporationRate
+metaheuristicOntology:EvaporationRate rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                      metaheuristicOntology:algorithmParameterOf metaheuristicOntology:genetic_algorithm ;
+                                      metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ExploitationRate
+metaheuristicOntology:ExploitationRate rdf:type owl:NamedIndividual ,
+                                                metaheuristicOntology:Search_Control_parameters ;
+                                       metaheuristicOntology:appliesToBehavior "PopulationBased" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ExplorationExploitationBalance
+metaheuristicOntology:ExplorationExploitationBalance rdf:type owl:NamedIndividual ,
+                                                              metaheuristicOntology:PerformanceMetric .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ExplorationExploitationScheduler
+metaheuristicOntology:ExplorationExploitationScheduler rdf:type owl:NamedIndividual ,
+                                                                metaheuristicOntology:Family_Specific_Parameter ;
+                                                       metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                                                      metaheuristicOntology:ExplorationRate ;
+                                                       metaheuristicOntology:familyParameterOf "Swarm Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ExplorationRate
+metaheuristicOntology:ExplorationRate rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Search_Control_parameters ;
+                                      metaheuristicOntology:appliesToBehavior "PopulationBased" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ForceInteractionStrength
+metaheuristicOntology:ForceInteractionStrength rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:Family_Specific_Parameter ;
+                                               metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                               metaheuristicOntology:familyParameterOf "Physics Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA-PSO_hybrid
+metaheuristicOntology:GA-PSO_hybrid rdf:type owl:NamedIndividual ,
+                                             <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA-SA_hybrid
+metaheuristicOntology:GA-SA_hybrid rdf:type owl:NamedIndividual ,
+                                            <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA-TS_hybrid
+metaheuristicOntology:GA-TS_hybrid rdf:type owl:NamedIndividual ,
+                                            <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA_PopSizePref
+metaheuristicOntology:GA_PopSizePref rdf:type owl:NamedIndividual ,
+                                              metaheuristicOntology:Parameter_Preference ;
+                                     metaheuristicOntology:forAlgorithm metaheuristicOntology:genetic_algorithm ;
+                                     metaheuristicOntology:hasConfidenceLevel "High" ;
+                                     metaheuristicOntology:hasJustification "Larger populations maintain genetic diversity and reduce premature convergence risk." ;
+                                     metaheuristicOntology:hasPreferredLevel "High" ;
+                                     metaheuristicOntology:hasSource "Standard GA literature" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GA_instance1
+metaheuristicOntology:GA_instance1 rdf:type owl:NamedIndividual ,
+                                            metaheuristicOntology:ApproximateAlgorithm .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#GridSearch
+metaheuristicOntology:GridSearch rdf:type owl:NamedIndividual ,
+                                          metaheuristicOntology:Parameter_Tuning .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#HabitatModificationRate
+metaheuristicOntology:HabitatModificationRate rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                              metaheuristicOntology:algorithmParameterOf metaheuristicOntology:biogeography_based_optimization ;
+                                              metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate ,
+                                                                             metaheuristicOntology:RandomnessLevel .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ImmigrationRate
+metaheuristicOntology:ImmigrationRate rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                      metaheuristicOntology:algorithmParameterOf metaheuristicOntology:biogeography_based_optimization ;
+                                      metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Imperialist_Competitive_Algorithm
+metaheuristicOntology:Imperialist_Competitive_Algorithm rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:human_based ,
+                                                                 metaheuristicOntology:population_based_search ;
+                                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#InertiaWeight
+metaheuristicOntology:InertiaWeight rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                    metaheuristicOntology:affects metaheuristicOntology:ConvergenceSpeed ,
+                                                                  metaheuristicOntology:ExplorationExploitationBalance ,
+                                                                  metaheuristicOntology:SolutionQuality ;
+                                    metaheuristicOntology:algorithmParameterOf metaheuristicOntology:praticle_swarm_optimization ;
+                                    metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                                   metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#InitialTemperature
+metaheuristicOntology:InitialTemperature rdf:type owl:NamedIndividual ,
+                                                  metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                         metaheuristicOntology:affects metaheuristicOntology:ExplorationExploitationBalance ;
+                                         metaheuristicOntology:algorithmParameterOf metaheuristicOntology:simulated_annealing ;
+                                         metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#LearningRateInfluenceCoefficient
+metaheuristicOntology:LearningRateInfluenceCoefficient rdf:type owl:NamedIndividual ,
+                                                                metaheuristicOntology:Family_Specific_Parameter ;
+                                                       metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                                       metaheuristicOntology:familyParameterOf "Human Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#LocalAdjustmentRate
+metaheuristicOntology:LocalAdjustmentRate rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:Family_Specific_Parameter ;
+                                          metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                          metaheuristicOntology:familyParameterOf "Music Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MLAssistedTuning
+metaheuristicOntology:MLAssistedTuning rdf:type owl:NamedIndividual ,
+                                                metaheuristicOntology:Parameter_Tuning .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ManualTuning
+metaheuristicOntology:ManualTuning rdf:type owl:NamedIndividual ,
+                                            metaheuristicOntology:Parameter_Tuning .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Max_function_evaluations
+metaheuristicOntology:Max_function_evaluations rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:general_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Max_iterations
+metaheuristicOntology:Max_iterations rdf:type owl:NamedIndividual ,
+                                              metaheuristicOntology:general_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Max_time
+metaheuristicOntology:Max_time rdf:type owl:NamedIndividual ,
+                                        metaheuristicOntology:general_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MemoryUsageRate
+metaheuristicOntology:MemoryUsageRate rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Family_Specific_Parameter ;
+                                      metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                      metaheuristicOntology:familyParameterOf "Music Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MetaOptimization
+metaheuristicOntology:MetaOptimization rdf:type owl:NamedIndividual ,
+                                                metaheuristicOntology:Parameter_Tuning .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MoleculeCount
+metaheuristicOntology:MoleculeCount rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:Family_Specific_Parameter ;
+                                    metaheuristicOntology:familyParameterOf "Chemistry Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MutationRate
+metaheuristicOntology:MutationRate rdf:type owl:NamedIndividual ,
+                                            metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                   metaheuristicOntology:affects metaheuristicOntology:ExplorationExploitationBalance ;
+                                   metaheuristicOntology:algorithmParameterOf metaheuristicOntology:genetic_algorithm ;
+                                   metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NSGA-II
+metaheuristicOntology:NSGA-II rdf:type owl:NamedIndividual ,
+                                       metaheuristicOntology:pareto_based_hybrid .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NeighborhoodSize
+metaheuristicOntology:NeighborhoodSize rdf:type owl:NamedIndividual ,
+                                                metaheuristicOntology:Search_Control_parameters ;
+                                       metaheuristicOntology:appliesToBehavior "SingleSolutionBased" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#NumberOfDecisionVariables
+metaheuristicOntology:NumberOfDecisionVariables rdf:type owl:NamedIndividual ,
+                                                         metaheuristicOntology:problem_Specific_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#OffspringPopulationSize
+metaheuristicOntology:OffspringPopulationSize rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                              metaheuristicOntology:algorithmParameterOf metaheuristicOntology:evolution_strategy ;
+                                              metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#OperatorWeightingCoefficient
+metaheuristicOntology:OperatorWeightingCoefficient rdf:type owl:NamedIndividual ,
+                                                            metaheuristicOntology:Family_Specific_Parameter ;
+                                                   metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                                   metaheuristicOntology:familyParameterOf "Math Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PSO-SA_hybrid
+metaheuristicOntology:PSO-SA_hybrid rdf:type owl:NamedIndividual ,
+                                             <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#PSO-TS_hybrid
+metaheuristicOntology:PSO-TS_hybrid rdf:type owl:NamedIndividual ,
+                                             <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MH+MH> .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Population_size
+metaheuristicOntology:Population_size rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:general_parameters ;
+                                      metaheuristicOntology:affects metaheuristicOntology:ComputationalCost ,
+                                                                    metaheuristicOntology:SolutionQuality .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#RandomnessLevel
+metaheuristicOntology:RandomnessLevel rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Search_Control_parameters ;
+                                      metaheuristicOntology:appliesToBehavior "PopulationBased" ,
+                                                                              "SingleSolutionBased" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#RandomnessScalingFactor
+metaheuristicOntology:RandomnessScalingFactor rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:Family_Specific_Parameter ;
+                                              metaheuristicOntology:realizes metaheuristicOntology:RandomnessLevel ;
+                                              metaheuristicOntology:familyParameterOf "Swarm Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ReactionTypeProbability
+metaheuristicOntology:ReactionTypeProbability rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:Family_Specific_Parameter ;
+                                              metaheuristicOntology:realizes metaheuristicOntology:RandomnessLevel ;
+                                              metaheuristicOntology:familyParameterOf "Chemistry Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#RecombinationRate
+metaheuristicOntology:RecombinationRate rdf:type owl:NamedIndividual ,
+                                                 metaheuristicOntology:Family_Specific_Parameter ;
+                                        metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                        metaheuristicOntology:familyParameterOf "Evolution Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#RevolutionRate
+metaheuristicOntology:RevolutionRate rdf:type owl:NamedIndividual ,
+                                              metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                     metaheuristicOntology:algorithmParameterOf metaheuristicOntology:Imperialist_Competitive_Algorithm ;
+                                     metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate ,
+                                                                    metaheuristicOntology:RandomnessLevel .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Robustness
+metaheuristicOntology:Robustness rdf:type owl:NamedIndividual ,
+                                          metaheuristicOntology:PerformanceMetric .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#RoleProbability
+metaheuristicOntology:RoleProbability rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:Family_Specific_Parameter ;
+                                      metaheuristicOntology:realizes metaheuristicOntology:RandomnessLevel ;
+                                      metaheuristicOntology:familyParameterOf "Human Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SCA_r1
+metaheuristicOntology:SCA_r1 rdf:type owl:NamedIndividual ,
+                                      metaheuristicOntology:Algorithm_Specific_Parameter ;
+                             metaheuristicOntology:algorithmParameterOf metaheuristicOntology:sine_cosine_algorithm ;
+                             metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                            metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SCA_r2
+metaheuristicOntology:SCA_r2 rdf:type owl:NamedIndividual ,
+                                      metaheuristicOntology:Algorithm_Specific_Parameter ;
+                             metaheuristicOntology:algorithmParameterOf metaheuristicOntology:sine_cosine_algorithm ;
+                             metaheuristicOntology:realizes metaheuristicOntology:StepSize .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SCA_r3
+metaheuristicOntology:SCA_r3 rdf:type owl:NamedIndividual ,
+                                      metaheuristicOntology:Algorithm_Specific_Parameter ;
+                             metaheuristicOntology:algorithmParameterOf metaheuristicOntology:sine_cosine_algorithm ;
+                             metaheuristicOntology:realizes metaheuristicOntology:RandomnessLevel .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SCA_r4
+metaheuristicOntology:SCA_r4 rdf:type owl:NamedIndividual ,
+                                      metaheuristicOntology:Algorithm_Specific_Parameter ;
+                             metaheuristicOntology:algorithmParameterOf metaheuristicOntology:sine_cosine_algorithm ;
+                             metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SPEA2
+metaheuristicOntology:SPEA2 rdf:type owl:NamedIndividual ,
+                                     metaheuristicOntology:pareto_based_hybrid .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SelectionPressure
+metaheuristicOntology:SelectionPressure rdf:type owl:NamedIndividual ,
+                                                 metaheuristicOntology:Family_Specific_Parameter ;
+                                        metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                        metaheuristicOntology:familyParameterOf "EvolutionBased" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SelfAdaptiveControl
+metaheuristicOntology:SelfAdaptiveControl rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:Parameter_Control .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SocialInteractionRange
+metaheuristicOntology:SocialInteractionRange rdf:type owl:NamedIndividual ,
+                                                      metaheuristicOntology:Family_Specific_Parameter ;
+                                             metaheuristicOntology:realizes metaheuristicOntology:NeighborhoodSize ;
+                                             metaheuristicOntology:familyParameterOf "Human Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#SolutionQuality
+metaheuristicOntology:SolutionQuality rdf:type owl:NamedIndividual ,
+                                               metaheuristicOntology:PerformanceMetric .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#StepSize
+metaheuristicOntology:StepSize rdf:type owl:NamedIndividual ,
+                                        metaheuristicOntology:Search_Control_parameters ;
+                               metaheuristicOntology:appliesToBehavior "SingleSolutionBased" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#StepTolerance
+metaheuristicOntology:StepTolerance rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:Family_Specific_Parameter ;
+                                    metaheuristicOntology:realizes metaheuristicOntology:StepSize ;
+                                    metaheuristicOntology:familyParameterOf "Math Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#StochasticMoveDistribution
+metaheuristicOntology:StochasticMoveDistribution rdf:type owl:NamedIndividual ,
+                                                          metaheuristicOntology:Family_Specific_Parameter ;
+                                                 metaheuristicOntology:realizes metaheuristicOntology:RandomnessLevel ;
+                                                 metaheuristicOntology:familyParameterOf "Math Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#StrategyParameterStepSize
+metaheuristicOntology:StrategyParameterStepSize rdf:type owl:NamedIndividual ,
+                                                         metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                                metaheuristicOntology:algorithmParameterOf metaheuristicOntology:evolution_strategy ;
+                                                metaheuristicOntology:realizes metaheuristicOntology:StepSize .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#TSP_Instance1
+metaheuristicOntology:TSP_Instance1 rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:optimization_problems ;
+                                    metaheuristicOntology:hasSolutionRequirement "approximate" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#TemperatureEnergyParameter
+metaheuristicOntology:TemperatureEnergyParameter rdf:type owl:NamedIndividual ,
+                                                          metaheuristicOntology:Family_Specific_Parameter ;
+                                                 metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                                                metaheuristicOntology:ExplorationRate ;
+                                                 metaheuristicOntology:familyParameterOf "Physics Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#TemperatureSchedule
+metaheuristicOntology:TemperatureSchedule rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:Algorithm_Specific_Parameter ;
+                                          metaheuristicOntology:affects metaheuristicOntology:ConvergenceSpeed ,
+                                                                        metaheuristicOntology:ExplorationExploitationBalance ;
+                                          metaheuristicOntology:algorithmParameterOf metaheuristicOntology:simulated_annealing ;
+                                          metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ,
+                                                                         metaheuristicOntology:ExplorationRate .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#TournamentSize
+metaheuristicOntology:TournamentSize rdf:type owl:NamedIndividual ,
+                                              metaheuristicOntology:Family_Specific_Parameter ;
+                                     metaheuristicOntology:realizes metaheuristicOntology:ExploitationRate ;
+                                     metaheuristicOntology:familyParameterOf "Evolution Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#VariableBounds
+metaheuristicOntology:VariableBounds rdf:type owl:NamedIndividual ,
+                                              metaheuristicOntology:problem_Specific_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#VariationRate
+metaheuristicOntology:VariationRate rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:Family_Specific_Parameter ;
+                                    metaheuristicOntology:realizes metaheuristicOntology:ExplorationRate ,
+                                                                   metaheuristicOntology:RandomnessLevel ;
+                                    metaheuristicOntology:familyParameterOf "Evolution Based" .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#Weights
+metaheuristicOntology:Weights rdf:type owl:NamedIndividual ,
+                                       metaheuristicOntology:problem_Specific_parameters .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ant_colony_optimization
+metaheuristicOntology:ant_colony_optimization rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:population_based_search ,
+                                                       metaheuristicOntology:swarm_based ;
+                                              metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ant_lion_optimizer
+metaheuristicOntology:ant_lion_optimizer rdf:type owl:NamedIndividual ,
+                                                  metaheuristicOntology:population_based_search ,
+                                                  metaheuristicOntology:swarm_based ;
+                                         metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#arithmetic_optimization_algorithm
+metaheuristicOntology:arithmetic_optimization_algorithm rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:mathematics_based ,
+                                                                 metaheuristicOntology:population_based_search ;
+                                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#artificial_bee_colony
+metaheuristicOntology:artificial_bee_colony rdf:type owl:NamedIndividual ,
+                                                     metaheuristicOntology:population_based_search ,
+                                                     metaheuristicOntology:swarm_based ;
+                                            metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#artificial_chemical_process
+metaheuristicOntology:artificial_chemical_process rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:Chemistry_based ,
+                                                           metaheuristicOntology:population_based_search ;
+                                                  metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#artificial_reaction_algorithm
+metaheuristicOntology:artificial_reaction_algorithm rdf:type owl:NamedIndividual ,
+                                                             metaheuristicOntology:Chemistry_based ,
+                                                             metaheuristicOntology:population_based_search ;
+                                                    metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#atmosphere_clouds_model_optimization
+metaheuristicOntology:atmosphere_clouds_model_optimization rdf:type owl:NamedIndividual ,
+                                                                    metaheuristicOntology:miscellaneous ,
+                                                                    metaheuristicOntology:population_based_search ;
+                                                           metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#bat_algorithm
+metaheuristicOntology:bat_algorithm rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:population_based_search ,
+                                             metaheuristicOntology:swarm_based ;
+                                    metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#biogeography_based_optimization
+metaheuristicOntology:biogeography_based_optimization rdf:type owl:NamedIndividual ,
+                                                               metaheuristicOntology:evolution_based ,
+                                                               metaheuristicOntology:population_based_search ;
+                                                      metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#black_hole_algorithm
+metaheuristicOntology:black_hole_algorithm rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:physics_based ,
+                                                    metaheuristicOntology:population_based_search ;
+                                           metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#catch_fish_optimization_algorithm
+metaheuristicOntology:catch_fish_optimization_algorithm rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:human_based ,
+                                                                 metaheuristicOntology:population_based_search ;
+                                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#central_forces_optimization
+metaheuristicOntology:central_forces_optimization rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:physics_based ,
+                                                           metaheuristicOntology:population_based_search ;
+                                                  metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#cuckoo_search_algorithm
+metaheuristicOntology:cuckoo_search_algorithm rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:population_based_search ,
+                                                       metaheuristicOntology:swarm_based ;
+                                              metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#differential_evolution
+metaheuristicOntology:differential_evolution rdf:type owl:NamedIndividual ,
+                                                      metaheuristicOntology:evolution_based ,
+                                                      metaheuristicOntology:population_based_search ;
+                                             metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#educational_competition_optimizer
+metaheuristicOntology:educational_competition_optimizer rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:human_based ,
+                                                                 metaheuristicOntology:population_based_search ;
+                                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#evolution_strategy
+metaheuristicOntology:evolution_strategy rdf:type owl:NamedIndividual ,
+                                                  metaheuristicOntology:evolution_based ,
+                                                  metaheuristicOntology:population_based_search ;
+                                         metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#evolutionary_programming
+metaheuristicOntology:evolutionary_programming rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:evolution_based ,
+                                                        metaheuristicOntology:population_based_search ;
+                                               metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#exponential_trigonometric_optimization
+metaheuristicOntology:exponential_trigonometric_optimization rdf:type owl:NamedIndividual ,
+                                                                      metaheuristicOntology:mathematics_based ,
+                                                                      metaheuristicOntology:population_based_search ;
+                                                             metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#fierfly_algorithm
+metaheuristicOntology:fierfly_algorithm rdf:type owl:NamedIndividual ,
+                                                 metaheuristicOntology:population_based_search ,
+                                                 metaheuristicOntology:swarm_based ;
+                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#fish_swarm_algorithm
+metaheuristicOntology:fish_swarm_algorithm rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:population_based_search ,
+                                                    metaheuristicOntology:swarm_based ;
+                                           metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#flying_foxes_optimization
+metaheuristicOntology:flying_foxes_optimization rdf:type owl:NamedIndividual ,
+                                                         metaheuristicOntology:population_based_search ,
+                                                         metaheuristicOntology:swarm_based ;
+                                                metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#football_game_inspired_algorithm
+metaheuristicOntology:football_game_inspired_algorithm rdf:type owl:NamedIndividual ,
+                                                                metaheuristicOntology:miscellaneous ,
+                                                                metaheuristicOntology:population_based_search ;
+                                                       metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#football_team_training_algorithm
+metaheuristicOntology:football_team_training_algorithm rdf:type owl:NamedIndividual ,
+                                                                metaheuristicOntology:human_based ,
+                                                                metaheuristicOntology:population_based_search ;
+                                                       metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#gases_brownian_motion_optimization
+metaheuristicOntology:gases_brownian_motion_optimization rdf:type owl:NamedIndividual ,
+                                                                  metaheuristicOntology:Chemistry_based ,
+                                                                  metaheuristicOntology:population_based_search ;
+                                                         metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#gene_expression_programming
+metaheuristicOntology:gene_expression_programming rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:evolution_based ,
+                                                           metaheuristicOntology:population_based_search ;
+                                                  metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#genetic_algorithm
+metaheuristicOntology:genetic_algorithm rdf:type owl:NamedIndividual ,
+                                                 metaheuristicOntology:evolution_based ,
+                                                 metaheuristicOntology:population_based_search ;
+                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#genetic_programming
+metaheuristicOntology:genetic_programming rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:evolution_based ,
+                                                   metaheuristicOntology:population_based_search ;
+                                          metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#gravitational_search_algorithm
+metaheuristicOntology:gravitational_search_algorithm rdf:type owl:NamedIndividual ,
+                                                              metaheuristicOntology:physics_based ,
+                                                              metaheuristicOntology:population_based_search ;
+                                                     metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#great_deluge_algorithm
+metaheuristicOntology:great_deluge_algorithm rdf:type owl:NamedIndividual ,
+                                                      metaheuristicOntology:advanced_local_search ,
+                                                      metaheuristicOntology:miscellaneous ;
+                                             metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#grey_wolf_optimizer
+metaheuristicOntology:grey_wolf_optimizer rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:population_based_search ,
+                                                   metaheuristicOntology:swarm_based ;
+                                          metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#guided_local_search
+metaheuristicOntology:guided_local_search rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:advanced_local_search ;
+                                          metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#harmony_search_algorithm
+metaheuristicOntology:harmony_search_algorithm rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:music_based ,
+                                                        metaheuristicOntology:population_based_search ;
+                                               metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#heart_optimization
+metaheuristicOntology:heart_optimization rdf:type owl:NamedIndividual ,
+                                                  metaheuristicOntology:miscellaneous ,
+                                                  metaheuristicOntology:population_based_search ;
+                                         metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#hill_climbing
+metaheuristicOntology:hill_climbing rdf:type owl:NamedIndividual ,
+                                             metaheuristicOntology:local_search_based ;
+                                    metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#imperialist_competitive_algorithm
+metaheuristicOntology:imperialist_competitive_algorithm rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:miscellaneous ,
+                                                                 metaheuristicOntology:population_based_search ;
+                                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#interior_search_algorithm
+metaheuristicOntology:interior_search_algorithm rdf:type owl:NamedIndividual ,
+                                                         metaheuristicOntology:miscellaneous ,
+                                                         metaheuristicOntology:population_based_search ;
+                                                metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ion_motion_optimization_algorithm
+metaheuristicOntology:ion_motion_optimization_algorithm rdf:type owl:NamedIndividual ,
+                                                                 metaheuristicOntology:Chemistry_based ,
+                                                                 metaheuristicOntology:population_based_search ;
+                                                        metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#iterated_local_search
+metaheuristicOntology:iterated_local_search rdf:type owl:NamedIndividual ,
+                                                     metaheuristicOntology:advanced_local_search ;
+                                            metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#melody_search_algorithm
+metaheuristicOntology:melody_search_algorithm rdf:type owl:NamedIndividual ,
+                                                       metaheuristicOntology:music_based ,
+                                                       metaheuristicOntology:population_based_search ;
+                                              metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#method_of_musical_composition
+metaheuristicOntology:method_of_musical_composition rdf:type owl:NamedIndividual ,
+                                                             metaheuristicOntology:music_based ,
+                                                             metaheuristicOntology:population_based_search ;
+                                                    metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#multi_verse_optimizer
+metaheuristicOntology:multi_verse_optimizer rdf:type owl:NamedIndividual ,
+                                                     metaheuristicOntology:physics_based ,
+                                                     metaheuristicOntology:population_based_search ;
+                                            metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#passing_vehicle_search
+metaheuristicOntology:passing_vehicle_search rdf:type owl:NamedIndividual ,
+                                                      metaheuristicOntology:miscellaneous ,
+                                                      metaheuristicOntology:population_based_search ;
+                                             metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#political_optimizer
+metaheuristicOntology:political_optimizer rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:human_based ,
+                                                   metaheuristicOntology:population_based_search ;
+                                          metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#poor_and_rich_optimization_algorithm
+metaheuristicOntology:poor_and_rich_optimization_algorithm rdf:type owl:NamedIndividual ,
+                                                                    metaheuristicOntology:human_based ,
+                                                                    metaheuristicOntology:population_based_search ;
+                                                           metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#praticle_swarm_optimization
+metaheuristicOntology:praticle_swarm_optimization rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:swarm_based ;
+                                                  metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#quadratic_interprolation_optimization
+metaheuristicOntology:quadratic_interprolation_optimization rdf:type owl:NamedIndividual ,
+                                                                     metaheuristicOntology:mathematics_based ,
+                                                                     metaheuristicOntology:population_based_search ;
+                                                            metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#random_walk
+metaheuristicOntology:random_walk rdf:type owl:NamedIndividual ,
+                                           metaheuristicOntology:local_search_based ;
+                                  metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#river_formation_dynamics
+metaheuristicOntology:river_formation_dynamics rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:miscellaneous ,
+                                                        metaheuristicOntology:population_based_search ;
+                                               metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#simulated_annealing
+metaheuristicOntology:simulated_annealing rdf:type owl:NamedIndividual ,
+                                                   metaheuristicOntology:advanced_local_search ,
+                                                   metaheuristicOntology:physics_based ;
+                                          metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#sine_cosine_algorithm
+metaheuristicOntology:sine_cosine_algorithm rdf:type owl:NamedIndividual ,
+                                                     metaheuristicOntology:mathematics_based ,
+                                                     metaheuristicOntology:population_based_search ;
+                                            metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#slap_swarm_algorithm
+metaheuristicOntology:slap_swarm_algorithm rdf:type owl:NamedIndividual ,
+                                                    metaheuristicOntology:population_based_search ,
+                                                    metaheuristicOntology:swarm_based ;
+                                           metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#small_world_optimization
+metaheuristicOntology:small_world_optimization rdf:type owl:NamedIndividual ,
+                                                        metaheuristicOntology:miscellaneous ,
+                                                        metaheuristicOntology:population_based_search ;
+                                               metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#tabu_search
+metaheuristicOntology:tabu_search rdf:type owl:NamedIndividual ,
+                                           metaheuristicOntology:advanced_local_search ;
+                                  metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#teaching_learning_based_optimization
+metaheuristicOntology:teaching_learning_based_optimization rdf:type owl:NamedIndividual ,
+                                                                    metaheuristicOntology:human_based ,
+                                                                    metaheuristicOntology:population_based_search ;
+                                                           metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#thermal_exchange_optimization
+metaheuristicOntology:thermal_exchange_optimization rdf:type owl:NamedIndividual ,
+                                                             metaheuristicOntology:Chemistry_based ,
+                                                             metaheuristicOntology:population_based_search ;
+                                                    metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#variable_neigborhood_search
+metaheuristicOntology:variable_neigborhood_search rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:advanced_local_search ;
+                                                  metaheuristicOntology:usesMemory "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#weighted_average_algorithm
+metaheuristicOntology:weighted_average_algorithm rdf:type owl:NamedIndividual ,
+                                                          metaheuristicOntology:mathematics_based ,
+                                                          metaheuristicOntology:population_based_search ;
+                                                 metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#whale_optimization_algorithm
+metaheuristicOntology:whale_optimization_algorithm rdf:type owl:NamedIndividual ,
+                                                            metaheuristicOntology:population_based_search ,
+                                                            metaheuristicOntology:swarm_based ;
+                                                   metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#ying_yang_pair_optimization
+metaheuristicOntology:ying_yang_pair_optimization rdf:type owl:NamedIndividual ,
+                                                           metaheuristicOntology:advanced_local_search ,
+                                                           metaheuristicOntology:miscellaneous ;
+                                                  metaheuristicOntology:usesMemory "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MOEA/D
+<http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#MOEA/D> rdf:type owl:NamedIndividual ,
+                                                                                          metaheuristicOntology:decomposition_based_hybrid .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Agriculture
+                metaheuristicOntology:Energy
+                metaheuristicOntology:Logistics
+                metaheuristicOntology:Manufacturing
+                metaheuristicOntology:Robotics
+                metaheuristicOntology:Telecommunications
+                metaheuristicOntology:computer_science
+                metaheuristicOntology:economics
+                metaheuristicOntology:engineering
+                metaheuristicOntology:finance
+                metaheuristicOntology:healthcare
+                metaheuristicOntology:marketing
+                metaheuristicOntology:operation_research
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Agronomy_and_crop_science
+                metaheuristicOntology:Livestock_and_Animal_Husbandry
+                metaheuristicOntology:Precision_and_Smart_Farming
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Biomedical_and_Pharmaceutical_Sciences
+                metaheuristicOntology:Clinical_Delivery
+                metaheuristicOntology:Health_Systems
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Bound_Constraint
+                metaheuristicOntology:Linear_Inequality_Constraint
+                metaheuristicOntology:non_Linear_Inequality_Constraint
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Capacity_Constraint
+                metaheuristicOntology:cost_Constraint
+                metaheuristicOntology:time_Constraint
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Chemical_and_Environmental_Engineering
+                metaheuristicOntology:Electrical_and_Systems_Engineering
+                metaheuristicOntology:Physical_Infrastructure_and_Mechanical_Systems
+                metaheuristicOntology:Software_and_Systems_Architecture
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Corporate_Finance
+                metaheuristicOntology:Fintech
+                metaheuristicOntology:Investment_and_Asset_Managemen
+                metaheuristicOntology:Retail_and_Commercial_Banking
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Digital_Marketing
+                metaheuristicOntology:Market_Research
+                metaheuristicOntology:Marketing_Operations_and_Analytics
+                metaheuristicOntology:Strategic_and_Brand_Management
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:DistributionNetworkDesign
+                metaheuristicOntology:InventoryManagement
+                metaheuristicOntology:VehicleRoutingProblem
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Effectiveness
+                metaheuristicOntology:Finiteness
+                metaheuristicOntology:definiteness
+                metaheuristicOntology:input
+                metaheuristicOntology:output
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:FacilityLayoutDesign
+                metaheuristicOntology:ProcessOptimization
+                metaheuristicOntology:ProductionScheduling
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:MH
+                metaheuristicOntology:constraints
+                metaheuristicOntology:parameters
+                metaheuristicOntology:problem
+                metaheuristicOntology:solution
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:N-ary_Constraint
+                metaheuristicOntology:binary_Constraint
+                metaheuristicOntology:unary_Constraint
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:NetworkDesign
+                metaheuristicOntology:Operational_and_Business_Software
+                metaheuristicOntology:WirelessCommunications
+                metaheuristicOntology:Wireline_and_OpticalInfrastructure
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:PowerGridOptimization
+                metaheuristicOntology:RenewableEnergyScheduling
+                metaheuristicOntology:SmartGridManagement
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Preference_Constraint
+                metaheuristicOntology:Weighted_Constraint
+                metaheuristicOntology:lexicographic_Constraint
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:Resource_constraints
+                metaheuristicOntology:Soft_constraints
+                metaheuristicOntology:constraints_Violation
+                metaheuristicOntology:constraints_scope
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:algorithm
+                metaheuristicOntology:domain_of_application
+                metaheuristicOntology:goal
+                metaheuristicOntology:initial_state
+                metaheuristicOntology:resources
+                metaheuristicOntology:type
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:algorithm_logic
+                metaheuristicOntology:stopping_criteria
+                metaheuristicOntology:variables
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:allocation_problem
+                metaheuristicOntology:routing_problem
+                metaheuristicOntology:scheduling_problem
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:binary_variables
+                metaheuristicOntology:continuous_variables
+                metaheuristicOntology:integer_variables
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:classification
+                metaheuristicOntology:clustering
+                metaheuristicOntology:regression
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:computational_resources
+                metaheuristicOntology:human_resources
+                metaheuristicOntology:material_resources
+                metaheuristicOntology:time_resources
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:computer_science
+                metaheuristicOntology:economics
+                metaheuristicOntology:engineering
+                metaheuristicOntology:finance
+                metaheuristicOntology:healthcare
+                metaheuristicOntology:marketing
+                metaheuristicOntology:operation_research
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:conjunction_constraints
+                metaheuristicOntology:disjunction_constraints
+                metaheuristicOntology:negation_constraints
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:degraded_violation
+                metaheuristicOntology:hard_violation
+                metaheuristicOntology:penalty_violation
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:game_theory
+                metaheuristicOntology:market_equilibrium
+                metaheuristicOntology:supply_chain
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:integration_strategy
+                metaheuristicOntology:objective_handling_strategy
+                metaheuristicOntology:problem_domain_mapping
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( metaheuristicOntology:search_output
+                metaheuristicOntology:search_process
+                metaheuristicOntology:search_space
+              )
+] .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+:p rdf:type swrl:Variable .
+
+:a rdf:type swrl:Variable .
+
+[ swrla:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "R1" ;
+   rdf:type swrl:Imp ;
+   swrl:body [ rdf:type swrl:AtomList ;
+               rdf:first [ rdf:type swrl:ClassAtom ;
+                           swrl:classPredicate metaheuristicOntology:problem ;
+                           swrl:argument1 :p
+                         ] ;
+               rdf:rest [ rdf:type swrl:AtomList ;
+                          rdf:first [ rdf:type swrl:DatavaluedPropertyAtom ;
+                                      swrl:propertyPredicate metaheuristicOntology:hasSolutionRequirement ;
+                                      swrl:argument1 :p ;
+                                      swrl:argument2 "approximate"
+                                    ] ;
+                          rdf:rest [ rdf:type swrl:AtomList ;
+                                     rdf:first [ rdf:type swrl:ClassAtom ;
+                                                 swrl:classPredicate metaheuristicOntology:ApproximateAlgorithm ;
+                                                 swrl:argument1 :a
+                                               ] ;
+                                     rdf:rest rdf:nil
+                                   ]
+                        ]
+             ] ;
+   swrl:head [ rdf:type swrl:AtomList ;
+               rdf:first [ rdf:type swrl:IndividualPropertyAtom ;
+                           swrl:propertyPredicate metaheuristicOntology:recommendsAlgorithm ;
+                           swrl:argument1 :p ;
+                           swrl:argument2 :a
+                         ] ;
+               rdf:rest rdf:nil
+             ]
+ ] .
+
+[ swrla:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "R2" ;
+   rdf:type swrl:Imp ;
+   swrl:body [ rdf:type swrl:AtomList ;
+               rdf:first [ rdf:type swrl:ClassAtom ;
+                           swrl:classPredicate metaheuristicOntology:problem ;
+                           swrl:argument1 :p
+                         ] ;
+               rdf:rest [ rdf:type swrl:AtomList ;
+                          rdf:first [ rdf:type swrl:DatavaluedPropertyAtom ;
+                                      swrl:propertyPredicate metaheuristicOntology:hasSolutionRequirement ;
+                                      swrl:argument1 :p ;
+                                      swrl:argument2 "exact"
+                                    ] ;
+                          rdf:rest [ rdf:type swrl:AtomList ;
+                                     rdf:first [ rdf:type swrl:ClassAtom ;
+                                                 swrl:classPredicate metaheuristicOntology:ExactAlgorithm ;
+                                                 swrl:argument1 :a
+                                               ] ;
+                                     rdf:rest rdf:nil
+                                   ]
+                        ]
+             ] ;
+   swrl:head [ rdf:type swrl:AtomList ;
+               rdf:first [ rdf:type swrl:IndividualPropertyAtom ;
+                           swrl:propertyPredicate metaheuristicOntology:recommendsAlgorithm ;
+                           swrl:argument1 :p ;
+                           swrl:argument2 :a
+                         ] ;
+               rdf:rest rdf:nil
+             ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

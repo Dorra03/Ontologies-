@@ -1,0 +1,15 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ4b: What are the possible categories of MH algorithms based on source of
+# inspiration? (the full vocabulary, with usage counts)
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?inspirationCategory (COUNT(DISTINCT ?mh) AS ?usageCount)
+WHERE {
+  ?inspirationCategory rdfs:subClassOf+ mh:InspirationType .
+  OPTIONAL { ?mh mh:hasInspirationType ?inspirationCategory }
+}
+GROUP BY ?inspirationCategory
+ORDER BY DESC(?usageCount)

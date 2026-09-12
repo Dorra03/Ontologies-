@@ -1,0 +1,18 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ4a: Given a MH algorithm (e.g. PSO), what is its category based on source
+# of inspiration?
+# Directly asserted -- no reasoning required. NOTE the granularity mismatch
+# with Approach 1/3: PSO is only "BiologicallyInspired" here (one of 3
+# leaves: Biologically/Physically/Chemically-Inspired), versus the finer
+# "swarm_based" (1 of 7 sibling categories) used in Approach 1/3 for the
+# SAME real-world algorithm.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mh ?inspirationCategory
+WHERE {
+  VALUES ?mh { mh:SA }
+  ?mh mh:hasInspirationType ?inspirationCategory .
+}

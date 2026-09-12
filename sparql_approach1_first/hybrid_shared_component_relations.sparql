@@ -1,0 +1,23 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# Ported VERBATIM from sparql_approach3_hybrid/hybrid_shared_component_relations.sparql
+# for cross-approach comparison. No adjustment was needed to the query
+# itself -- `hasHybridComponent` is simply never asserted anywhere in this
+# file (0 triples, verified), so this returns EMPTY here. That emptiness IS
+# the comparison result: this approach has no way to represent which base
+# algorithms a hybrid combines at all (only informally, in the hybrid
+# individual's local name, e.g. "ACO-GA_hybrid" -- not queryable semantics),
+# so no relation can ever be derived from it. Compare directly against
+# Approach 3's version of this file, which returns 22 real relations from
+# the same query shape.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+CONSTRUCT {
+  ?hybridA metaheuristicOntology:relatedViaSharedComponent ?hybridB .
+}
+WHERE {
+  ?hybridA metaheuristicOntology:hasHybridComponent ?component .
+  ?hybridB metaheuristicOntology:hasHybridComponent ?component .
+  FILTER(?hybridA != ?hybridB)
+}

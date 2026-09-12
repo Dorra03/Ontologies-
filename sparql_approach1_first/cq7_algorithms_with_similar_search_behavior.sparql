@@ -1,0 +1,18 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ7: Which algorithms have similar search behavior?
+# Groups MH individuals that share the SAME leaf search-behavior class
+# (e.g. two algorithms both typed `advanced_local_search`). This is the
+# finest-grained similarity signal actually asserted in the data.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?searchBehaviorLeaf (GROUP_CONCAT(DISTINCT STRAFTER(STR(?mh), "#"); separator=", ") AS ?algorithms)
+WHERE {
+  ?mh a ?searchBehaviorLeaf .
+  ?searchBehaviorLeaf rdfs:subClassOf* metaheuristicOntology:search_behavior .
+  FILTER(?searchBehaviorLeaf != metaheuristicOntology:search_behavior)
+}
+GROUP BY ?searchBehaviorLeaf
+ORDER BY DESC(COUNT(DISTINCT ?mh))

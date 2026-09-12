@@ -1,0 +1,61 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# Companion to recommender_construct.sparql: the SAME scoring logic, but as a
+# plain ranked SELECT for human inspection (CONSTRUCT output is triples, not
+# a readable table -- use this one to actually look at what the recommender
+# produces per problem before/without materializing it).
+# BUG FIX: DISTINCT is required. `?algorithm a ?leaf` joins once per rdf:type
+# an algorithm carries -- most algorithms have 2 (one inspiration-category
+# leaf, one search-behavior leaf, e.g. ant_colony_optimization is typed BOTH
+# swarm_based AND population_based_search), so every row was silently
+# duplicated once per extra type. This is the same root cause the CONSTRUCT
+# query in recommender_construct.sparql already handles correctly (it wraps
+# the identical logic in `SELECT DISTINCT` inside a subquery) -- this file
+# was missing that when it was written standalone.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?problem ?algorithm ?score
+       (IF(BOUND(?searchLeaf), "yes", "no") AS ?matchedSearchBehavior)
+       (IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory, "yes", "no") AS ?matchedMemoryFit)
+WHERE {
+  ?problem a metaheuristicOntology:problem ;
+           metaheuristicOntology:hasSolutionRequirement ?solutionRequirement .
+  ?algorithm a ?leaf .
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:inspirationSource . BIND(true AS ?isCatalog1) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:search_behavior . BIND(true AS ?isCatalog2) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:hybrid_MH . BIND(true AS ?isHybrid) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ApproximateAlgorithm . BIND(true AS ?isApproxDirect) }
+  OPTIONAL { ?leaf rdfs:subClassOf* metaheuristicOntology:ExactAlgorithm . BIND(true AS ?isExact) }
+  BIND(BOUND(?isCatalog1) || BOUND(?isCatalog2) || BOUND(?isHybrid) || BOUND(?isApproxDirect) AS ?isApprox)
+  FILTER(
+    (?solutionRequirement = "approximate" && ?isApprox) ||
+    (?solutionRequirement = "exact" && BOUND(?isExact))
+  )
+
+  OPTIONAL {
+    ?problem metaheuristicOntology:hasConstraint ?tc .
+    ?tc metaheuristicOntology:hasResourceType metaheuristicOntology:time_Constraint .
+  }
+  BIND(IF(BOUND(?tc), metaheuristicOntology:single_solution_based_search, metaheuristicOntology:population_based_search) AS ?preferredSearchBehavior)
+  OPTIONAL {
+    ?algorithm a ?searchLeaf .
+    ?searchLeaf rdfs:subClassOf* ?preferredSearchBehavior .
+  }
+
+  OPTIONAL {
+    ?problem metaheuristicOntology:hasConstraint ?hc .
+    ?hc metaheuristicOntology:hasConstraintStrictness metaheuristicOntology:hard_constraints .
+  }
+  BIND(IF(BOUND(?hc), true, false) AS ?preferMemory)
+  OPTIONAL { ?algorithm metaheuristicOntology:usesMemory ?usesMemoryVal }
+
+  BIND(
+    1
+    + IF(BOUND(?searchLeaf), 1, 0)
+    + IF(BOUND(?usesMemoryVal) && ?usesMemoryVal = ?preferMemory, 1, 0)
+    AS ?score
+  )
+}
+ORDER BY ?problem DESC(?score) ?algorithm

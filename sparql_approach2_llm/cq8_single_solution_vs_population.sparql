@@ -1,0 +1,15 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ8: Does the algorithm operate on a single solution or a population?
+# Directly asserted via mh:hasSolutionType -- no reasoning needed. This is
+# the sharpest asserted/inferred contrast with Approach 1/3, where the
+# equivalent fact requires a multi-hop rdfs:subClassOf* roll-up.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mh ?solutionType
+WHERE {
+  VALUES ?mh { mh:TS }
+  ?mh mh:hasSolutionType ?solutionType .
+}

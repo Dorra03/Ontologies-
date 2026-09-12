@@ -1,0 +1,23 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# CQ8: Does the algorithm operate on a single solution or a population?
+# REQUIRES REASONING for the same structural reason as CQ1: local-search
+# individuals are typed with leaves (local_search_based, advanced_local_search)
+# that sit two levels under single_solution_based_search.
+# NOTE: this ontology has no separate "solution representation" axis --
+# search behavior and solution representation are the SAME class branch here,
+# so this query is structurally identical to the search-category half of CQ1.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?mh ?mode
+WHERE {
+  VALUES ?mh { metaheuristicOntology:bat_algorithm}
+  ?mh a ?leaf .
+  ?leaf rdfs:subClassOf* ?mode .
+  FILTER(?mode IN (
+    metaheuristicOntology:population_based_search,
+    metaheuristicOntology:single_solution_based_search
+  ))
+}

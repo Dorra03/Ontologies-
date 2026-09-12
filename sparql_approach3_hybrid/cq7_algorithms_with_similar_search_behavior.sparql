@@ -1,0 +1,17 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ7: Which algorithms have similar search behavior?
+# Same leaf-class grouping strategy as Approach 1 (data for the plain MH
+# individuals is unchanged by the repair).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?searchBehaviorLeaf (GROUP_CONCAT(DISTINCT STRAFTER(STR(?mh), "#"); separator=", ") AS ?algorithms)
+WHERE {
+  ?mh a ?searchBehaviorLeaf .
+  ?searchBehaviorLeaf rdfs:subClassOf* metaheuristicOntology:search_behavior .
+  FILTER(?searchBehaviorLeaf != metaheuristicOntology:search_behavior)
+}
+GROUP BY ?searchBehaviorLeaf
+ORDER BY DESC(COUNT(DISTINCT ?mh))

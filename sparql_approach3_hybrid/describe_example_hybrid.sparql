@@ -1,0 +1,19 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# DESCRIBE the same real-world concept -- a GA+PSO hybrid metaheuristic --
+# across all three approaches. See sparql_approach1_first/describe_example_hybrid.sparql
+# for the full comparison and expected triple counts (2 / 13 / 11).
+#
+# EXPECTED / VERIFIED RESULT: 11 triples -- richer than Approach 1 (which
+# has 2 for the identical concept) via the taxonomy population work earlier
+# in this project: a real comment, hasHybridComponent (genetic_algorithm,
+# praticle_swarm_optimization), hasHybridizationType (MH+MH pun +
+# operational + structural), hasIntegrationStrategy (parallel),
+# hasCouplingLevel (high_level_hybrids), hasAlgorithmicDiversity
+# (heterogeneous_hybrids). Slightly fewer triples than Approach 2 (13)
+# because Approach 2 also carries numeric capability/requirement facts
+# (convergenceSpeed etc.) that this approach's hybrid individuals don't.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+
+DESCRIBE metaheuristicOntology:GA-PSO_hybrid

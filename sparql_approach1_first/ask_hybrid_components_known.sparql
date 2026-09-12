@@ -1,0 +1,26 @@
+# Approach 1 (metaheuristic_ontology(1st-Approach).ttl)
+#
+# ASK: Does this ontology know which base algorithms compose at least one
+# hybrid metaheuristic? Same question, same query shape, asked identically
+# across all three approaches -- see the sibling files in
+# sparql_approach2_llm/ and sparql_approach3_hybrid/.
+#
+# EXPECTED / VERIFIED ANSWER: false. `hasHybridComponent` is declared in
+# this ontology's schema but never asserted on any individual (0 triples).
+# Recognising the 7 pairwise hybrids as `hybrid_MH` at all still needs the
+# 3-hop `rdfs:subClassOf*` chain documented throughout this project's other
+# queries (CQ1, CQ3, etc.) -- included here for correctness even though it
+# doesn't change the answer, since `hasHybridComponent` is absent regardless
+# of how the hybrids are typed.
+#
+# Contrast: Approach 2 -> true (3 hybrids, via mh:combines).
+#           Approach 3 -> true (7 hybrids, via hasHybridComponent).
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+ASK {
+  ?hybrid a ?leaf .
+  ?leaf rdfs:subClassOf* metaheuristicOntology:hybrid_MH .
+  ?hybrid metaheuristicOntology:hasHybridComponent ?component .
+}

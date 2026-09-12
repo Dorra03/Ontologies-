@@ -1,0 +1,34 @@
+# Approach 3 (ontology_metaheuristics(3rd-Approach-Hybrid).ttl)
+#
+# CQ4b: What are the possible categories of MH algorithms based on source of
+# inspiration? This lists the 7 top-level category vocabulary terms and how
+# many MH individuals belong to each, both directly and in total.
+# `?directCount` = individuals literally typed with that exact class (raw
+# graph pattern, no reasoning). `?totalCount` additionally rolls up
+# individuals typed with a LEAF SUBCLASS of the category via
+# `a/rdfs:subClassOf*` (e.g. `physics_based`/`Chemistry_based` individuals
+# counted under `physical_law`). The two columns diverge exactly where
+# individuals are typed with a leaf subclass instead of the top-level
+# category itself: `physical_law` shows directCount=0 / totalCount=10 even
+# though the category vocabulary is used extensively -- every one of its
+# members is typed `physics_based` or `Chemistry_based`, never `physical_law`
+# directly (unchanged from Approach 1 -- not in scope for the Approach-3
+# repair). Every other category has no further subclassing beneath it, so
+# directCount == totalCount for them.
+
+PREFIX metaheuristicOntology: <http://www.semanticweb.org/asus/ontologies/2026/6/metaheuristicOntology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?inspirationCategory
+       (COUNT(DISTINCT ?mhDirect) AS ?directCount)
+       (COUNT(DISTINCT ?mhTotal) AS ?totalCount)
+WHERE {
+  ?inspirationCategory rdfs:subClassOf metaheuristicOntology:inspirationSource .
+  OPTIONAL { ?mhDirect a ?inspirationCategory }
+  OPTIONAL {
+    ?mhTotal a ?leaf .
+    ?leaf rdfs:subClassOf* ?inspirationCategory .
+  }
+}
+GROUP BY ?inspirationCategory
+ORDER BY DESC(?totalCount)

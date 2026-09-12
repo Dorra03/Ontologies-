@@ -1,0 +1,13 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# CQ6: What are the main search behavior categories a metaheuristic can
+# belong to?
+# Simple, one-hop RDFS query.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?searchBehaviorCategory
+WHERE {
+  ?searchBehaviorCategory rdfs:subClassOf mh:SearchBehavior .
+}

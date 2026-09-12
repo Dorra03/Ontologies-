@@ -1,0 +1,114 @@
+# Approach 2 (metaheuristics_ontology(LLM-generated-2nd-Approch).ttl)
+#
+# Same heuristic and structure as sparql_approach3_hybrid/recommender_construct.sparql,
+# adjusted to this approach's schema. Genuine adaptations (not a find-replace):
+#
+#   1. `hasSolutionRequirement` is declared in the schema but NEVER asserted
+#      on any of the 5 problem instances here (verified) -- a real data gap
+#      specific to this approach. The candidate pool can't be split into
+#      approximate/exact the way Approach 1/3's does, so it is simply "every
+#      mh:MetaheuristicAlgorithm" (20, via `a/rdfs:subClassOf*`, since each is
+#      typed with its most specific class only, e.g. mh:GA a
+#      mh:GeneticAlgorithm). mh:ExactAlgorithm's 3 individuals
+#      (BruteForceAlgorithm, DynamicProgrammingAlgorithm,
+#      BranchAndBoundAlgorithm) are consequently never reachable by this
+#      query -- another way this approach's exact/approximate axis is
+#      effectively dead on its populated data.
+#   2. Search-behavior signal: `hasSearchBehavior` is a DIRECT property here
+#      (TrajectoryBased/PopulationBased), so no property path is needed at
+#      all -- simpler than Approach 1/3. Time-tightness is read from
+#      `hasRealTimeRequirement` (YesRealTime -> prefer TrajectoryBased) since
+#      this approach has no resource/time-constraint individual the way
+#      Approach 3 does.
+#   3. Memory-fit signal: `memoryRequirement` is a 3-level string
+#      ("low"/"medium"/"high", each with an @en LANGUAGE TAG -- comparing
+#      against a plain string literal silently never matches; STR() is
+#      required to strip it, a real bug caught while building this file)
+#      instead of Approach 1/3's boolean `usesMemory`. Hard constraint
+#      (`hasConstraintType mh:HardConstraint`) prefers "medium"/"high";
+#      otherwise prefers "low".
+#   4. Reification: this approach ALREADY has an AlgorithmRecommendation /
+#      forProblem / confidenceScore / recommendsAlgorithm schema built in
+#      (unlike Approach 1/3, where it had to be added fresh) -- reused as-is.
+#      `matchedCharacteristic` (range ProblemCharacteristic) is used instead
+#      of a free-text explanation: it points at the ACTUAL matched
+#      RealTimeRequirement/Constraint individual, which is more semantically
+#      proper than Approach 1/3's plain strings.
+#
+# RESULT IS SHARPER than Approach 1/3 for the SAME kind of problem, and that
+# is itself the comparison finding: RobotControl (real-time + hard
+# constraint) narrows to exactly ONE candidate (TS), and the two
+# non-real-time/non-hard problems narrow to 2 each (PSO, CS) -- because
+# `memoryRequirement`'s 3 levels discriminate far better than a boolean.
+# TSPProblem and JobShopScheduling (real-time=No, hard constraint) still
+# return 14 tied candidates each, for the same reason Approach 1/3's loosely
+# -constrained problems do: population-based + non-low-memory is common
+# across this catalog too.
+
+PREFIX mh: <http://example.org/metaheuristics#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?rec a mh:AlgorithmRecommendation ;
+       mh:forProblem ?problem ;
+       mh:recommendsAlgorithm ?algorithm ;
+       mh:confidenceScore ?score ;
+       mh:matchedCharacteristic ?rtValue ;
+       mh:matchedCharacteristic ?hardVal .
+}
+WHERE {
+  {
+    SELECT DISTINCT ?problem ?algorithm ?score ?rtValue ?hardVal WHERE {
+      ?problem a mh:ProblemCharacteristic .
+      ?algorithm a ?leaf .
+      ?leaf rdfs:subClassOf* mh:MetaheuristicAlgorithm .
+
+      OPTIONAL { ?problem mh:hasRealTimeRequirement ?rtValue }
+      BIND(IF(BOUND(?rtValue) && ?rtValue = mh:YesRealTime, mh:TrajectoryBased, mh:PopulationBased) AS ?preferredBehavior)
+      OPTIONAL { ?algorithm mh:hasSearchBehavior ?actualBehavior }
+
+      OPTIONAL {
+        ?problem mh:hasConstraintType ?hardVal .
+        FILTER(?hardVal = mh:HardConstraint)
+      }
+      BIND(BOUND(?hardVal) AS ?hasHard)
+      OPTIONAL { ?algorithm mh:memoryRequirement ?memVal }
+
+      BIND(
+        1
+        + IF(BOUND(?actualBehavior) && ?actualBehavior = ?preferredBehavior, 1, 0)
+        + IF(BOUND(?memVal) && (
+              (BOUND(?hasHard) && (STR(?memVal) = "medium" || STR(?memVal) = "high")) ||
+              (!BOUND(?hasHard) && STR(?memVal) = "low")
+            ), 1, 0)
+        AS ?score
+      )
+    }
+  }
+  {
+    SELECT ?problem (MAX(?score) AS ?maxScore) WHERE {
+      SELECT DISTINCT ?problem ?algorithm ?score WHERE {
+        ?problem a mh:ProblemCharacteristic .
+        ?algorithm a ?leaf .
+        ?leaf rdfs:subClassOf* mh:MetaheuristicAlgorithm .
+        OPTIONAL { ?problem mh:hasRealTimeRequirement ?rtValue }
+        BIND(IF(BOUND(?rtValue) && ?rtValue = mh:YesRealTime, mh:TrajectoryBased, mh:PopulationBased) AS ?preferredBehavior)
+        OPTIONAL { ?algorithm mh:hasSearchBehavior ?actualBehavior }
+        OPTIONAL { ?problem mh:hasConstraintType mh:HardConstraint . BIND(true AS ?hasHard) }
+        OPTIONAL { ?algorithm mh:memoryRequirement ?memVal }
+        BIND(
+          1
+          + IF(BOUND(?actualBehavior) && ?actualBehavior = ?preferredBehavior, 1, 0)
+          + IF(BOUND(?memVal) && (
+                (BOUND(?hasHard) && (STR(?memVal) = "medium" || STR(?memVal) = "high")) ||
+                (!BOUND(?hasHard) && STR(?memVal) = "low")
+              ), 1, 0)
+          AS ?score
+        )
+      }
+    } GROUP BY ?problem
+  }
+  FILTER(?score = ?maxScore)
+
+  BIND(IRI(CONCAT(STR(?problem), "_rec_", STRAFTER(STR(?algorithm), "#"))) AS ?rec)
+}
