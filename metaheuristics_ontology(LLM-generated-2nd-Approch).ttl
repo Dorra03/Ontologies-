@@ -1,1810 +1,1782 @@
+@prefix mh: <http://example.org/metaheuristics#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix swrl: <http://www.w3.org/2003/11/swrl#> .
-@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
-@prefix mh: <http://example.org/metaheuristics#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# ===================================================================
-# ONTOLOGY METADATA
-# ===================================================================
 <http://example.org/metaheuristics> a owl:Ontology ;
     rdfs:label "Metaheuristic Algorithms Ontology"@en ;
     rdfs:comment "A comprehensive ontology for organizing, classifying, and recommending metaheuristic algorithms based on problem characteristics, constraints, and search strategies"@en ;
-    owl:versionInfo "1.0.0" ;
-    rdfs:isDefinedBy <http://example.org/metaheuristics#> .
+    rdfs:isDefinedBy mh: ;
+    owl:versionInfo "1.0.0" .
 
-# ===================================================================
-# UPPER ONTOLOGY - FOUNDATIONAL CONCEPTS
-# ===================================================================
+mh:ACO a mh:AntColonyOptimization ;
+    rdfs:label "Ant Colony Optimization"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.7"^^xsd:float ;
+    mh:explorationCapability "0.8"^^xsd:float ;
+    mh:hasEvidence mh:Evidence_ACO_Routing ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 20 ;
+    mh:recommendedFor mh:RoutingAndScheduling,
+        mh:Telecommunications ;
+    mh:suitableFor mh:JobShopScheduling,
+        mh:RoutingAndScheduling,
+        mh:TSPProblem ;
+    mh:supportsConstraintHandling mh:FeasibilityRule,
+        mh:RepairOperator ;
+    rdfs:comment "Inspired by pheromone communication in ant colonies; excellent for graph problems"@en .
 
-# Core Concepts
-mh:Entity a owl:Class ;
-    rdfs:label "Entity"@en ;
-    rdfs:comment "Top-level entity in the ontology"@en .
+mh:BA a mh:BeeAlgorithm ;
+    rdfs:label "Bee Algorithm"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.8"^^xsd:float ;
+    mh:explorationCapability "0.7"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 40 ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:Engineering ;
+    rdfs:comment "Inspired by honey bee foraging behavior"@en .
 
-mh:SearchBehavior a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Search Behavior"@en ;
-    rdfs:comment "Characterizes how an algorithm explores the solution space"@en .
-
-mh:TrajectoryBased a owl:Class ;
-    rdfs:subClassOf mh:SearchBehavior ;
-    rdfs:label "Trajectory-Based Search"@en ;
-    rdfs:comment "Algorithms that maintain and improve a single solution trajectory through the search space"@en ;
-    owl:disjointWith mh:PopulationBased .
-
-mh:PopulationBased a owl:Class ;
-    rdfs:subClassOf mh:SearchBehavior ;
-    rdfs:label "Population-Based Search"@en ;
-    rdfs:comment "Algorithms that maintain and evolve a population of solutions"@en ;
-    owl:disjointWith mh:TrajectoryBased .
-
-mh:SolutionType a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Solution Type"@en ;
-    rdfs:comment "Characterizes the nature of solutions produced by the algorithm"@en .
-
-mh:SingleSolutionBased a owl:Class ;
-    rdfs:subClassOf mh:SolutionType ;
-    rdfs:label "Single Solution-Based"@en ;
-    rdfs:comment "Algorithms that work with a single solution at a time"@en ;
-    owl:disjointWith mh:PopulationSolutionBased .
-
-mh:PopulationSolutionBased a owl:Class ;
-    rdfs:subClassOf mh:SolutionType ;
-    rdfs:label "Population Solution-Based"@en ;
-    rdfs:comment "Algorithms that maintain multiple solutions simultaneously"@en ;
-    owl:disjointWith mh:SingleSolutionBased .
-
-mh:InspirationType a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Inspiration Type"@en ;
-    rdfs:comment "The source of inspiration for the metaheuristic algorithm"@en .
-
-mh:NatureInspired a owl:Class ;
-    rdfs:subClassOf mh:InspirationType ;
-    rdfs:label "Nature-Inspired"@en ;
-    rdfs:comment "Algorithms inspired by natural phenomena (biological, physical, etc.)"@en ;
-    owl:disjointWith mh:NonNatureInspired .
-
-mh:NonNatureInspired a owl:Class ;
-    rdfs:subClassOf mh:InspirationType ;
-    rdfs:label "Non-Nature-Inspired"@en ;
-    rdfs:comment "Algorithms based on other principles and heuristics"@en ;
-    owl:disjointWith mh:NatureInspired .
-
-mh:BiologicallyInspired a owl:Class ;
-    rdfs:subClassOf mh:NatureInspired ;
-    rdfs:label "Biologically-Inspired"@en ;
-    rdfs:comment "Algorithms inspired by biological processes and evolution"@en .
-
-mh:PhysicallyInspired a owl:Class ;
-    rdfs:subClassOf mh:NatureInspired ;
-    rdfs:label "Physically-Inspired"@en ;
-    rdfs:comment "Algorithms inspired by physical phenomena"@en .
-
-mh:ChemicallyInspired a owl:Class ;
-    rdfs:subClassOf mh:NatureInspired ;
-    rdfs:label "Chemically-Inspired"@en ;
-    rdfs:comment "Algorithms inspired by chemical processes"@en .
-
-mh:HybridizationType a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Hybridization Type"@en ;
-    rdfs:comment "Strategy for combining multiple metaheuristic approaches"@en .
-
-mh:SequentialHybridization a owl:Class ;
-    rdfs:subClassOf mh:HybridizationType ;
-    rdfs:label "Sequential Hybridization"@en ;
-    rdfs:comment "One algorithm prepares solutions for another in sequence"@en ;
-    owl:disjointWith mh:ParallelHybridization ;
-    owl:disjointWith mh:IntegratedHybridization .
-
-mh:ParallelHybridization a owl:Class ;
-    rdfs:subClassOf mh:HybridizationType ;
-    rdfs:label "Parallel Hybridization"@en ;
-    rdfs:comment "Multiple algorithms run simultaneously and share information"@en ;
-    owl:disjointWith mh:SequentialHybridization ;
-    owl:disjointWith mh:IntegratedHybridization .
-
-mh:IntegratedHybridization a owl:Class ;
-    rdfs:subClassOf mh:HybridizationType ;
-    rdfs:label "Integrated Hybridization"@en ;
-    rdfs:comment "Algorithms are seamlessly integrated at the component level"@en ;
-    owl:disjointWith mh:SequentialHybridization ;
-    owl:disjointWith mh:ParallelHybridization .
-
-# ===================================================================
-# DOMAIN ONTOLOGY - METAHEURISTIC ALGORITHMS
-# ===================================================================
-
-mh:OptimizationAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Optimization Algorithm"@en ;
-    rdfs:comment "An algorithm that solves an optimization problem, including metaheuristic and exact methods"@en .
-
-mh:MetaheuristicAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:OptimizationAlgorithm ;
-    rdfs:label "Metaheuristic Algorithm"@en ;
-    rdfs:comment "A high-level problem-solving algorithm that combines heuristics to efficiently explore the solution space"@en .
-
-mh:TrajectoryBasedAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:MetaheuristicAlgorithm ;
-    rdfs:label "Trajectory-Based Algorithm"@en ;
-    rdfs:comment "Metaheuristic that improves a single solution iteratively"@en .
-
-mh:PopulationBasedAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:MetaheuristicAlgorithm ;
-    rdfs:label "Population-Based Algorithm"@en ;
-    rdfs:comment "Metaheuristic that maintains and evolves a population of solutions"@en .
-
-mh:HybridMetaheuristic a owl:Class ;
-    rdfs:subClassOf mh:MetaheuristicAlgorithm ;
-    rdfs:label "Hybrid Metaheuristic"@en ;
-    rdfs:comment "Metaheuristic combining two or more algorithms or techniques"@en .
-
-# Trajectory-Based Algorithms
-mh:LocalSearch a owl:Class ;
-    rdfs:subClassOf mh:TrajectoryBasedAlgorithm ;
-    rdfs:label "Local Search"@en ;
-    rdfs:comment "Basic greedy search method exploring neighborhood solutions"@en .
-
-mh:FirstImprovement a owl:Class ;
-    rdfs:subClassOf mh:LocalSearch ;
-    rdfs:label "First Improvement"@en ;
-    rdfs:comment "Moves to the first better neighbor found"@en .
+mh:BAT a mh:BatAlgorithm ;
+    rdfs:label "Bat Algorithm"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.75"^^xsd:float ;
+    mh:explorationCapability "0.75"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 30 ;
+    mh:recommendedFor mh:Engineering ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:Engineering ;
+    rdfs:comment "Inspired by echolocation behavior of bats; uses frequency modulation"@en .
 
 mh:BestImprovement a owl:Class ;
-    rdfs:subClassOf mh:LocalSearch ;
     rdfs:label "Best Improvement"@en ;
-    rdfs:comment "Moves to the best neighbor found"@en .
-
-mh:SimulatedAnnealing a owl:Class ;
-    rdfs:subClassOf mh:TrajectoryBasedAlgorithm ;
-    rdfs:label "Simulated Annealing"@en ;
-    rdfs:comment "Probabilistic algorithm inspired by annealing in metallurgy; accepts worse solutions with decreasing probability"@en ;
-    rdfs:seeAlso mh:PhysicallyInspired .
-
-mh:TabuSearch a owl:Class ;
-    rdfs:subClassOf mh:TrajectoryBasedAlgorithm ;
-    rdfs:label "Tabu Search"@en ;
-    rdfs:comment "Enhances local search with tabu list to avoid cycling through previous solutions"@en .
-
-mh:VariableNeighborhoodSearch a owl:Class ;
-    rdfs:subClassOf mh:TrajectoryBasedAlgorithm ;
-    rdfs:label "Variable Neighborhood Search"@en ;
-    rdfs:comment "Systematically changes neighborhood structures during search"@en .
-
-mh:GreatDeluge a owl:Class ;
-    rdfs:subClassOf mh:TrajectoryBasedAlgorithm ;
-    rdfs:label "Great Deluge"@en ;
-    rdfs:comment "Probabilistic algorithm that increases acceptable solution quality over time"@en .
-
-mh:ItineratedLocalSearch a owl:Class ;
-    rdfs:subClassOf mh:TrajectoryBasedAlgorithm ;
-    rdfs:label "Iterated Local Search"@en ;
-    rdfs:comment "Applies perturbations to escape local optima and restarts local search"@en .
-
-# Population-Based Algorithms
-
-# Evolutionary Algorithms
-mh:EvolutionaryAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:PopulationBasedAlgorithm ;
-    rdfs:label "Evolutionary Algorithm"@en ;
-    rdfs:comment "Population-based algorithm inspired by biological evolution"@en ;
-    rdfs:seeAlso mh:BiologicallyInspired .
-
-mh:GeneticAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:EvolutionaryAlgorithm ;
-    rdfs:label "Genetic Algorithm"@en ;
-    rdfs:comment "Uses selection, crossover, and mutation operators on population of candidates"@en .
-
-mh:EvolutionStrategy a owl:Class ;
-    rdfs:subClassOf mh:EvolutionaryAlgorithm ;
-    rdfs:label "Evolution Strategy"@en ;
-    rdfs:comment "Focuses on adaptation through mutation and intermediate/discrete recombination"@en .
-
-mh:EvolutionaryProgramming a owl:Class ;
-    rdfs:subClassOf mh:EvolutionaryAlgorithm ;
-    rdfs:label "Evolutionary Programming"@en ;
-    rdfs:comment "Emphasizes links between parents and offspring, mutation as primary variation operator"@en .
-
-mh:GeneticProgramming a owl:Class ;
-    rdfs:subClassOf mh:EvolutionaryAlgorithm ;
-    rdfs:label "Genetic Programming"@en ;
-    rdfs:comment "Evolves computer programs or expressions as solutions"@en .
-
-mh:DifferentialEvolution a owl:Class ;
-    rdfs:subClassOf mh:EvolutionaryAlgorithm ;
-    rdfs:label "Differential Evolution"@en ;
-    rdfs:comment "Uses differences between population members for perturbation"@en .
-
-# Swarm Intelligence
-mh:SwarmIntelligence a owl:Class ;
-    rdfs:subClassOf mh:PopulationBasedAlgorithm ;
-    rdfs:label "Swarm Intelligence"@en ;
-    rdfs:comment "Population-based algorithm inspired by collective behavior of social insects or animals"@en ;
-    rdfs:seeAlso mh:BiologicallyInspired .
-
-mh:ParticleSwarmOptimization a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Particle Swarm Optimization"@en ;
-    rdfs:comment "Inspired by social behavior of bird flocking or fish schooling"@en .
-
-mh:AntColonyOptimization a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Ant Colony Optimization"@en ;
-    rdfs:comment "Inspired by pheromone-based communication in ant colonies"@en .
-
-mh:BeeAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Bee Algorithm"@en ;
-    rdfs:comment "Inspired by foraging behavior of honey bees"@en .
-
-mh:BatAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Bat Algorithm"@en ;
-    rdfs:comment "Inspired by echolocation behavior of bats"@en .
-
-mh:CuckooSearch a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Cuckoo Search"@en ;
-    rdfs:comment "Inspired by parasitic behavior of cuckoo birds"@en .
-
-mh:FireflyAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Firefly Algorithm"@en ;
-    rdfs:comment "Inspired by flashing behavior and light attraction in fireflies"@en .
-
-mh:GravitationalSearchAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Gravitational Search Algorithm"@en ;
-    rdfs:comment "Inspired by physics laws of gravitation"@en ;
-    rdfs:seeAlso mh:PhysicallyInspired .
-
-mh:HarmonySearch a owl:Class ;
-    rdfs:subClassOf mh:SwarmIntelligence ;
-    rdfs:label "Harmony Search"@en ;
-    rdfs:comment "Inspired by improvisation process of musicians"@en .
-
-# Other Population-Based
-mh:EstimationOfDistributionAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:PopulationBasedAlgorithm ;
-    rdfs:label "Estimation of Distribution Algorithm"@en ;
-    rdfs:comment "Models probability distribution of promising solutions"@en .
-
-# Hybrid Algorithms
-mh:MemoryAugmented a owl:Class ;
-    rdfs:subClassOf mh:HybridMetaheuristic ;
-    rdfs:label "Memory-Augmented Hybrid"@en ;
-    rdfs:comment "Combines metaheuristic with memory-based learning mechanisms"@en .
-
-mh:MultiObjective a owl:Class ;
-    rdfs:subClassOf mh:HybridMetaheuristic ;
-    rdfs:label "Multi-Objective Variant"@en ;
-    rdfs:comment "Hybrid approach handling multiple conflicting objectives"@en .
-
-# ===================================================================
-# TASK ONTOLOGY - PROBLEM CHARACTERISTICS & CONSTRAINTS
-# ===================================================================
-
-mh:ProblemCharacteristic a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Problem Characteristic"@en ;
-    rdfs:comment "Features that describe the optimization problem"@en .
-
-mh:ProblemDomain a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Problem Domain"@en ;
-    rdfs:comment "Specific application area or field of the optimization problem"@en .
-
-# Problem Domains
-mh:Combinatorial a owl:Class ;
-    rdfs:subClassOf mh:ProblemDomain ;
-    rdfs:label "Combinatorial Optimization"@en ;
-    rdfs:comment "Problems with discrete solution spaces (TSP, Graph Coloring, etc.)"@en ;
-    owl:disjointWith mh:Continuous ;
-    owl:disjointWith mh:Mixed .
-
-mh:Continuous a owl:Class ;
-    rdfs:subClassOf mh:ProblemDomain ;
-    rdfs:label "Continuous Optimization"@en ;
-    rdfs:comment "Problems with continuous solution spaces (numerical optimization)"@en ;
-    owl:disjointWith mh:Combinatorial ;
-    owl:disjointWith mh:Mixed .
-
-mh:Mixed a owl:Class ;
-    rdfs:subClassOf mh:ProblemDomain ;
-    rdfs:label "Mixed Optimization"@en ;
-    rdfs:comment "Problems combining continuous and discrete variables"@en ;
-    owl:disjointWith mh:Combinatorial ;
-    owl:disjointWith mh:Continuous .
-
-# Application Domains
-mh:ApplicationDomain a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Application Domain"@en ;
-    rdfs:comment "Real-world application area for the optimization problem"@en .
-
-mh:RoutingAndScheduling a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Routing and Scheduling"@en ;
-    rdfs:comment "Vehicle routing, job scheduling, timetabling problems"@en .
-
-mh:Manufacturing a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Manufacturing"@en ;
-    rdfs:comment "Production scheduling, facility layout, machine configuration"@en .
-
-mh:DataMining a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Data Mining"@en ;
-    rdfs:comment "Clustering, feature selection, classification optimization"@en .
-
-mh:Engineering a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Engineering Design"@en ;
-    rdfs:comment "Structural design, parameter optimization, component design"@en .
-
-mh:Finance a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Finance"@en ;
-    rdfs:comment "Portfolio optimization, trading strategy design"@en .
-
-mh:Telecommunications a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Telecommunications"@en ;
-    rdfs:comment "Network design, frequency assignment, resource allocation"@en .
-
-mh:Biology a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Bioinformatics"@en ;
-    rdfs:comment "Protein folding, DNA sequencing, molecular design"@en .
-
-mh:EnergyAndUtilities a owl:Class ;
-    rdfs:subClassOf mh:ApplicationDomain ;
-    rdfs:label "Energy and Utilities"@en ;
-    rdfs:comment "Power grid optimization, renewable energy management"@en .
-
-# Problem Characteristics
-mh:ObjectiveFunction a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Objective Function"@en ;
-    rdfs:comment "The function to be optimized"@en .
-
-mh:SingleObjective a owl:Class ;
-    rdfs:subClassOf mh:ObjectiveFunction ;
-    rdfs:label "Single-Objective"@en ;
-    rdfs:comment "Optimization with single goal"@en ;
-    owl:disjointWith mh:MultiObjectiveProblem .
-
-mh:MultiObjectiveProblem a owl:Class ;
-    rdfs:subClassOf mh:ObjectiveFunction ;
-    rdfs:label "Multi-Objective"@en ;
-    rdfs:comment "Optimization with multiple conflicting objectives"@en ;
-    owl:disjointWith mh:SingleObjective .
-
-mh:Dimensionality a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Dimensionality"@en ;
-    rdfs:comment "Number of variables in the problem"@en .
-
-mh:LowDimensional a owl:Class ;
-    rdfs:subClassOf mh:Dimensionality ;
-    rdfs:label "Low Dimensional"@en ;
-    rdfs:comment "Problem with few variables (< 100)"@en ;
-    owl:disjointWith mh:HighDimensional ;
-    owl:disjointWith mh:VeryHighDimensional .
-
-mh:HighDimensional a owl:Class ;
-    rdfs:subClassOf mh:Dimensionality ;
-    rdfs:label "High Dimensional"@en ;
-    rdfs:comment "Problem with moderate-to-high number of variables (100-10000)"@en ;
-    owl:disjointWith mh:LowDimensional ;
-    owl:disjointWith mh:VeryHighDimensional .
-
-mh:VeryHighDimensional a owl:Class ;
-    rdfs:subClassOf mh:Dimensionality ;
-    rdfs:label "Very High Dimensional"@en ;
-    rdfs:comment "Problem with very large number of variables (> 10000)"@en ;
-    owl:disjointWith mh:LowDimensional ;
-    owl:disjointWith mh:HighDimensional .
-
-mh:Landscape a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Landscape Characteristics"@en ;
-    rdfs:comment "Properties of the solution space topology"@en .
-
-mh:Unimodal a owl:Class ;
-    rdfs:subClassOf mh:Landscape ;
-    rdfs:label "Unimodal"@en ;
-    rdfs:comment "Single global optimum, no local optima"@en ;
-    owl:disjointWith mh:Multimodal ;
-    owl:disjointWith mh:Rugged .
-
-mh:Multimodal a owl:Class ;
-    rdfs:subClassOf mh:Landscape ;
-    rdfs:label "Multimodal"@en ;
-    rdfs:comment "Multiple local and global optima"@en ;
-    owl:disjointWith mh:Unimodal ;
-    owl:disjointWith mh:Rugged .
-
-mh:Rugged a owl:Class ;
-    rdfs:subClassOf mh:Landscape ;
-    rdfs:label "Rugged/Deceptive"@en ;
-    rdfs:comment "Highly irregular landscape with many valleys and plateaus"@en ;
-    owl:disjointWith mh:Unimodal ;
-    owl:disjointWith mh:Multimodal .
-
-mh:Separability a owl:Class ;
-    rdfs:subClassOf mh:Landscape ;
-    rdfs:label "Separability"@en ;
-    rdfs:comment "Degree of variable interaction"@en .
-
-mh:Separable a owl:Class ;
-    rdfs:subClassOf mh:Separability ;
-    rdfs:label "Separable"@en ;
-    rdfs:comment "Variables can be optimized independently"@en ;
-    owl:disjointWith mh:NonSeparable .
-
-mh:NonSeparable a owl:Class ;
-    rdfs:subClassOf mh:Separability ;
-    rdfs:label "Non-Separable"@en ;
-    rdfs:comment "Variables are highly coupled and interdependent"@en ;
-    owl:disjointWith mh:Separable .
-
-mh:Constraint a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Constraint"@en ;
-    rdfs:comment "Limitations and restrictions on solutions"@en .
-
-mh:Unconstrained a owl:Class ;
-    rdfs:subClassOf mh:Constraint ;
-    rdfs:label "Unconstrained"@en ;
-    rdfs:comment "No constraints on solution space"@en ;
-    owl:disjointWith mh:Constrained .
-
-mh:Constrained a owl:Class ;
-    rdfs:subClassOf mh:Constraint ;
-    rdfs:label "Constrained"@en ;
-    rdfs:comment "Solution space has constraints"@en ;
-    owl:disjointWith mh:Unconstrained .
-
-mh:HardConstraint a owl:Class ;
-    rdfs:subClassOf mh:Constraint ;
-    rdfs:label "Hard Constraint"@en ;
-    rdfs:comment "Constraint that must be satisfied by every accepted solution"@en ;
-    owl:disjointWith mh:SoftConstraint .
-
-mh:SoftConstraint a owl:Class ;
-    rdfs:subClassOf mh:Constraint ;
-    rdfs:label "Soft Constraint"@en ;
-    rdfs:comment "Constraint violation is permitted with a modeled cost or penalty"@en ;
-    owl:disjointWith mh:HardConstraint .
-
-mh:TimeConstraint a owl:Class ;
-    rdfs:subClassOf mh:Constraint ;
-    rdfs:label "Time Constraint"@en .
-
-mh:BudgetConstraint a owl:Class ;
-    rdfs:subClassOf mh:Constraint ;
-    rdfs:label "Budget Constraint"@en .
-
-mh:ComputationalBudget a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Computational Budget"@en ;
-    rdfs:comment "Available time and computational resources"@en .
-
-mh:VeryLimited a owl:Class ;
-    rdfs:subClassOf mh:ComputationalBudget ;
-    rdfs:label "Very Limited Budget"@en ;
-    rdfs:comment "Very few function evaluations allowed (< 1000)"@en ;
-    owl:disjointWith mh:Limited ;
-    owl:disjointWith mh:Adequate ;
-    owl:disjointWith mh:Generous .
-
-mh:Limited a owl:Class ;
-    rdfs:subClassOf mh:ComputationalBudget ;
-    rdfs:label "Limited Budget"@en ;
-    rdfs:comment "Moderate number of function evaluations (1000-10000)"@en ;
-    owl:disjointWith mh:VeryLimited ;
-    owl:disjointWith mh:Adequate ;
-    owl:disjointWith mh:Generous .
-
-mh:Adequate a owl:Class ;
-    rdfs:subClassOf mh:ComputationalBudget ;
-    rdfs:label "Adequate Budget"@en ;
-    rdfs:comment "Good number of function evaluations (10000-100000)"@en ;
-    owl:disjointWith mh:VeryLimited ;
-    owl:disjointWith mh:Limited ;
-    owl:disjointWith mh:Generous .
-
-mh:Generous a owl:Class ;
-    rdfs:subClassOf mh:ComputationalBudget ;
-    rdfs:label "Generous Budget"@en ;
-    rdfs:comment "Ample function evaluations (> 100000)"@en ;
-    owl:disjointWith mh:VeryLimited ;
-    owl:disjointWith mh:Limited ;
-    owl:disjointWith mh:Adequate .
-
-mh:RealTimeRequirement a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Real-Time Requirement"@en ;
-    rdfs:comment "Whether solution must be found in real-time"@en .
-
-mh:YesRealTime a owl:Class ;
-    rdfs:subClassOf mh:RealTimeRequirement ;
-    rdfs:label "Real-Time Required"@en ;
-    rdfs:comment "Must produce solution quickly in real-time"@en ;
-    owl:disjointWith mh:NoRealTime .
-
-mh:NoRealTime a owl:Class ;
-    rdfs:subClassOf mh:RealTimeRequirement ;
-    rdfs:label "Offline Acceptable"@en ;
-    rdfs:comment "Can take time to find solution"@en ;
-    owl:disjointWith mh:YesRealTime .
-
-# ===================================================================
-# EXTENDED TASK MODEL - FORMULATION, VARIABLES, COMPLEXITY, AND SOLUTION
-# ===================================================================
-
-mh:OptimizationProblem a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Optimization Problem"@en ;
-    rdfs:comment "A problem instance described by variables, objectives, constraints, dynamics, and resource requirements"@en .
-
-mh:ProblemFormulation a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Problem Formulation"@en ;
-    rdfs:comment "Formal definition of decision variables, objectives, constraints, and feasible solutions"@en .
-
-mh:DecisionVariable a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Decision Variable"@en .
-
-mh:DiscreteVariable a owl:Class ;
-    rdfs:subClassOf mh:DecisionVariable ;
-    rdfs:label "Discrete Variable"@en ;
-    owl:disjointWith mh:ContinuousVariable .
-
-mh:ContinuousVariable a owl:Class ;
-    rdfs:subClassOf mh:DecisionVariable ;
-    rdfs:label "Continuous Variable"@en ;
-    owl:disjointWith mh:DiscreteVariable .
+    rdfs:comment "Moves to the best neighbor found"@en ;
+    rdfs:subClassOf mh:LocalSearch .
 
 mh:BinaryVariable a owl:Class ;
-    rdfs:subClassOf mh:DiscreteVariable ;
-    rdfs:label "Binary Variable"@en .
+    rdfs:label "Binary Variable"@en ;
+    rdfs:subClassOf mh:DiscreteVariable .
 
-mh:IntegerVariable a owl:Class ;
-    rdfs:subClassOf mh:DiscreteVariable ;
-    rdfs:label "Integer Variable"@en .
-
-mh:PermutationVariable a owl:Class ;
-    rdfs:subClassOf mh:DiscreteVariable ;
-    rdfs:label "Permutation Variable"@en .
-
-mh:ObjectiveDirection a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Objective Direction"@en .
-
-mh:Minimization a owl:Class ;
-    rdfs:subClassOf mh:ObjectiveDirection ;
-    rdfs:label "Minimization"@en ;
-    owl:disjointWith mh:Maximization .
-
-mh:Maximization a owl:Class ;
-    rdfs:subClassOf mh:ObjectiveDirection ;
-    rdfs:label "Maximization"@en ;
-    owl:disjointWith mh:Minimization .
-
-mh:SolutionRequirement a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Solution Requirement"@en .
-
-mh:ApproximateSolutionRequired a owl:Class ;
-    rdfs:subClassOf mh:SolutionRequirement ;
-    rdfs:label "Approximate Solution Required"@en ;
-    owl:disjointWith mh:ExactSolutionRequired .
-
-mh:ExactSolutionRequired a owl:Class ;
-    rdfs:subClassOf mh:SolutionRequirement ;
-    rdfs:label "Exact Solution Required"@en ;
-    owl:disjointWith mh:ApproximateSolutionRequired .
-
-mh:ExactAlgorithm a owl:Class ;
-    rdfs:subClassOf mh:OptimizationAlgorithm ;
-    rdfs:label "Exact Algorithm"@en ;
-    rdfs:comment "An algorithm that guarantees an exact optimum when its assumptions and termination conditions hold"@en .
-
-mh:BruteForceAlgorithm a mh:ExactAlgorithm ;
-    rdfs:label "Brute Force Algorithm"@en ;
-    rdfs:comment "Enumerates candidate solutions and is practical only for very small search spaces"@en .
-
-mh:DynamicProgrammingAlgorithm a mh:ExactAlgorithm ;
-    rdfs:label "Dynamic Programming Algorithm"@en ;
-    rdfs:comment "Uses optimal substructure and overlapping subproblems when the formulation supports them"@en .
+mh:Biology a owl:Class ;
+    rdfs:label "Bioinformatics"@en ;
+    rdfs:comment "Protein folding, DNA sequencing, molecular design"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
 
 mh:BranchAndBoundAlgorithm a mh:ExactAlgorithm ;
     rdfs:label "Branch and Bound Algorithm"@en ;
     rdfs:comment "Searches a discrete space using bounds to prune subproblems"@en .
 
-mh:ProblemDynamics a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Problem Dynamics"@en .
-
-mh:StaticProblem a owl:Class ;
-    rdfs:subClassOf mh:ProblemDynamics ;
-    rdfs:label "Static Problem"@en ;
-    owl:disjointWith mh:DynamicProblem .
-
-mh:DynamicProblem a owl:Class ;
-    rdfs:subClassOf mh:ProblemDynamics ;
-    rdfs:label "Dynamic Problem"@en ;
-    owl:disjointWith mh:StaticProblem .
-
-mh:ComplexityClass a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Complexity Class"@en .
-
-mh:PolynomialTime a owl:Class ;
-    rdfs:subClassOf mh:ComplexityClass ;
-    rdfs:label "Polynomial-Time"@en .
-
-mh:NP a owl:Class ;
-    rdfs:subClassOf mh:ComplexityClass ;
-    rdfs:label "NP"@en .
-
-mh:NPComplete a owl:Class ;
-    rdfs:subClassOf mh:NP ;
-    rdfs:label "NP-Complete"@en .
-
-mh:NPHard a owl:Class ;
-    rdfs:subClassOf mh:ComplexityClass ;
-    rdfs:label "NP-Hard"@en .
-
-mh:ConstraintHandlingMethod a owl:Class ;
-    rdfs:subClassOf mh:ProblemCharacteristic ;
-    rdfs:label "Constraint Handling Method"@en .
-
-mh:PenaltyMethod a owl:Class ;
-    rdfs:subClassOf mh:ConstraintHandlingMethod ;
-    rdfs:label "Penalty Method"@en .
-
-mh:RepairOperator a owl:Class ;
-    rdfs:subClassOf mh:ConstraintHandlingMethod ;
-    rdfs:label "Repair Operator"@en .
-
-mh:FeasibilityRule a owl:Class ;
-    rdfs:subClassOf mh:ConstraintHandlingMethod ;
-    rdfs:label "Feasibility Rule"@en .
-
-mh:DecoderFunction a owl:Class ;
-    rdfs:subClassOf mh:ConstraintHandlingMethod ;
-    rdfs:label "Decoder Function"@en .
-
-mh:AlgorithmParameter a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Algorithm Parameter"@en .
-
-mh:PopulationSizeParameter a owl:Class ;
-    rdfs:subClassOf mh:AlgorithmParameter ;
-    rdfs:label "Population Size Parameter"@en .
-
-mh:MutationRateParameter a owl:Class ;
-    rdfs:subClassOf mh:AlgorithmParameter ;
-    rdfs:label "Mutation Rate Parameter"@en .
-
-mh:CrossoverRateParameter a owl:Class ;
-    rdfs:subClassOf mh:AlgorithmParameter ;
-    rdfs:label "Crossover Rate Parameter"@en .
-
-mh:CoolingScheduleParameter a owl:Class ;
-    rdfs:subClassOf mh:AlgorithmParameter ;
-    rdfs:label "Cooling Schedule Parameter"@en .
-
-mh:ParameterManipulation a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Parameter Manipulation"@en .
-
-mh:AdaptiveParameterControl a owl:Class ;
-    rdfs:subClassOf mh:ParameterManipulation ;
-    rdfs:label "Adaptive Parameter Control"@en .
-
-mh:ParameterTuning a owl:Class ;
-    rdfs:subClassOf mh:ParameterManipulation ;
-    rdfs:label "Parameter Tuning"@en .
-
-mh:Evidence a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Evidence"@en .
-
-mh:BenchmarkEvidence a owl:Class ;
-    rdfs:subClassOf mh:Evidence ;
-    rdfs:label "Benchmark Evidence"@en .
-
-mh:ExpertEvidence a owl:Class ;
-    rdfs:subClassOf mh:Evidence ;
-    rdfs:label "Expert Evidence"@en .
-
-mh:AlgorithmRecommendation a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Algorithm Recommendation"@en ;
-    rdfs:comment "An explainable recommendation produced by a rule or scoring process"@en .
-
-mh:RecommendationRule a owl:Class ;
-    rdfs:subClassOf mh:Entity ;
-    rdfs:label "Recommendation Rule"@en .
-
-# ===================================================================
-# PROPERTIES AND RELATIONSHIPS
-# ===================================================================
-
-# Algorithm Properties
-mh:hasSearchBehavior a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:SearchBehavior ;
-    rdfs:label "has search behavior"@en ;
-    rdfs:comment "Describes the search strategy of an algorithm"@en .
-
-mh:hasSolutionType a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:SolutionType ;
-    rdfs:label "has solution type"@en ;
-    rdfs:comment "Describes whether algorithm works with single or population solutions"@en .
-
-mh:hasInspirationType a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:InspirationType ;
-    rdfs:label "has inspiration type"@en ;
-    rdfs:comment "Source of inspiration for the algorithm"@en .
-
-mh:hybridizationStrategy a owl:ObjectProperty ;
-    rdfs:domain mh:HybridMetaheuristic ;
-    rdfs:range mh:HybridizationType ;
-    rdfs:label "hybridization strategy"@en ;
-    rdfs:comment "Strategy used to combine algorithms"@en .
-
-mh:combines a owl:ObjectProperty ;
-    rdfs:domain mh:HybridMetaheuristic ;
-    rdfs:range mh:MetaheuristicAlgorithm ;
-    rdfs:label "combines"@en ;
-    rdfs:comment "Base algorithms that are combined"@en .
-
-# Derived hybrid-domain properties (populated by hybrid_shared_component_relations.sparql
-# and hybrid_component_popularity.sparql, not asserted by hand) -- added to
-# match the same vocabulary used in Approach 3's equivalent queries, for
-# cross-approach comparison.
-mh:relatedViaSharedComponent a owl:ObjectProperty , owl:SymmetricProperty ;
-    rdfs:domain mh:HybridMetaheuristic ;
-    rdfs:range mh:HybridMetaheuristic ;
-    rdfs:comment "Two hybrid metaheuristics share at least one mh:combines base algorithm. Both directions are asserted explicitly by the deriving query rather than relied upon via owl:SymmetricProperty inference."@en .
-
-mh:hasHybridizationCount a owl:DatatypeProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "How many distinct HybridMetaheuristic individuals use this algorithm via mh:combines -- a measure of how often this base algorithm gets hybridized in this ontology's catalog."@en .
-
-# Suitability and Recommendations
-mh:suitableFor a owl:ObjectProperty ;
-    rdfs:domain mh:OptimizationAlgorithm ;
-    rdfs:range mh:ProblemCharacteristic ;
-    rdfs:label "suitable for"@en ;
-    rdfs:comment "Problem characteristics for which algorithm is suitable"@en .
-
-mh:notSuitableFor a owl:ObjectProperty ;
-    rdfs:domain mh:OptimizationAlgorithm ;
-    rdfs:range mh:ProblemCharacteristic ;
-    rdfs:label "not suitable for"@en ;
-    rdfs:comment "Problem characteristics for which algorithm is not suitable"@en .
-
-mh:recommendedFor a owl:ObjectProperty ;
-    rdfs:domain mh:OptimizationAlgorithm ;
-    rdfs:range mh:ApplicationDomain ;
-    rdfs:label "recommended for"@en ;
-    rdfs:comment "Application domains where algorithm performs well"@en .
-
-mh:suitabilityScore a owl:DatatypeProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range xsd:float ;
-    rdfs:label "suitability score"@en ;
-    rdfs:comment "Numeric score (0-1) indicating suitability for a particular problem"@en .
-
-# Problem Characteristics
-mh:hasProblemDomain a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ProblemDomain ;
-    rdfs:label "has problem domain"@en ;
-    rdfs:comment "Classifies the type of optimization problem"@en .
-
-mh:hasApplicationDomain a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ApplicationDomain ;
-    rdfs:label "has application domain"@en ;
-    rdfs:comment "Specifies the real-world application"@en .
-
-mh:hasObjectiveType a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ObjectiveFunction ;
-    rdfs:label "has objective type"@en ;
-    rdfs:comment "Describes the nature of objectives"@en .
-
-mh:hasDimensionality a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:Dimensionality ;
-    rdfs:label "has dimensionality"@en ;
-    rdfs:comment "Specifies dimensionality level of problem"@en .
-
-mh:hasLandscape a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:Landscape ;
-    rdfs:label "has landscape"@en ;
-    rdfs:comment "Describes landscape properties"@en .
-
-mh:hasSeparability a owl:ObjectProperty ;
-    rdfs:domain mh:Landscape ;
-    rdfs:range mh:Separability ;
-    rdfs:label "has separability"@en ;
-    rdfs:comment "Degree of variable interactions"@en .
-
-mh:hasConstraintType a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:Constraint ;
-    rdfs:label "has constraint type"@en ;
-    rdfs:comment "Specifies constraint characteristics"@en .
-
-mh:hasComputationalBudget a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ComputationalBudget ;
-    rdfs:label "has computational budget"@en ;
-    rdfs:comment "Available computational resources"@en .
-
-mh:hasRealTimeRequirement a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:RealTimeRequirement ;
-    rdfs:label "has real-time requirement"@en ;
-    rdfs:comment "Whether real-time solution is needed"@en .
-
-mh:hasFormulation a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ProblemFormulation ;
-    rdfs:label "has formulation"@en .
-
-mh:hasDecisionVariable a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemFormulation ;
-    rdfs:range mh:DecisionVariable ;
-    rdfs:label "has decision variable"@en .
-
-mh:hasObjectiveDirection a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ObjectiveDirection ;
-    rdfs:label "has objective direction"@en .
-
-mh:hasSolutionRequirement a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:SolutionRequirement ;
-    rdfs:label "has solution requirement"@en .
-
-mh:hasDynamics a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ProblemDynamics ;
-    rdfs:label "has dynamics"@en .
-
-mh:hasComplexityClass a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ComplexityClass ;
-    rdfs:label "has complexity class"@en .
-
-mh:hasConstraintHandlingMethod a owl:ObjectProperty ;
-    rdfs:domain mh:ProblemCharacteristic ;
-    rdfs:range mh:ConstraintHandlingMethod ;
-    rdfs:label "has constraint handling method"@en .
-
-mh:hasAlgorithmParameter a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:AlgorithmParameter ;
-    rdfs:label "has algorithm parameter"@en .
-
-mh:requiresParameterManipulation a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:ParameterManipulation ;
-    rdfs:label "requires parameter manipulation"@en .
-
-mh:supportsConstraintHandling a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:ConstraintHandlingMethod ;
-    rdfs:label "supports constraint handling"@en .
-
-mh:hasEvidence a owl:ObjectProperty ;
-    rdfs:domain mh:OptimizationAlgorithm ;
-    rdfs:range mh:Evidence ;
-    rdfs:label "has evidence"@en .
-
-mh:recommendsAlgorithm a owl:ObjectProperty ;
-    rdfs:domain mh:AlgorithmRecommendation ;
-    rdfs:range mh:OptimizationAlgorithm ;
-    rdfs:label "recommends algorithm"@en .
-
-mh:forProblem a owl:ObjectProperty ;
-    rdfs:domain mh:AlgorithmRecommendation ;
-    rdfs:range mh:ProblemCharacteristic ;
-    rdfs:label "for problem"@en .
-
-mh:basedOnRule a owl:ObjectProperty ;
-    rdfs:domain mh:AlgorithmRecommendation ;
-    rdfs:range mh:RecommendationRule ;
-    rdfs:label "based on rule"@en .
-
-mh:matchedCharacteristic a owl:ObjectProperty ;
-    rdfs:domain mh:AlgorithmRecommendation ;
-    rdfs:range mh:ProblemCharacteristic ;
-    rdfs:label "matched characteristic"@en .
-
-mh:confidenceScore a owl:DatatypeProperty ;
-    rdfs:domain mh:AlgorithmRecommendation ;
-    rdfs:range xsd:float ;
-    rdfs:label "confidence score"@en .
-
-mh:rulePriority a owl:DatatypeProperty ;
-    rdfs:domain mh:RecommendationRule ;
-    rdfs:range xsd:positiveInteger ;
-    rdfs:label "rule priority"@en .
-
-mh:ruleRationale a owl:DatatypeProperty ;
-    rdfs:domain mh:RecommendationRule ;
-    rdfs:range xsd:string ;
-    rdfs:label "rule rationale"@en .
-
-mh:parameterValue a owl:DatatypeProperty ;
-    rdfs:domain mh:AlgorithmParameter ;
-    rdfs:range xsd:decimal ;
-    rdfs:label "parameter value"@en .
-
-mh:minimumValue a owl:DatatypeProperty ;
-    rdfs:domain mh:AlgorithmParameter ;
-    rdfs:range xsd:decimal ;
-    rdfs:label "minimum value"@en .
-
-mh:maximumValue a owl:DatatypeProperty ;
-    rdfs:domain mh:AlgorithmParameter ;
-    rdfs:range xsd:decimal ;
-    rdfs:label "maximum value"@en .
-
-mh:sourceCitation a owl:DatatypeProperty ;
-    rdfs:domain mh:Evidence ;
-    rdfs:range xsd:anyURI ;
-    rdfs:label "source citation"@en .
-
-# Relationships between Algorithms
-mh:relatedAlgorithm a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:MetaheuristicAlgorithm ;
-    rdfs:label "related algorithm"@en ;
-    rdfs:comment "Related or similar algorithms"@en .
-
-mh:relatedAlgorithm a owl:SymmetricProperty .
-
-mh:specialization a owl:ObjectProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range mh:MetaheuristicAlgorithm ;
-    rdfs:label "specialization"@en ;
-    rdfs:comment "Algorithm is a specialization of another"@en .
-
-# Performance and Characteristics
-mh:explorationCapability a owl:DatatypeProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range xsd:float ;
-    rdfs:label "exploration capability"@en ;
-    rdfs:comment "Degree of solution space exploration (0-1)"@en .
-
-mh:exploitationCapability a owl:DatatypeProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range xsd:float ;
-    rdfs:label "exploitation capability"@en ;
-    rdfs:comment "Degree of solution refinement (0-1)"@en .
-
-mh:convergenceSpeed a owl:DatatypeProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range xsd:string ;
-    rdfs:label "convergence speed"@en ;
-    rdfs:comment "How quickly algorithm converges: fast, medium, slow"@en .
-
-mh:populationSize a owl:DatatypeProperty ;
-    rdfs:domain mh:PopulationBasedAlgorithm ;
-    rdfs:range xsd:positiveInteger ;
-    rdfs:label "typical population size"@en ;
-    rdfs:comment "Typical population size used"@en .
-
-mh:memoryRequirement a owl:DatatypeProperty ;
-    rdfs:domain mh:MetaheuristicAlgorithm ;
-    rdfs:range xsd:string ;
-    rdfs:label "memory requirement"@en ;
-    rdfs:comment "Memory needs: low, medium, high"@en .
-
-# ===================================================================
-# SWRL RULES FOR DYNAMIC RECOMMENDATION
-# ===================================================================
-# SWRL variables are named individuals with swrl:varName. Rules derive
-# mh:suitableFor and recommendation metadata from task-layer facts.
-# A SWRL-capable reasoner such as Pellet or a suitable Drools/RDF bridge
-# is required to execute these rules.
-
-mh:vAlgorithm a swrl:Variable ; swrl:varName "algorithm" .
-mh:vProblem a swrl:Variable ; swrl:varName "problem" .
-mh:vFormulation a swrl:Variable ; swrl:varName "formulation" .
-mh:vDimension a swrl:Variable ; swrl:varName "dimension" .
-mh:vDomain a swrl:Variable ; swrl:varName "domain" .
-mh:vConstraint a swrl:Variable ; swrl:varName "constraint" .
-mh:vMethod a swrl:Variable ; swrl:varName "method" .
-
-# R01: Approximate solutions may use metaheuristics.
-mh:Rule_ApproximateSolution a swrl:Imp ;
-    rdfs:label "Approximate solution selects metaheuristics"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasSolutionRequirement ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:ApproximateSolutionRequired ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R02: Exact requirements select exact algorithms, not metaheuristics.
-mh:Rule_ExactSolution a swrl:Imp ;
-    rdfs:label "Exact solution selects exact algorithms"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ExactAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasSolutionRequirement ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:ExactSolutionRequired ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R03: Discrete or combinatorial problems select discrete-capable MHs.
-mh:Rule_CombinatorialAlgorithms a swrl:Imp ;
-    rdfs:label "Combinatorial problem selects discrete metaheuristics"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasProblemDomain ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Combinatorial ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasFormulation ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:vFormulation ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDecisionVariable ; swrl:argument1 mh:vFormulation ; swrl:argument2 mh:vDomain ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:DiscreteVariable ; swrl:argument1 mh:vDomain ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R04: Continuous problems select continuous-capable population methods.
-mh:Rule_ContinuousAlgorithms a swrl:Imp ;
-    rdfs:label "Continuous problem selects population metaheuristics"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:PopulationBasedAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasProblemDomain ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Continuous ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasFormulation ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:vFormulation ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDecisionVariable ; swrl:argument1 mh:vFormulation ; swrl:argument2 mh:vDomain ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ContinuousVariable ; swrl:argument1 mh:vDomain ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R05: Mixed-variable problems select algorithms that can encode both types.
-mh:Rule_MixedAlgorithms a swrl:Imp ;
-    rdfs:label "Mixed problem selects mixed-variable metaheuristics"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasProblemDomain ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Mixed ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R06: Low-dimensional problems with very limited budget favor trajectory MHs.
-mh:Rule_LowDimensionLimitedBudget a swrl:Imp ;
-    rdfs:label "Limited budget favors trajectory search"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:TrajectoryBasedAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDimensionality ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:LowDimensional ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComputationalBudget ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:VeryLimited ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R07: Multimodal problems with adequate budget favor population exploration.
-mh:Rule_MultimodalPopulation a swrl:Imp ;
-    rdfs:label "Multimodal landscape favors population exploration"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:PopulationBasedAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasLandscape ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Multimodal ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComputationalBudget ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Adequate ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R08: Dynamic problems require algorithms suitable for repeated adaptation.
-mh:Rule_DynamicProblem a swrl:Imp ;
-    rdfs:label "Dynamic problem selects adaptive metaheuristics"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDynamics ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:DynamicProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:requiresParameterManipulation ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:AdaptiveParameterControl ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R09: NP-hard problems with an approximate requirement can use MHs.
-mh:Rule_NPHardApproximation a swrl:Imp ;
-    rdfs:label "NP-hard approximate problem selects metaheuristics"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComplexityClass ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:NPHard ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasSolutionRequirement ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:ApproximateSolutionRequired ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R10: Exact NP-complete problems select exact methods when tractable inputs permit.
-mh:Rule_NPCompleteExact a swrl:Imp ;
-    rdfs:label "NP-complete exact problem selects exact algorithm"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ExactAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComplexityClass ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:NPComplete ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasSolutionRequirement ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:ExactSolutionRequired ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComputationalBudget ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:VeryLimited ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R11: Hard constraints require an algorithm-compatible feasibility method.
-mh:Rule_HardConstraintHandling a swrl:Imp ;
-    rdfs:label "Hard constraints require feasibility handling"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasConstraintType ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:HardConstraint ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasConstraintHandlingMethod ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:vMethod ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:supportsConstraintHandling ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vMethod ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R12: Soft constraints favor penalty-capable methods.
-mh:Rule_SoftConstraintPenalty a swrl:Imp ;
-    rdfs:label "Soft constraints favor penalty handling"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasConstraintType ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:SoftConstraint ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasConstraintHandlingMethod ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:PenaltyMethod ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:supportsConstraintHandling ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:PenaltyMethod ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R13: Real-time and budget restrictions favor fast, low-memory algorithms.
-mh:Rule_RealTimeBudget a swrl:Imp ;
-    rdfs:label "Real-time budget selects fast low-memory algorithms"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasRealTimeRequirement ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:YesRealTime ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComputationalBudget ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:VeryLimited ]
-        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate mh:convergenceSpeed ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 "fast"@en ]
-        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate mh:memoryRequirement ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 "low"@en ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R14: GA needs population tuning for large search spaces.
-mh:Rule_GAPopulationTuning a swrl:Imp ;
-    rdfs:label "GA population size requires tuning for high dimension"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:GeneticAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDimensionality ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:HighDimensional ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:requiresParameterManipulation ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:ParameterTuning ]
-    ) .
-
-# R15: Dynamic problems require adaptive parameter manipulation.
-mh:Rule_AdaptiveParameterControl a swrl:Imp ;
-    rdfs:label "Dynamic problems require adaptive parameters"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDynamics ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:DynamicProblem ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:requiresParameterManipulation ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:AdaptiveParameterControl ]
-    ) .
-
-# R16: Parameter tuning applications favor PSO and hybrid methods.
-mh:Rule_ParameterTuningDomain a swrl:Imp ;
-    rdfs:label "Parameter tuning favors PSO and hybrid methods"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasApplicationDomain ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Engineering ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasProblemDomain ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:Continuous ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:PopulationBasedAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R17: Time constraints require fast convergence.
-mh:Rule_TimeConstraint a swrl:Imp ;
-    rdfs:label "Time constraint selects fast convergence"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasConstraintType ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:TimeConstraint ]
-        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate mh:convergenceSpeed ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 "fast"@en ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# R18: Budget constraints require low-memory algorithms when the budget is very limited.
-mh:Rule_BudgetConstraint a swrl:Imp ;
-    rdfs:label "Budget constraint selects low-memory algorithms"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:MetaheuristicAlgorithm ; swrl:argument1 mh:vAlgorithm ]
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasConstraintType ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:BudgetConstraint ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComputationalBudget ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:VeryLimited ]
-        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate mh:memoryRequirement ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 "low"@en ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:vAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
-
-# ===================================================================
-# INSTANCES - ALGORITHM DEFINITIONS
-# ===================================================================
-
-mh:SA a mh:SimulatedAnnealing ;
-    rdfs:label "Simulated Annealing"@en ;
-    rdfs:comment "Single-solution trajectory-based search inspired by physical annealing"@en ;
-    mh:hasSearchBehavior mh:TrajectoryBased ;
-    mh:hasSolutionType mh:SingleSolutionBased ;
-    mh:hasInspirationType mh:PhysicallyInspired ;
-    mh:explorationCapability 0.7 ;
-    mh:exploitationCapability 0.5 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:memoryRequirement "low"@en .
-
-mh:TS a mh:TabuSearch ;
-    rdfs:label "Tabu Search"@en ;
-    rdfs:comment "Memory-enhanced trajectory search preventing revisiting recent solutions"@en ;
-    mh:hasSearchBehavior mh:TrajectoryBased ;
-    mh:hasSolutionType mh:SingleSolutionBased ;
-    mh:explorationCapability 0.8 ;
-    mh:exploitationCapability 0.7 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:memoryRequirement "medium"@en .
-
-mh:VNS a mh:VariableNeighborhoodSearch ;
-    rdfs:label "Variable Neighborhood Search"@en ;
-    rdfs:comment "Systematically explores neighborhoods of different sizes"@en ;
-    mh:hasSearchBehavior mh:TrajectoryBased ;
-    mh:hasSolutionType mh:SingleSolutionBased ;
-    mh:explorationCapability 0.75 ;
-    mh:exploitationCapability 0.65 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:memoryRequirement "low"@en .
-
-mh:ILS a mh:ItineratedLocalSearch ;
-    rdfs:label "Iterated Local Search"@en ;
-    rdfs:comment "Combines local search with perturbation to escape local optima"@en ;
-    mh:hasSearchBehavior mh:TrajectoryBased ;
-    mh:hasSolutionType mh:SingleSolutionBased ;
-    mh:explorationCapability 0.7 ;
-    mh:exploitationCapability 0.8 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:memoryRequirement "low"@en .
-
-mh:GA a mh:GeneticAlgorithm ;
-    rdfs:label "Genetic Algorithm"@en ;
-    rdfs:comment "Population-based evolutionary algorithm using selection, crossover, and mutation"@en ;
+mh:CS a mh:CuckooSearch ;
+    rdfs:label "Cuckoo Search"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.65"^^xsd:float ;
+    mh:explorationCapability "0.85"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
     mh:hasSearchBehavior mh:PopulationBased ;
     mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.8 ;
-    mh:exploitationCapability 0.6 ;
-    mh:convergenceSpeed "slow"@en ;
-    mh:populationSize 50 ;
-    mh:memoryRequirement "high"@en .
+    mh:memoryRequirement "low"^^xsd:string ;
+    mh:populationSize 25 ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:TSPProblem ;
+    rdfs:comment "Inspired by parasitic behavior of cuckoo birds; uses Levy flights"@en .
+
+mh:ChemicallyInspired a owl:Class ;
+    rdfs:label "Chemically-Inspired"@en ;
+    rdfs:comment "Algorithms inspired by chemical processes"@en ;
+    rdfs:subClassOf mh:NatureInspired .
 
 mh:DE a mh:DifferentialEvolution ;
     rdfs:label "Differential Evolution"@en ;
-    rdfs:comment "Uses differences between population members for perturbation; effective for continuous optimization"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.75"^^xsd:float ;
+    mh:explorationCapability "0.75"^^xsd:float ;
+    mh:hasAlgorithmParameter mh:DE_PopulationParameter ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
     mh:hasSearchBehavior mh:PopulationBased ;
     mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.75 ;
-    mh:exploitationCapability 0.75 ;
-    mh:convergenceSpeed "fast"@en ;
+    mh:memoryRequirement "medium"^^xsd:string ;
     mh:populationSize 30 ;
-    mh:memoryRequirement "medium"@en .
+    mh:requiresParameterManipulation mh:AdaptiveParameterControl ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:Engineering ;
+    mh:supportsConstraintHandling mh:PenaltyMethod,
+        mh:RepairOperator ;
+    rdfs:comment "Uses differences between population members for perturbation; effective for continuous optimization"@en .
 
-mh:PSO a mh:ParticleSwarmOptimization ;
-    rdfs:label "Particle Swarm Optimization"@en ;
-    rdfs:comment "Inspired by social behavior of bird flocking; simulates movement of particles"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.7 ;
-    mh:exploitationCapability 0.8 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:populationSize 30 ;
-    mh:memoryRequirement "low"@en ;
-    mh:recommendedFor mh:Engineering ;
-    mh:recommendedFor mh:RoutingAndScheduling .
+mh:DecoderFunction a owl:Class ;
+    rdfs:label "Decoder Function"@en ;
+    rdfs:subClassOf mh:ConstraintHandlingMethod .
 
-mh:ACO a mh:AntColonyOptimization ;
-    rdfs:label "Ant Colony Optimization"@en ;
-    rdfs:comment "Inspired by pheromone communication in ant colonies; excellent for graph problems"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.8 ;
-    mh:exploitationCapability 0.7 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:populationSize 20 ;
-    mh:memoryRequirement "medium"@en ;
-    mh:recommendedFor mh:RoutingAndScheduling ;
-    mh:recommendedFor mh:Telecommunications .
-
-mh:BA a mh:BeeAlgorithm ;
-    rdfs:label "Bee Algorithm"@en ;
-    rdfs:comment "Inspired by honey bee foraging behavior"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.7 ;
-    mh:exploitationCapability 0.8 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:populationSize 40 ;
-    mh:memoryRequirement "medium"@en .
-
-mh:BAT a mh:BatAlgorithm ;
-    rdfs:label "Bat Algorithm"@en ;
-    rdfs:comment "Inspired by echolocation behavior of bats; uses frequency modulation"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.75 ;
-    mh:exploitationCapability 0.75 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:populationSize 30 ;
-    mh:memoryRequirement "medium"@en ;
-    mh:recommendedFor mh:Engineering .
-
-mh:CS a mh:CuckooSearch ;
-    rdfs:label "Cuckoo Search"@en ;
-    rdfs:comment "Inspired by parasitic behavior of cuckoo birds; uses Levy flights"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.85 ;
-    mh:exploitationCapability 0.65 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:populationSize 25 ;
-    mh:memoryRequirement "low"@en .
-
-mh:FA a mh:FireflyAlgorithm ;
-    rdfs:label "Firefly Algorithm"@en ;
-    rdfs:comment "Inspired by flashing behavior and light attraction in fireflies"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.7 ;
-    mh:exploitationCapability 0.8 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:populationSize 30 ;
-    mh:memoryRequirement "medium"@en ;
-    mh:recommendedFor mh:Engineering .
-
-mh:GSA a mh:GravitationalSearchAlgorithm ;
-    rdfs:label "Gravitational Search Algorithm"@en ;
-    rdfs:comment "Inspired by gravitational force and mass interactions"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:PhysicallyInspired ;
-    mh:explorationCapability 0.75 ;
-    mh:exploitationCapability 0.75 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:populationSize 30 ;
-    mh:memoryRequirement "medium"@en .
-
-mh:HS a mh:HarmonySearch ;
-    rdfs:label "Harmony Search"@en ;
-    rdfs:comment "Inspired by musical improvisation process and harmony quality"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:explorationCapability 0.6 ;
-    mh:exploitationCapability 0.9 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:populationSize 30 ;
-    mh:memoryRequirement "medium"@en ;
-    mh:recommendedFor mh:Manufacturing .
-
-mh:ES a mh:EvolutionStrategy ;
-    rdfs:label "Evolution Strategy"@en ;
-    rdfs:comment "Evolutionary algorithm emphasizing mutation and adaptation"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.7 ;
-    mh:exploitationCapability 0.8 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:populationSize 50 ;
-    mh:memoryRequirement "medium"@en .
+mh:DynamicProgrammingAlgorithm a mh:ExactAlgorithm ;
+    rdfs:label "Dynamic Programming Algorithm"@en ;
+    rdfs:comment "Uses optimal substructure and overlapping subproblems when the formulation supports them"@en .
 
 mh:EP a mh:EvolutionaryProgramming ;
     rdfs:label "Evolutionary Programming"@en ;
-    rdfs:comment "Evolutionary algorithm focusing on tournament selection"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.7"^^xsd:float ;
+    mh:explorationCapability "0.75"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
     mh:hasSearchBehavior mh:PopulationBased ;
     mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.75 ;
-    mh:exploitationCapability 0.7 ;
-    mh:convergenceSpeed "medium"@en ;
+    mh:memoryRequirement "medium"^^xsd:string ;
     mh:populationSize 50 ;
-    mh:memoryRequirement "medium"@en .
+    rdfs:comment "Evolutionary algorithm focusing on tournament selection"@en .
 
-mh:GP a mh:GeneticProgramming ;
-    rdfs:label "Genetic Programming"@en ;
-    rdfs:comment "Evolves computer programs or expressions as solutions"@en ;
+mh:ES a mh:EvolutionStrategy ;
+    rdfs:label "Evolution Strategy"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.8"^^xsd:float ;
+    mh:explorationCapability "0.7"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
     mh:hasSearchBehavior mh:PopulationBased ;
     mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:explorationCapability 0.9 ;
-    mh:exploitationCapability 0.5 ;
-    mh:convergenceSpeed "slow"@en ;
-    mh:populationSize 100 ;
-    mh:memoryRequirement "high"@en ;
-    mh:recommendedFor mh:DataMining .
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 50 ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:Engineering ;
+    rdfs:comment "Evolutionary algorithm emphasizing mutation and adaptation"@en .
 
-# ===================================================================
-# INSTANCES - HYBRID METAHEURISTICS
-# ===================================================================
+mh:EnergyAndUtilities a owl:Class ;
+    rdfs:label "Energy and Utilities"@en ;
+    rdfs:comment "Power grid optimization, renewable energy management"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
+
+mh:EstimationOfDistributionAlgorithm a owl:Class ;
+    rdfs:label "Estimation of Distribution Algorithm"@en ;
+    rdfs:comment "Models probability distribution of promising solutions"@en ;
+    rdfs:subClassOf mh:PopulationBasedAlgorithm .
+
+mh:ExpertEvidence a owl:Class ;
+    rdfs:label "Expert Evidence"@en ;
+    rdfs:subClassOf mh:Evidence .
+
+mh:FA a mh:FireflyAlgorithm ;
+    rdfs:label "Firefly Algorithm"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.8"^^xsd:float ;
+    mh:explorationCapability "0.7"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 30 ;
+    mh:recommendedFor mh:Engineering ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:Engineering ;
+    rdfs:comment "Inspired by flashing behavior and light attraction in fireflies"@en .
+
+mh:FirstImprovement a owl:Class ;
+    rdfs:label "First Improvement"@en ;
+    rdfs:comment "Moves to the first better neighbor found"@en ;
+    rdfs:subClassOf mh:LocalSearch .
 
 mh:GA_PSO_Hybrid a mh:HybridMetaheuristic ;
     rdfs:label "GA-PSO Hybrid"@en ;
-    rdfs:comment "Runs a genetic algorithm and a particle swarm optimizer in parallel populations, periodically exchanging their best-found solutions"@en ;
-    mh:hasSearchBehavior mh:PopulationBased ;
-    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:combines mh:GA,
+        mh:PSO ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.75"^^xsd:float ;
+    mh:explorationCapability "0.8"^^xsd:float ;
     mh:hasInspirationType mh:BiologicallyInspired ;
-    mh:hybridizationStrategy mh:ParallelHybridization ;
-    mh:combines mh:GA, mh:PSO ;
-    mh:explorationCapability 0.8 ;
-    mh:exploitationCapability 0.75 ;
-    mh:convergenceSpeed "fast"@en ;
-    mh:memoryRequirement "medium"@en .
-
-mh:GA_TS_Hybrid a mh:MemoryAugmented ;
-    rdfs:label "GA-TS Hybrid (memetic algorithm)"@en ;
-    rdfs:comment "Genetic algorithm whose offspring are refined with a tabu-search local-search step each generation before the next selection round"@en ;
     mh:hasSearchBehavior mh:PopulationBased ;
     mh:hasSolutionType mh:PopulationSolutionBased ;
-    mh:hybridizationStrategy mh:SequentialHybridization ;
-    mh:combines mh:GA, mh:TS ;
-    mh:explorationCapability 0.75 ;
-    mh:exploitationCapability 0.85 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:memoryRequirement "medium"@en .
+    mh:hybridizationStrategy mh:ParallelHybridization ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    rdfs:comment "Runs a genetic algorithm and a particle swarm optimizer in parallel populations, periodically exchanging their best-found solutions"@en .
 
 mh:GA_SA_Hybrid a mh:HybridMetaheuristic ;
     rdfs:label "GA-SA Hybrid"@en ;
-    rdfs:comment "Embeds a simulated-annealing acceptance rule inside the genetic algorithm's selection operator to admit occasional worse offspring"@en ;
+    mh:combines mh:GA,
+        mh:SA ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.7"^^xsd:float ;
+    mh:explorationCapability "0.8"^^xsd:float ;
     mh:hasSearchBehavior mh:PopulationBased ;
     mh:hasSolutionType mh:PopulationSolutionBased ;
     mh:hybridizationStrategy mh:IntegratedHybridization ;
-    mh:combines mh:GA, mh:SA ;
-    mh:explorationCapability 0.8 ;
-    mh:exploitationCapability 0.7 ;
-    mh:convergenceSpeed "medium"@en ;
-    mh:memoryRequirement "medium"@en .
+    mh:memoryRequirement "medium"^^xsd:string ;
+    rdfs:comment "Embeds a simulated-annealing acceptance rule inside the genetic algorithm's selection operator to admit occasional worse offspring"@en .
 
-# ===================================================================
-# INSTANCES - PROBLEM CHARACTERISTICS
-# ===================================================================
+mh:GA_TS_Hybrid a mh:MemoryAugmented ;
+    rdfs:label "GA-TS Hybrid (memetic algorithm)"@en ;
+    mh:combines mh:GA,
+        mh:TS ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.85"^^xsd:float ;
+    mh:explorationCapability "0.75"^^xsd:float ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:hybridizationStrategy mh:SequentialHybridization ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    rdfs:comment "Genetic algorithm whose offspring are refined with a tabu-search local-search step each generation before the next selection round"@en .
 
-# Example Problem Instance 1: TSP Problem
-mh:TSPProblem a mh:ProblemCharacteristic ;
-    rdfs:label "Traveling Salesman Problem"@en ;
-    rdfs:comment "Find shortest route visiting all cities exactly once"@en ;
-    mh:hasProblemDomain mh:Combinatorial ;
-    mh:hasApplicationDomain mh:RoutingAndScheduling ;
-    mh:hasObjectiveType mh:SingleObjective ;
-    mh:hasDimensionality mh:HighDimensional ;
-    mh:hasLandscape mh:Multimodal ;
-    mh:hasConstraintType mh:Constrained ;
-    mh:hasComputationalBudget mh:Adequate ;
-    mh:hasRealTimeRequirement mh:NoRealTime .
+mh:GP a mh:GeneticProgramming ;
+    rdfs:label "Genetic Programming"@en ;
+    mh:convergenceSpeed "slow"^^xsd:string ;
+    mh:exploitationCapability "0.5"^^xsd:float ;
+    mh:explorationCapability "0.9"^^xsd:float ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "high"^^xsd:string ;
+    mh:populationSize 100 ;
+    mh:recommendedFor mh:DataMining ;
+    rdfs:comment "Evolves computer programs or expressions as solutions"@en .
 
-# Example Problem Instance 2: Continuous Function Optimization
-mh:ContinuousFunctionOptimization a mh:ProblemCharacteristic ;
-    rdfs:label "Continuous Function Optimization"@en ;
-    rdfs:comment "Minimize/maximize continuous mathematical function"@en ;
-    mh:hasProblemDomain mh:Continuous ;
-    mh:hasApplicationDomain mh:Engineering ;
-    mh:hasObjectiveType mh:SingleObjective ;
-    mh:hasDimensionality mh:HighDimensional ;
-    mh:hasLandscape mh:Multimodal ;
-    mh:hasConstraintType mh:Unconstrained ;
-    mh:hasComputationalBudget mh:Generous ;
-    mh:hasRealTimeRequirement mh:NoRealTime .
+mh:GSA a mh:GravitationalSearchAlgorithm ;
+    rdfs:label "Gravitational Search Algorithm"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.75"^^xsd:float ;
+    mh:explorationCapability "0.75"^^xsd:float ;
+    mh:hasInspirationType mh:PhysicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 30 ;
+    rdfs:comment "Inspired by gravitational force and mass interactions"@en .
 
-# Example Problem Instance 3: Real-Time Robot Control
-mh:RobotControl a mh:ProblemCharacteristic ;
-    rdfs:label "Real-Time Robot Control"@en ;
-    rdfs:comment "Real-time optimization for robot path planning"@en ;
-    mh:hasProblemDomain mh:Continuous ;
-    mh:hasApplicationDomain mh:Engineering ;
-    mh:hasObjectiveType mh:SingleObjective ;
-    mh:hasDimensionality mh:LowDimensional ;
-    mh:hasLandscape mh:Multimodal ;
-    mh:hasConstraintType mh:Constrained ;
-    mh:hasComputationalBudget mh:VeryLimited ;
-    mh:hasRealTimeRequirement mh:YesRealTime .
+mh:GreatDeluge a owl:Class ;
+    rdfs:label "Great Deluge"@en ;
+    rdfs:comment "Probabilistic algorithm that increases acceptable solution quality over time"@en ;
+    rdfs:subClassOf mh:TrajectoryBasedAlgorithm .
 
-# Example Problem Instance 4: Portfolio Optimization
-mh:PortfolioOptimization a mh:ProblemCharacteristic ;
-    rdfs:label "Portfolio Optimization"@en ;
-    rdfs:comment "Optimize multi-objective portfolio allocation"@en ;
-    mh:hasProblemDomain mh:Mixed ;
-    mh:hasApplicationDomain mh:Finance ;
-    mh:hasObjectiveType mh:MultiObjectiveProblem ;
-    mh:hasDimensionality mh:HighDimensional ;
-    mh:hasLandscape mh:Rugged ;
-    mh:hasConstraintType mh:Constrained ;
-    mh:hasComputationalBudget mh:Adequate ;
-    mh:hasRealTimeRequirement mh:NoRealTime .
+mh:HS a mh:HarmonySearch ;
+    rdfs:label "Harmony Search"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.9"^^xsd:float ;
+    mh:explorationCapability "0.6"^^xsd:float ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:populationSize 30 ;
+    mh:recommendedFor mh:Manufacturing ;
+    mh:suitableFor mh:JobShopScheduling,
+        mh:Manufacturing ;
+    rdfs:comment "Inspired by musical improvisation process and harmony quality"@en .
 
-# Example Problem Instance 5: Job Shop Scheduling
-mh:JobShopScheduling a mh:ProblemCharacteristic ;
-    rdfs:label "Job Shop Scheduling"@en ;
-    rdfs:comment "Schedule jobs on machines minimizing makespan"@en ;
-    mh:hasProblemDomain mh:Combinatorial ;
-    mh:hasApplicationDomain mh:Manufacturing ;
-    mh:hasObjectiveType mh:SingleObjective ;
-    mh:hasDimensionality mh:HighDimensional ;
-    mh:hasLandscape mh:Rugged ;
-    mh:hasConstraintType mh:Constrained ;
-    mh:hasComputationalBudget mh:Limited ;
-    mh:hasRealTimeRequirement mh:NoRealTime .
+mh:ILS a mh:ItineratedLocalSearch ;
+    rdfs:label "Iterated Local Search"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.8"^^xsd:float ;
+    mh:explorationCapability "0.7"^^xsd:float ;
+    mh:hasSearchBehavior mh:TrajectoryBased ;
+    mh:hasSolutionType mh:SingleSolutionBased ;
+    mh:memoryRequirement "low"^^xsd:string ;
+    mh:suitableFor mh:JobShopScheduling,
+        mh:RobotControl,
+        mh:TSPProblem ;
+    mh:supportsConstraintHandling mh:FeasibilityRule,
+        mh:RepairOperator ;
+    rdfs:comment "Combines local search with perturbation to escape local optima"@en .
 
-# Formal formulation examples used by the SWRL variable-domain rules.
-mh:TSPProblem mh:hasDynamics mh:StaticProblem ;
-    mh:hasConstraintType mh:HardConstraint ;
-    mh:hasFormulation [ a mh:ProblemFormulation ;
-        mh:hasDecisionVariable [ a mh:PermutationVariable ] ] .
+mh:MultiObjective a owl:Class ;
+    rdfs:label "Multi-Objective Variant"@en ;
+    rdfs:comment "Hybrid approach handling multiple conflicting objectives"@en ;
+    rdfs:subClassOf mh:HybridMetaheuristic .
 
-mh:ContinuousFunctionOptimization mh:hasDynamics mh:StaticProblem ;
-    mh:hasFormulation [ a mh:ProblemFormulation ;
-        mh:hasDecisionVariable [ a mh:ContinuousVariable ] ] .
+mh:OptimizationProblem a owl:Class ;
+    rdfs:label "Optimization Problem"@en ;
+    rdfs:comment "A problem instance described by variables, objectives, constraints, dynamics, and resource requirements"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
 
-mh:RobotControl mh:hasDynamics mh:DynamicProblem ;
-    mh:hasConstraintType mh:HardConstraint ;
-    mh:hasFormulation [ a mh:ProblemFormulation ;
-        mh:hasDecisionVariable [ a mh:ContinuousVariable ] ] .
+mh:PolynomialTime a owl:Class ;
+    rdfs:label "Polynomial-Time"@en ;
+    rdfs:subClassOf mh:ComplexityClass .
 
-mh:PortfolioOptimization mh:hasDynamics mh:DynamicProblem ;
-    mh:hasConstraintType mh:SoftConstraint ;
-    mh:hasFormulation [ a mh:ProblemFormulation ;
-        mh:hasDecisionVariable [ a mh:ContinuousVariable ] ;
-        mh:hasDecisionVariable [ a mh:IntegerVariable ] ] .
+mh:Rule_AdaptiveParameterControl a swrl:Imp ;
+    rdfs:label "Dynamic problems require adaptive parameters"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:DynamicProblem ;
+                swrl:propertyPredicate mh:hasDynamics ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:AdaptiveParameterControl ;
+                swrl:propertyPredicate mh:requiresParameterManipulation ] ) .
 
-mh:JobShopScheduling mh:hasDynamics mh:StaticProblem ;
-    mh:hasConstraintType mh:HardConstraint ;
-    mh:hasFormulation [ a mh:ProblemFormulation ;
-        mh:hasDecisionVariable [ a mh:PermutationVariable ] ] .
+mh:Rule_ApproximateSolution a swrl:Imp ;
+    rdfs:label "Approximate solution selects metaheuristics"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:ApproximateSolutionRequired ;
+                swrl:propertyPredicate mh:hasSolutionRequirement ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-# ===================================================================
-# DOMAIN-SPECIFIC INFERENCES
-# ===================================================================
+mh:Rule_BudgetConstraint a swrl:Imp ;
+    rdfs:label "Budget constraint selects low-memory algorithms"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:BudgetConstraint ;
+                swrl:propertyPredicate mh:hasConstraintType ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:VeryLimited ;
+                swrl:propertyPredicate mh:hasComputationalBudget ] [ a swrl:DatavaluedPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 "low"@en ;
+                swrl:propertyPredicate mh:memoryRequirement ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-# Define which algorithms are suitable for which problem types (explicit statements for clarity)
+mh:Rule_CombinatorialAlgorithms a swrl:Imp ;
+    rdfs:label "Combinatorial problem selects discrete metaheuristics"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Combinatorial ;
+                swrl:propertyPredicate mh:hasProblemDomain ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:vFormulation ;
+                swrl:propertyPredicate mh:hasFormulation ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vFormulation ;
+                swrl:argument2 mh:vDomain ;
+                swrl:propertyPredicate mh:hasDecisionVariable ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vDomain ;
+                swrl:classPredicate mh:DiscreteVariable ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:SA mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:TSPProblem .
+mh:Rule_ContinuousAlgorithms a swrl:Imp ;
+    rdfs:label "Continuous problem selects population metaheuristics"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:PopulationBasedAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Continuous ;
+                swrl:propertyPredicate mh:hasProblemDomain ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:vFormulation ;
+                swrl:propertyPredicate mh:hasFormulation ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vFormulation ;
+                swrl:argument2 mh:vDomain ;
+                swrl:propertyPredicate mh:hasDecisionVariable ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vDomain ;
+                swrl:classPredicate mh:ContinuousVariable ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:TS mh:suitableFor mh:TSPProblem ;
-    mh:suitableFor mh:JobShopScheduling .
+mh:Rule_DynamicProblem a swrl:Imp ;
+    rdfs:label "Dynamic problem selects adaptive metaheuristics"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:DynamicProblem ;
+                swrl:propertyPredicate mh:hasDynamics ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:AdaptiveParameterControl ;
+                swrl:propertyPredicate mh:requiresParameterManipulation ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:VNS mh:suitableFor mh:TSPProblem ;
-    mh:suitableFor mh:JobShopScheduling .
+mh:Rule_ExactSolution a swrl:Imp ;
+    rdfs:label "Exact solution selects exact algorithms"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:ExactAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:ExactSolutionRequired ;
+                swrl:propertyPredicate mh:hasSolutionRequirement ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:ILS mh:suitableFor mh:TSPProblem ;
-    mh:suitableFor mh:JobShopScheduling ;
-    mh:suitableFor mh:RobotControl .
+mh:Rule_GAPopulationTuning a swrl:Imp ;
+    rdfs:label "GA population size requires tuning for high dimension"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:GeneticAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:HighDimensional ;
+                swrl:propertyPredicate mh:hasDimensionality ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:ParameterTuning ;
+                swrl:propertyPredicate mh:requiresParameterManipulation ] ) .
 
-mh:GA mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:TSPProblem ;
-    mh:suitableFor mh:PortfolioOptimization .
+mh:Rule_HardConstraintHandling a swrl:Imp ;
+    rdfs:label "Hard constraints require feasibility handling"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:HardConstraint ;
+                swrl:propertyPredicate mh:hasConstraintType ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:vMethod ;
+                swrl:propertyPredicate mh:hasConstraintHandlingMethod ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vMethod ;
+                swrl:propertyPredicate mh:supportsConstraintHandling ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:DE mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:Engineering .
+mh:Rule_LowDimensionLimitedBudget a swrl:Imp ;
+    rdfs:label "Limited budget favors trajectory search"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:TrajectoryBasedAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:LowDimensional ;
+                swrl:propertyPredicate mh:hasDimensionality ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:VeryLimited ;
+                swrl:propertyPredicate mh:hasComputationalBudget ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:PSO mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:Engineering ;
-    mh:suitableFor mh:RobotControl .
+mh:Rule_MixedAlgorithms a swrl:Imp ;
+    rdfs:label "Mixed problem selects mixed-variable metaheuristics"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Mixed ;
+                swrl:propertyPredicate mh:hasProblemDomain ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:ACO mh:suitableFor mh:TSPProblem ;
-    mh:suitableFor mh:JobShopScheduling ;
-    mh:suitableFor mh:RoutingAndScheduling .
+mh:Rule_MultimodalPopulation a swrl:Imp ;
+    rdfs:label "Multimodal landscape favors population exploration"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:PopulationBasedAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Multimodal ;
+                swrl:propertyPredicate mh:hasLandscape ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Adequate ;
+                swrl:propertyPredicate mh:hasComputationalBudget ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:BA mh:suitableFor mh:Engineering ;
-    mh:suitableFor mh:ContinuousFunctionOptimization .
+mh:Rule_NPCompleteExact a swrl:Imp ;
+    rdfs:label "NP-complete exact problem selects exact algorithm"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:ExactAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:NPComplete ;
+                swrl:propertyPredicate mh:hasComplexityClass ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:ExactSolutionRequired ;
+                swrl:propertyPredicate mh:hasSolutionRequirement ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:VeryLimited ;
+                swrl:propertyPredicate mh:hasComputationalBudget ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:BAT mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:Engineering .
+mh:Rule_NPHardApproximation a swrl:Imp ;
+    rdfs:label "NP-hard approximate problem selects metaheuristics"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:NPHard ;
+                swrl:propertyPredicate mh:hasComplexityClass ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:ApproximateSolutionRequired ;
+                swrl:propertyPredicate mh:hasSolutionRequirement ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:CS mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:TSPProblem .
+mh:Rule_ParameterTuningDomain a swrl:Imp ;
+    rdfs:label "Parameter tuning favors PSO and hybrid methods"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Engineering ;
+                swrl:propertyPredicate mh:hasApplicationDomain ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:Continuous ;
+                swrl:propertyPredicate mh:hasProblemDomain ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:PopulationBasedAlgorithm ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:FA mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:Engineering .
+mh:Rule_RealTimeBudget a swrl:Imp ;
+    rdfs:label "Real-time budget selects fast low-memory algorithms"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:YesRealTime ;
+                swrl:propertyPredicate mh:hasRealTimeRequirement ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:VeryLimited ;
+                swrl:propertyPredicate mh:hasComputationalBudget ] [ a swrl:DatavaluedPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 "fast"@en ;
+                swrl:propertyPredicate mh:convergenceSpeed ] [ a swrl:DatavaluedPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 "low"@en ;
+                swrl:propertyPredicate mh:memoryRequirement ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:HS mh:suitableFor mh:Manufacturing ;
-    mh:suitableFor mh:JobShopScheduling .
+mh:Rule_SmallExactSearchSpace a swrl:Imp ;
+    rdfs:label "Small exact problem selects brute force"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:ExactSolutionRequired ;
+                swrl:propertyPredicate mh:hasSolutionRequirement ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:LowDimensional ;
+                swrl:propertyPredicate mh:hasDimensionality ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:VeryLimited ;
+                swrl:propertyPredicate mh:hasComputationalBudget ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:BruteForceAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:ES mh:suitableFor mh:ContinuousFunctionOptimization ;
-    mh:suitableFor mh:Engineering .
+mh:Rule_SoftConstraintPenalty a swrl:Imp ;
+    rdfs:label "Soft constraints favor penalty handling"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:SoftConstraint ;
+                swrl:propertyPredicate mh:hasConstraintType ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:PenaltyMethod ;
+                swrl:propertyPredicate mh:hasConstraintHandlingMethod ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:PenaltyMethod ;
+                swrl:propertyPredicate mh:supportsConstraintHandling ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-# ===================================================================
-# PARAMETER, CONSTRAINT, AND ADAPTATION KNOWLEDGE
-# ===================================================================
+mh:Rule_TimeConstraint a swrl:Imp ;
+    rdfs:label "Time constraint selects fast convergence"@en ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:classPredicate mh:MetaheuristicAlgorithm ] [ a swrl:ClassAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:classPredicate mh:ProblemCharacteristic ] [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vProblem ;
+                swrl:argument2 mh:TimeConstraint ;
+                swrl:propertyPredicate mh:hasConstraintType ] [ a swrl:DatavaluedPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 "fast"@en ;
+                swrl:propertyPredicate mh:convergenceSpeed ] ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ;
+                swrl:argument1 mh:vAlgorithm ;
+                swrl:argument2 mh:vProblem ;
+                swrl:propertyPredicate mh:suitableFor ] ) .
 
-mh:GA_PopulationParameter a mh:PopulationSizeParameter ;
-    rdfs:label "GA population size parameter"@en ;
-    mh:parameterValue 50 ;
-    mh:minimumValue 20 ;
-    mh:maximumValue 200 .
+mh:VNS a mh:VariableNeighborhoodSearch ;
+    rdfs:label "Variable Neighborhood Search"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.65"^^xsd:float ;
+    mh:explorationCapability "0.75"^^xsd:float ;
+    mh:hasSearchBehavior mh:TrajectoryBased ;
+    mh:hasSolutionType mh:SingleSolutionBased ;
+    mh:memoryRequirement "low"^^xsd:string ;
+    mh:suitableFor mh:JobShopScheduling,
+        mh:TSPProblem ;
+    mh:supportsConstraintHandling mh:FeasibilityRule,
+        mh:RepairOperator ;
+    rdfs:comment "Systematically explores neighborhoods of different sizes"@en .
 
-mh:PSO_PopulationParameter a mh:PopulationSizeParameter ;
-    rdfs:label "PSO population size parameter"@en ;
-    mh:parameterValue 30 ;
-    mh:minimumValue 10 ;
-    mh:maximumValue 100 .
+mh:basedOnRule a owl:ObjectProperty ;
+    rdfs:label "based on rule"@en ;
+    rdfs:domain mh:AlgorithmRecommendation ;
+    rdfs:range mh:RecommendationRule .
+
+mh:combines a owl:ObjectProperty ;
+    rdfs:label "combines"@en ;
+    rdfs:comment "Base algorithms that are combined"@en ;
+    rdfs:domain mh:HybridMetaheuristic ;
+    rdfs:range mh:MetaheuristicAlgorithm .
+
+mh:confidenceScore a owl:DatatypeProperty ;
+    rdfs:label "confidence score"@en ;
+    rdfs:domain mh:AlgorithmRecommendation ;
+    rdfs:range xsd:float .
+
+mh:exploitationCapability a owl:DatatypeProperty ;
+    rdfs:label "exploitation capability"@en ;
+    rdfs:comment "Degree of solution refinement (0-1)"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:float .
+
+mh:explorationCapability a owl:DatatypeProperty ;
+    rdfs:label "exploration capability"@en ;
+    rdfs:comment "Degree of solution space exploration (0-1)"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:float .
+
+mh:forProblem a owl:ObjectProperty ;
+    rdfs:label "for problem"@en ;
+    rdfs:domain mh:AlgorithmRecommendation ;
+    rdfs:range mh:ProblemCharacteristic .
+
+mh:hasAlgorithmParameter a owl:ObjectProperty ;
+    rdfs:label "has algorithm parameter"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:AlgorithmParameter .
+
+mh:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "has evidence"@en ;
+    rdfs:domain mh:OptimizationAlgorithm ;
+    rdfs:range mh:Evidence .
+
+mh:hasHybridizationCount a owl:DatatypeProperty ;
+    rdfs:comment "How many distinct HybridMetaheuristic individuals use this algorithm via mh:combines -- a measure of how often this base algorithm gets hybridized in this ontology's catalog."@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:integer .
+
+mh:hasInspirationType a owl:ObjectProperty ;
+    rdfs:label "has inspiration type"@en ;
+    rdfs:comment "Source of inspiration for the algorithm"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:InspirationType .
+
+mh:hasObjectiveDirection a owl:ObjectProperty ;
+    rdfs:label "has objective direction"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ObjectiveDirection .
+
+mh:hasObjectiveType a owl:ObjectProperty ;
+    rdfs:label "has objective type"@en ;
+    rdfs:comment "Describes the nature of objectives"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ObjectiveFunction .
+
+mh:hasSearchBehavior a owl:ObjectProperty ;
+    rdfs:label "has search behavior"@en ;
+    rdfs:comment "Describes the search strategy of an algorithm"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:SearchBehavior .
+
+mh:hasSeparability a owl:ObjectProperty ;
+    rdfs:label "has separability"@en ;
+    rdfs:comment "Degree of variable interactions"@en ;
+    rdfs:domain mh:Landscape ;
+    rdfs:range mh:Separability .
+
+mh:hasSolutionType a owl:ObjectProperty ;
+    rdfs:label "has solution type"@en ;
+    rdfs:comment "Describes whether algorithm works with single or population solutions"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:SolutionType .
+
+mh:hybridizationStrategy a owl:ObjectProperty ;
+    rdfs:label "hybridization strategy"@en ;
+    rdfs:comment "Strategy used to combine algorithms"@en ;
+    rdfs:domain mh:HybridMetaheuristic ;
+    rdfs:range mh:HybridizationType .
+
+mh:matchedCharacteristic a owl:ObjectProperty ;
+    rdfs:label "matched characteristic"@en ;
+    rdfs:domain mh:AlgorithmRecommendation ;
+    rdfs:range mh:ProblemCharacteristic .
+
+mh:maximumValue a owl:DatatypeProperty ;
+    rdfs:label "maximum value"@en ;
+    rdfs:domain mh:AlgorithmParameter ;
+    rdfs:range xsd:decimal .
+
+mh:minimumValue a owl:DatatypeProperty ;
+    rdfs:label "minimum value"@en ;
+    rdfs:domain mh:AlgorithmParameter ;
+    rdfs:range xsd:decimal .
+
+mh:notSuitableFor a owl:ObjectProperty ;
+    rdfs:label "not suitable for"@en ;
+    rdfs:comment "Problem characteristics for which algorithm is not suitable"@en ;
+    rdfs:domain mh:OptimizationAlgorithm ;
+    rdfs:range mh:ProblemCharacteristic .
+
+mh:parameterValue a owl:DatatypeProperty ;
+    rdfs:label "parameter value"@en ;
+    rdfs:domain mh:AlgorithmParameter ;
+    rdfs:range xsd:decimal .
+
+mh:populationSize a owl:DatatypeProperty ;
+    rdfs:label "typical population size"@en ;
+    rdfs:comment "Typical population size used"@en ;
+    rdfs:domain mh:PopulationBasedAlgorithm ;
+    rdfs:range xsd:positiveInteger .
+
+mh:recommendedFor a owl:ObjectProperty ;
+    rdfs:label "recommended for"@en ;
+    rdfs:comment "Application domains where algorithm performs well"@en ;
+    rdfs:domain mh:OptimizationAlgorithm ;
+    rdfs:range mh:ApplicationDomain .
+
+mh:recommendsAlgorithm a owl:ObjectProperty ;
+    rdfs:label "recommends algorithm"@en ;
+    rdfs:domain mh:AlgorithmRecommendation ;
+    rdfs:range mh:OptimizationAlgorithm .
+
+mh:relatedAlgorithm a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "related algorithm"@en ;
+    rdfs:comment "Related or similar algorithms"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:MetaheuristicAlgorithm .
+
+mh:relatedViaSharedComponent a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:comment "Two hybrid metaheuristics share at least one mh:combines base algorithm. Both directions are asserted explicitly by the deriving query rather than relied upon via owl:SymmetricProperty inference."@en ;
+    rdfs:domain mh:HybridMetaheuristic ;
+    rdfs:range mh:HybridMetaheuristic .
+
+mh:rulePriority a owl:DatatypeProperty ;
+    rdfs:label "rule priority"@en ;
+    rdfs:domain mh:RecommendationRule ;
+    rdfs:range xsd:positiveInteger .
+
+mh:ruleRationale a owl:DatatypeProperty ;
+    rdfs:label "rule rationale"@en ;
+    rdfs:domain mh:RecommendationRule ;
+    rdfs:range xsd:string .
+
+mh:sourceCitation a owl:DatatypeProperty ;
+    rdfs:label "source citation"@en ;
+    rdfs:domain mh:Evidence ;
+    rdfs:range xsd:anyURI .
+
+mh:specialization a owl:ObjectProperty ;
+    rdfs:label "specialization"@en ;
+    rdfs:comment "Algorithm is a specialization of another"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:MetaheuristicAlgorithm .
+
+mh:suitabilityScore a owl:DatatypeProperty ;
+    rdfs:label "suitability score"@en ;
+    rdfs:comment "Numeric score (0-1) indicating suitability for a particular problem"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:float .
+
+mh:vConstraint a swrl:Variable ;
+    swrl:varName "constraint" .
+
+mh:vDimension a swrl:Variable ;
+    swrl:varName "dimension" .
+
+mh:AntColonyOptimization a owl:Class ;
+    rdfs:label "Ant Colony Optimization"@en ;
+    rdfs:comment "Inspired by pheromone-based communication in ant colonies"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
+
+mh:BatAlgorithm a owl:Class ;
+    rdfs:label "Bat Algorithm"@en ;
+    rdfs:comment "Inspired by echolocation behavior of bats"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
+
+mh:BeeAlgorithm a owl:Class ;
+    rdfs:label "Bee Algorithm"@en ;
+    rdfs:comment "Inspired by foraging behavior of honey bees"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
+
+mh:BenchmarkEvidence a owl:Class ;
+    rdfs:label "Benchmark Evidence"@en ;
+    rdfs:subClassOf mh:Evidence .
+
+mh:BruteForceAlgorithm a mh:ExactAlgorithm ;
+    rdfs:label "Brute Force Algorithm"@en ;
+    rdfs:comment "Enumerates candidate solutions and is practical only for very small search spaces"@en .
+
+mh:BudgetConstraint a owl:Class ;
+    rdfs:label "Budget Constraint"@en ;
+    rdfs:subClassOf mh:Constraint .
+
+mh:CoolingScheduleParameter a owl:Class ;
+    rdfs:label "Cooling Schedule Parameter"@en ;
+    rdfs:subClassOf mh:AlgorithmParameter .
+
+mh:CrossoverRateParameter a owl:Class ;
+    rdfs:label "Crossover Rate Parameter"@en ;
+    rdfs:subClassOf mh:AlgorithmParameter .
+
+mh:CuckooSearch a owl:Class ;
+    rdfs:label "Cuckoo Search"@en ;
+    rdfs:comment "Inspired by parasitic behavior of cuckoo birds"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
 
 mh:DE_PopulationParameter a mh:PopulationSizeParameter ;
     rdfs:label "DE population size parameter"@en ;
-    mh:parameterValue 30 ;
+    mh:maximumValue 100 ;
     mh:minimumValue 10 ;
-    mh:maximumValue 100 .
+    mh:parameterValue 30 .
 
-mh:GA_MutationParameter a mh:MutationRateParameter ;
-    rdfs:label "GA mutation rate parameter"@en ;
-    mh:parameterValue 0.01 ;
-    mh:minimumValue 0.0 ;
-    mh:maximumValue 1.0 .
+mh:DataMining a owl:Class ;
+    rdfs:label "Data Mining"@en ;
+    rdfs:comment "Clustering, feature selection, classification optimization"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
 
-mh:GA_CrossoverParameter a mh:CrossoverRateParameter ;
-    rdfs:label "GA crossover rate parameter"@en ;
-    mh:parameterValue 0.8 ;
-    mh:minimumValue 0.0 ;
-    mh:maximumValue 1.0 .
-
-mh:SA_CoolingParameter a mh:CoolingScheduleParameter ;
-    rdfs:label "SA cooling schedule parameter"@en ;
-    mh:parameterValue 0.95 ;
-    mh:minimumValue 0.8 ;
-    mh:maximumValue 0.99 .
-
-mh:GA mh:hasAlgorithmParameter mh:GA_PopulationParameter, mh:GA_MutationParameter, mh:GA_CrossoverParameter ;
-    mh:requiresParameterManipulation mh:ParameterTuning ;
-    mh:requiresParameterManipulation mh:AdaptiveParameterControl ;
-    mh:supportsConstraintHandling mh:PenaltyMethod, mh:RepairOperator .
-
-mh:PSO mh:hasAlgorithmParameter mh:PSO_PopulationParameter ;
-    mh:requiresParameterManipulation mh:AdaptiveParameterControl ;
-    mh:supportsConstraintHandling mh:PenaltyMethod, mh:RepairOperator .
-
-mh:DE mh:hasAlgorithmParameter mh:DE_PopulationParameter ;
-    mh:requiresParameterManipulation mh:AdaptiveParameterControl ;
-    mh:supportsConstraintHandling mh:PenaltyMethod, mh:RepairOperator .
-
-mh:SA mh:hasAlgorithmParameter mh:SA_CoolingParameter ;
-    mh:supportsConstraintHandling mh:PenaltyMethod .
-
-mh:TS mh:supportsConstraintHandling mh:RepairOperator, mh:FeasibilityRule .
-mh:VNS mh:supportsConstraintHandling mh:RepairOperator, mh:FeasibilityRule .
-mh:ILS mh:supportsConstraintHandling mh:RepairOperator, mh:FeasibilityRule .
-mh:ACO mh:supportsConstraintHandling mh:RepairOperator, mh:FeasibilityRule .
+mh:DifferentialEvolution a owl:Class ;
+    rdfs:label "Differential Evolution"@en ;
+    rdfs:comment "Uses differences between population members for perturbation"@en ;
+    rdfs:subClassOf mh:EvolutionaryAlgorithm .
 
 mh:Evidence_ACO_Routing a mh:BenchmarkEvidence ;
     rdfs:label "ACO routing benchmark evidence"@en ;
     mh:sourceCitation "https://example.org/evidence/aco-routing"^^xsd:anyURI .
 
-mh:ACO mh:hasEvidence mh:Evidence_ACO_Routing .
+mh:EvolutionStrategy a owl:Class ;
+    rdfs:label "Evolution Strategy"@en ;
+    rdfs:comment "Focuses on adaptation through mutation and intermediate/discrete recombination"@en ;
+    rdfs:subClassOf mh:EvolutionaryAlgorithm .
 
-# Additional exact-solution rule for small search spaces.
-mh:Rule_SmallExactSearchSpace a swrl:Imp ;
-    rdfs:label "Small exact problem selects brute force"@en ;
-    swrl:body (
-        [ a swrl:ClassAtom ; swrl:classPredicate mh:ProblemCharacteristic ; swrl:argument1 mh:vProblem ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasSolutionRequirement ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:ExactSolutionRequired ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasDimensionality ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:LowDimensional ]
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:hasComputationalBudget ; swrl:argument1 mh:vProblem ; swrl:argument2 mh:VeryLimited ]
-    ) ;
-    swrl:head (
-        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate mh:suitableFor ; swrl:argument1 mh:BruteForceAlgorithm ; swrl:argument2 mh:vProblem ]
-    ) .
+mh:EvolutionaryProgramming a owl:Class ;
+    rdfs:label "Evolutionary Programming"@en ;
+    rdfs:comment "Emphasizes links between parents and offspring, mutation as primary variation operator"@en ;
+    rdfs:subClassOf mh:EvolutionaryAlgorithm .
 
-# ===================================================================
-# CONCEPTUAL QUERIES SUPPORT
-# ===================================================================
+mh:Finance a owl:Class ;
+    rdfs:label "Finance"@en ;
+    rdfs:comment "Portfolio optimization, trading strategy design"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
 
-# Query Support: "To which category does algorithm X belong?"
-# Example: mh:GA rdf:type mh:EvolutionaryAlgorithm (inferred from subclass relationships)
+mh:FireflyAlgorithm a owl:Class ;
+    rdfs:label "Firefly Algorithm"@en ;
+    rdfs:comment "Inspired by flashing behavior and light attraction in fireflies"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
 
-# Query Support: "What is the solution type for algorithm X?"
-# Example: mh:GA mh:hasSolutionType mh:PopulationSolutionBased
+mh:GA_CrossoverParameter a mh:CrossoverRateParameter ;
+    rdfs:label "GA crossover rate parameter"@en ;
+    mh:maximumValue 1.0 ;
+    mh:minimumValue 0.0 ;
+    mh:parameterValue 0.8 .
 
-# Query Support: "What algorithms are suitable for problem X?"
-# Example: mh:TSPProblem will have multiple algorithms with mh:suitableFor relationships
+mh:GA_MutationParameter a mh:MutationRateParameter ;
+    rdfs:label "GA mutation rate parameter"@en ;
+    mh:maximumValue 1.0 ;
+    mh:minimumValue 0.0 ;
+    mh:parameterValue 0.01 .
 
-# Query Support: "What is the search behavior of algorithm X?"
-# Example: mh:ACO mh:hasSearchBehavior mh:PopulationBased
+mh:GA_PopulationParameter a mh:PopulationSizeParameter ;
+    rdfs:label "GA population size parameter"@en ;
+    mh:maximumValue 200 ;
+    mh:minimumValue 20 ;
+    mh:parameterValue 50 .
 
-# Query Support: "What application domains are recommended for algorithm X?"
-# Example: mh:PSO mh:recommendedFor mh:Engineering
+mh:GeneticProgramming a owl:Class ;
+    rdfs:label "Genetic Programming"@en ;
+    rdfs:comment "Evolves computer programs or expressions as solutions"@en ;
+    rdfs:subClassOf mh:EvolutionaryAlgorithm .
 
-# ===================================================================
-# EXPLANATION OF RELATIONSHIPS
-# ===================================================================
+mh:GravitationalSearchAlgorithm a owl:Class ;
+    rdfs:label "Gravitational Search Algorithm"@en ;
+    rdfs:comment "Inspired by physics laws of gravitation"@en ;
+    rdfs:seeAlso mh:PhysicallyInspired ;
+    rdfs:subClassOf mh:SwarmIntelligence .
 
-# Trajectory-based vs Population-based distinction:
-# - Trajectory algorithms: SA, TS, VNS, ILS improve single solution iteratively
-# - Population algorithms: GA, PSO, ACO, etc. evolve multiple solutions
+mh:HarmonySearch a owl:Class ;
+    rdfs:label "Harmony Search"@en ;
+    rdfs:comment "Inspired by improvisation process of musicians"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
 
-# Inspiration sources:
-# - Biologically-inspired: GA, PSO, ACO, etc. (from natural systems)
-# - Physically-inspired: SA (from annealing), GSA (from gravity)
+mh:IntegerVariable a owl:Class ;
+    rdfs:label "Integer Variable"@en ;
+    rdfs:subClassOf mh:DiscreteVariable .
 
-# Hybridization potential:
-# - Sequential: Use trajectory search (ILS) then population (GA)
-# - Parallel: Run PSO and GA simultaneously
-# - Integrated: Combine genetic operators with ant pheromone
+mh:ItineratedLocalSearch a owl:Class ;
+    rdfs:label "Iterated Local Search"@en ;
+    rdfs:comment "Applies perturbations to escape local optima and restarts local search"@en ;
+    rdfs:subClassOf mh:TrajectoryBasedAlgorithm .
 
-# ===================================================================
-# RULE-BASED RECOMMENDATION LOGIC
-# ===================================================================
+mh:Maximization a owl:Class ;
+    rdfs:label "Maximization"@en ;
+    rdfs:subClassOf mh:ObjectiveDirection ;
+    owl:disjointWith mh:Minimization .
 
-# The ontology uses SWRL rules to enable automated recommendation:
-# 1. Given problem characteristics (domain, dimensionality, budget, constraints)
-# 2. The rules derive which algorithms are suitable
-# 3. Users can query for best algorithm for their specific problem
+mh:MemoryAugmented a owl:Class ;
+    rdfs:label "Memory-Augmented Hybrid"@en ;
+    rdfs:comment "Combines metaheuristic with memory-based learning mechanisms"@en ;
+    rdfs:subClassOf mh:HybridMetaheuristic .
 
-# Example query pattern:
-# "Find all algorithms suitable for [Combinatorial, HighDimensional, VeryLimited budget]"
-# Inference: Should return trajectory-based algorithms like ILS, TS
+mh:Minimization a owl:Class ;
+    rdfs:label "Minimization"@en ;
+    rdfs:subClassOf mh:ObjectiveDirection ;
+    owl:disjointWith mh:Maximization .
 
-# Another example:
-# "Find algorithms for [Continuous, LowDimensional, Adequate budget, Real-Time]"
-# Inference: Should return fast trajectory-based like PSO or ILS
+mh:MutationRateParameter a owl:Class ;
+    rdfs:label "Mutation Rate Parameter"@en ;
+    rdfs:subClassOf mh:AlgorithmParameter .
+
+mh:NP a owl:Class ;
+    rdfs:label "NP"@en ;
+    rdfs:subClassOf mh:ComplexityClass .
+
+mh:NPComplete a owl:Class ;
+    rdfs:label "NP-Complete"@en ;
+    rdfs:subClassOf mh:NP .
+
+mh:NPHard a owl:Class ;
+    rdfs:label "NP-Hard"@en ;
+    rdfs:subClassOf mh:ComplexityClass .
+
+mh:NonNatureInspired a owl:Class ;
+    rdfs:label "Non-Nature-Inspired"@en ;
+    rdfs:comment "Algorithms based on other principles and heuristics"@en ;
+    rdfs:subClassOf mh:InspirationType ;
+    owl:disjointWith mh:NatureInspired .
+
+mh:NonSeparable a owl:Class ;
+    rdfs:label "Non-Separable"@en ;
+    rdfs:comment "Variables are highly coupled and interdependent"@en ;
+    rdfs:subClassOf mh:Separability ;
+    owl:disjointWith mh:Separable .
+
+mh:PSO a mh:ParticleSwarmOptimization ;
+    rdfs:label "Particle Swarm Optimization"@en ;
+    mh:convergenceSpeed "fast"^^xsd:string ;
+    mh:exploitationCapability "0.8"^^xsd:float ;
+    mh:explorationCapability "0.7"^^xsd:float ;
+    mh:hasAlgorithmParameter mh:PSO_PopulationParameter ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "low"^^xsd:string ;
+    mh:populationSize 30 ;
+    mh:recommendedFor mh:Engineering,
+        mh:RoutingAndScheduling ;
+    mh:requiresParameterManipulation mh:AdaptiveParameterControl ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:Engineering,
+        mh:RobotControl ;
+    mh:supportsConstraintHandling mh:PenaltyMethod,
+        mh:RepairOperator ;
+    rdfs:comment "Inspired by social behavior of bird flocking; simulates movement of particles"@en .
+
+mh:PSO_PopulationParameter a mh:PopulationSizeParameter ;
+    rdfs:label "PSO population size parameter"@en ;
+    mh:maximumValue 100 ;
+    mh:minimumValue 10 ;
+    mh:parameterValue 30 .
+
+mh:ParticleSwarmOptimization a owl:Class ;
+    rdfs:label "Particle Swarm Optimization"@en ;
+    rdfs:comment "Inspired by social behavior of bird flocking or fish schooling"@en ;
+    rdfs:subClassOf mh:SwarmIntelligence .
+
+mh:PortfolioOptimization a mh:ProblemCharacteristic ;
+    rdfs:label "Portfolio Optimization"@en ;
+    mh:hasApplicationDomain mh:Finance ;
+    mh:hasComputationalBudget mh:Adequate ;
+    mh:hasConstraintType mh:Constrained,
+        mh:SoftConstraint ;
+    mh:hasDimensionality mh:HighDimensional ;
+    mh:hasDynamics mh:DynamicProblem ;
+    mh:hasFormulation [ a mh:ProblemFormulation ;
+            mh:hasDecisionVariable [ a mh:ContinuousVariable ],
+                [ a mh:IntegerVariable ] ] ;
+    mh:hasLandscape mh:Rugged ;
+    mh:hasObjectiveType mh:MultiObjectiveProblem ;
+    mh:hasProblemDomain mh:Mixed ;
+    mh:hasRealTimeRequirement mh:NoRealTime ;
+    rdfs:comment "Optimize multi-objective portfolio allocation"@en .
+
+mh:SA a mh:SimulatedAnnealing ;
+    rdfs:label "Simulated Annealing"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.5"^^xsd:float ;
+    mh:explorationCapability "0.7"^^xsd:float ;
+    mh:hasAlgorithmParameter mh:SA_CoolingParameter ;
+    mh:hasInspirationType mh:PhysicallyInspired ;
+    mh:hasSearchBehavior mh:TrajectoryBased ;
+    mh:hasSolutionType mh:SingleSolutionBased ;
+    mh:memoryRequirement "low"^^xsd:string ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:TSPProblem ;
+    mh:supportsConstraintHandling mh:PenaltyMethod ;
+    rdfs:comment "Single-solution trajectory-based search inspired by physical annealing"@en .
+
+mh:SA_CoolingParameter a mh:CoolingScheduleParameter ;
+    rdfs:label "SA cooling schedule parameter"@en ;
+    mh:maximumValue 0.99 ;
+    mh:minimumValue 0.8 ;
+    mh:parameterValue 0.95 .
+
+mh:Separable a owl:Class ;
+    rdfs:label "Separable"@en ;
+    rdfs:comment "Variables can be optimized independently"@en ;
+    rdfs:subClassOf mh:Separability ;
+    owl:disjointWith mh:NonSeparable .
+
+mh:SimulatedAnnealing a owl:Class ;
+    rdfs:label "Simulated Annealing"@en ;
+    rdfs:comment "Probabilistic algorithm inspired by annealing in metallurgy; accepts worse solutions with decreasing probability"@en ;
+    rdfs:seeAlso mh:PhysicallyInspired ;
+    rdfs:subClassOf mh:TrajectoryBasedAlgorithm .
+
+mh:TS a mh:TabuSearch ;
+    rdfs:label "Tabu Search"@en ;
+    mh:convergenceSpeed "medium"^^xsd:string ;
+    mh:exploitationCapability "0.7"^^xsd:float ;
+    mh:explorationCapability "0.8"^^xsd:float ;
+    mh:hasSearchBehavior mh:TrajectoryBased ;
+    mh:hasSolutionType mh:SingleSolutionBased ;
+    mh:memoryRequirement "medium"^^xsd:string ;
+    mh:suitableFor mh:JobShopScheduling,
+        mh:TSPProblem ;
+    mh:supportsConstraintHandling mh:FeasibilityRule,
+        mh:RepairOperator ;
+    rdfs:comment "Memory-enhanced trajectory search preventing revisiting recent solutions"@en .
+
+mh:TabuSearch a owl:Class ;
+    rdfs:label "Tabu Search"@en ;
+    rdfs:comment "Enhances local search with tabu list to avoid cycling through previous solutions"@en ;
+    rdfs:subClassOf mh:TrajectoryBasedAlgorithm .
+
+mh:Telecommunications a owl:Class ;
+    rdfs:label "Telecommunications"@en ;
+    rdfs:comment "Network design, frequency assignment, resource allocation"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
+
+mh:TimeConstraint a owl:Class ;
+    rdfs:label "Time Constraint"@en ;
+    rdfs:subClassOf mh:Constraint .
+
+mh:VariableNeighborhoodSearch a owl:Class ;
+    rdfs:label "Variable Neighborhood Search"@en ;
+    rdfs:comment "Systematically changes neighborhood structures during search"@en ;
+    rdfs:subClassOf mh:TrajectoryBasedAlgorithm .
+
+mh:hasApplicationDomain a owl:ObjectProperty ;
+    rdfs:label "has application domain"@en ;
+    rdfs:comment "Specifies the real-world application"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ApplicationDomain .
+
+mh:hasLandscape a owl:ObjectProperty ;
+    rdfs:label "has landscape"@en ;
+    rdfs:comment "Describes landscape properties"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:Landscape .
+
+mh:hasRealTimeRequirement a owl:ObjectProperty ;
+    rdfs:label "has real-time requirement"@en ;
+    rdfs:comment "Whether real-time solution is needed"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:RealTimeRequirement .
+
+mh:GeneticAlgorithm a owl:Class ;
+    rdfs:label "Genetic Algorithm"@en ;
+    rdfs:comment "Uses selection, crossover, and mutation operators on population of candidates"@en ;
+    rdfs:subClassOf mh:EvolutionaryAlgorithm .
+
+mh:LocalSearch a owl:Class ;
+    rdfs:label "Local Search"@en ;
+    rdfs:comment "Basic greedy search method exploring neighborhood solutions"@en ;
+    rdfs:subClassOf mh:TrajectoryBasedAlgorithm .
+
+mh:MultiObjectiveProblem a owl:Class ;
+    rdfs:label "Multi-Objective"@en ;
+    rdfs:comment "Optimization with multiple conflicting objectives"@en ;
+    rdfs:subClassOf mh:ObjectiveFunction ;
+    owl:disjointWith mh:SingleObjective .
+
+mh:ParameterTuning a owl:Class ;
+    rdfs:label "Parameter Tuning"@en ;
+    rdfs:subClassOf mh:ParameterManipulation .
+
+mh:PermutationVariable a owl:Class ;
+    rdfs:label "Permutation Variable"@en ;
+    rdfs:subClassOf mh:DiscreteVariable .
+
+mh:RobotControl a mh:ProblemCharacteristic ;
+    rdfs:label "Real-Time Robot Control"@en ;
+    mh:hasApplicationDomain mh:Engineering ;
+    mh:hasComputationalBudget mh:VeryLimited ;
+    mh:hasConstraintType mh:Constrained,
+        mh:HardConstraint ;
+    mh:hasDimensionality mh:LowDimensional ;
+    mh:hasDynamics mh:DynamicProblem ;
+    mh:hasFormulation [ a mh:ProblemFormulation ;
+            mh:hasDecisionVariable [ a mh:ContinuousVariable ] ] ;
+    mh:hasLandscape mh:Multimodal ;
+    mh:hasObjectiveType mh:SingleObjective ;
+    mh:hasProblemDomain mh:Continuous ;
+    mh:hasRealTimeRequirement mh:YesRealTime ;
+    rdfs:comment "Real-time optimization for robot path planning"@en .
+
+mh:Unconstrained a owl:Class ;
+    rdfs:label "Unconstrained"@en ;
+    rdfs:comment "No constraints on solution space"@en ;
+    rdfs:subClassOf mh:Constraint ;
+    owl:disjointWith mh:Constrained .
+
+mh:Unimodal a owl:Class ;
+    rdfs:label "Unimodal"@en ;
+    rdfs:comment "Single global optimum, no local optima"@en ;
+    rdfs:subClassOf mh:Landscape ;
+    owl:disjointWith mh:Multimodal,
+        mh:Rugged .
+
+mh:VeryHighDimensional a owl:Class ;
+    rdfs:label "Very High Dimensional"@en ;
+    rdfs:comment "Problem with very large number of variables (> 10000)"@en ;
+    rdfs:subClassOf mh:Dimensionality ;
+    owl:disjointWith mh:HighDimensional,
+        mh:LowDimensional .
+
+mh:convergenceSpeed a owl:DatatypeProperty ;
+    rdfs:label "convergence speed"@en ;
+    rdfs:comment "How quickly algorithm converges: fast, medium, slow"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:string .
+
+mh:hasComplexityClass a owl:ObjectProperty ;
+    rdfs:label "has complexity class"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ComplexityClass .
+
+mh:hasConstraintHandlingMethod a owl:ObjectProperty ;
+    rdfs:label "has constraint handling method"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ConstraintHandlingMethod .
+
+mh:hasDecisionVariable a owl:ObjectProperty ;
+    rdfs:label "has decision variable"@en ;
+    rdfs:domain mh:ProblemFormulation ;
+    rdfs:range mh:DecisionVariable .
+
+mh:hasDynamics a owl:ObjectProperty ;
+    rdfs:label "has dynamics"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ProblemDynamics .
+
+mh:hasFormulation a owl:ObjectProperty ;
+    rdfs:label "has formulation"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ProblemFormulation .
+
+mh:memoryRequirement a owl:DatatypeProperty ;
+    rdfs:label "memory requirement"@en ;
+    rdfs:comment "Memory needs: low, medium, high"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range xsd:string .
+
+mh:supportsConstraintHandling a owl:ObjectProperty ;
+    rdfs:label "supports constraint handling"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:ConstraintHandlingMethod .
+
+mh:vMethod a swrl:Variable ;
+    swrl:varName "method" .
+
+mh:ApproximateSolutionRequired a owl:Class ;
+    rdfs:label "Approximate Solution Required"@en ;
+    rdfs:subClassOf mh:SolutionRequirement ;
+    owl:disjointWith mh:ExactSolutionRequired .
+
+mh:DecisionVariable a owl:Class ;
+    rdfs:label "Decision Variable"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:GA a mh:GeneticAlgorithm ;
+    rdfs:label "Genetic Algorithm"@en ;
+    mh:convergenceSpeed "slow"^^xsd:string ;
+    mh:exploitationCapability "0.6"^^xsd:float ;
+    mh:explorationCapability "0.8"^^xsd:float ;
+    mh:hasAlgorithmParameter mh:GA_CrossoverParameter,
+        mh:GA_MutationParameter,
+        mh:GA_PopulationParameter ;
+    mh:hasInspirationType mh:BiologicallyInspired ;
+    mh:hasSearchBehavior mh:PopulationBased ;
+    mh:hasSolutionType mh:PopulationSolutionBased ;
+    mh:memoryRequirement "high"^^xsd:string ;
+    mh:populationSize 50 ;
+    mh:requiresParameterManipulation mh:AdaptiveParameterControl,
+        mh:ParameterTuning ;
+    mh:suitableFor mh:ContinuousFunctionOptimization,
+        mh:PortfolioOptimization,
+        mh:TSPProblem ;
+    mh:supportsConstraintHandling mh:PenaltyMethod,
+        mh:RepairOperator ;
+    rdfs:comment "Population-based evolutionary algorithm using selection, crossover, and mutation"@en .
+
+mh:InspirationType a owl:Class ;
+    rdfs:label "Inspiration Type"@en ;
+    rdfs:comment "The source of inspiration for the metaheuristic algorithm"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:IntegratedHybridization a owl:Class ;
+    rdfs:label "Integrated Hybridization"@en ;
+    rdfs:comment "Algorithms are seamlessly integrated at the component level"@en ;
+    rdfs:subClassOf mh:HybridizationType ;
+    owl:disjointWith mh:ParallelHybridization,
+        mh:SequentialHybridization .
+
+mh:Manufacturing a owl:Class ;
+    rdfs:label "Manufacturing"@en ;
+    rdfs:comment "Production scheduling, facility layout, machine configuration"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
+
+mh:ObjectiveDirection a owl:Class ;
+    rdfs:label "Objective Direction"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:ObjectiveFunction a owl:Class ;
+    rdfs:label "Objective Function"@en ;
+    rdfs:comment "The function to be optimized"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:ParallelHybridization a owl:Class ;
+    rdfs:label "Parallel Hybridization"@en ;
+    rdfs:comment "Multiple algorithms run simultaneously and share information"@en ;
+    rdfs:subClassOf mh:HybridizationType ;
+    owl:disjointWith mh:IntegratedHybridization,
+        mh:SequentialHybridization .
+
+mh:ParameterManipulation a owl:Class ;
+    rdfs:label "Parameter Manipulation"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:PopulationSizeParameter a owl:Class ;
+    rdfs:label "Population Size Parameter"@en ;
+    rdfs:subClassOf mh:AlgorithmParameter .
+
+mh:ProblemDynamics a owl:Class ;
+    rdfs:label "Problem Dynamics"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:RealTimeRequirement a owl:Class ;
+    rdfs:label "Real-Time Requirement"@en ;
+    rdfs:comment "Whether solution must be found in real-time"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:RecommendationRule a owl:Class ;
+    rdfs:label "Recommendation Rule"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:SearchBehavior a owl:Class ;
+    rdfs:label "Search Behavior"@en ;
+    rdfs:comment "Characterizes how an algorithm explores the solution space"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:Separability a owl:Class ;
+    rdfs:label "Separability"@en ;
+    rdfs:comment "Degree of variable interaction"@en ;
+    rdfs:subClassOf mh:Landscape .
+
+mh:SequentialHybridization a owl:Class ;
+    rdfs:label "Sequential Hybridization"@en ;
+    rdfs:comment "One algorithm prepares solutions for another in sequence"@en ;
+    rdfs:subClassOf mh:HybridizationType ;
+    owl:disjointWith mh:IntegratedHybridization,
+        mh:ParallelHybridization .
+
+mh:SoftConstraint a owl:Class ;
+    rdfs:label "Soft Constraint"@en ;
+    rdfs:comment "Constraint violation is permitted with a modeled cost or penalty"@en ;
+    rdfs:subClassOf mh:Constraint ;
+    owl:disjointWith mh:HardConstraint .
+
+mh:SolutionRequirement a owl:Class ;
+    rdfs:label "Solution Requirement"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:SolutionType a owl:Class ;
+    rdfs:label "Solution Type"@en ;
+    rdfs:comment "Characterizes the nature of solutions produced by the algorithm"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:YesRealTime a owl:Class ;
+    rdfs:label "Real-Time Required"@en ;
+    rdfs:comment "Must produce solution quickly in real-time"@en ;
+    rdfs:subClassOf mh:RealTimeRequirement ;
+    owl:disjointWith mh:NoRealTime .
+
+mh:hasDimensionality a owl:ObjectProperty ;
+    rdfs:label "has dimensionality"@en ;
+    rdfs:comment "Specifies dimensionality level of problem"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:Dimensionality .
+
+mh:requiresParameterManipulation a owl:ObjectProperty ;
+    rdfs:label "requires parameter manipulation"@en ;
+    rdfs:domain mh:MetaheuristicAlgorithm ;
+    rdfs:range mh:ParameterManipulation .
+
+mh:ComplexityClass a owl:Class ;
+    rdfs:label "Complexity Class"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:Dimensionality a owl:Class ;
+    rdfs:label "Dimensionality"@en ;
+    rdfs:comment "Number of variables in the problem"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:Evidence a owl:Class ;
+    rdfs:label "Evidence"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:ExactSolutionRequired a owl:Class ;
+    rdfs:label "Exact Solution Required"@en ;
+    rdfs:subClassOf mh:SolutionRequirement ;
+    owl:disjointWith mh:ApproximateSolutionRequired .
+
+mh:FeasibilityRule a owl:Class ;
+    rdfs:label "Feasibility Rule"@en ;
+    rdfs:subClassOf mh:ConstraintHandlingMethod .
+
+mh:Generous a owl:Class ;
+    rdfs:label "Generous Budget"@en ;
+    rdfs:comment "Ample function evaluations (> 100000)"@en ;
+    rdfs:subClassOf mh:ComputationalBudget ;
+    owl:disjointWith mh:Adequate,
+        mh:Limited,
+        mh:VeryLimited .
+
+mh:HybridizationType a owl:Class ;
+    rdfs:label "Hybridization Type"@en ;
+    rdfs:comment "Strategy for combining multiple metaheuristic approaches"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:Limited a owl:Class ;
+    rdfs:label "Limited Budget"@en ;
+    rdfs:comment "Moderate number of function evaluations (1000-10000)"@en ;
+    rdfs:subClassOf mh:ComputationalBudget ;
+    owl:disjointWith mh:Adequate,
+        mh:Generous,
+        mh:VeryLimited .
+
+mh:Mixed a owl:Class ;
+    rdfs:label "Mixed Optimization"@en ;
+    rdfs:comment "Problems combining continuous and discrete variables"@en ;
+    rdfs:subClassOf mh:ProblemDomain ;
+    owl:disjointWith mh:Combinatorial,
+        mh:Continuous .
+
+mh:NatureInspired a owl:Class ;
+    rdfs:label "Nature-Inspired"@en ;
+    rdfs:comment "Algorithms inspired by natural phenomena (biological, physical, etc.)"@en ;
+    rdfs:subClassOf mh:InspirationType ;
+    owl:disjointWith mh:NonNatureInspired .
+
+mh:PhysicallyInspired a owl:Class ;
+    rdfs:label "Physically-Inspired"@en ;
+    rdfs:comment "Algorithms inspired by physical phenomena"@en ;
+    rdfs:subClassOf mh:NatureInspired .
+
+mh:ProblemDomain a owl:Class ;
+    rdfs:label "Problem Domain"@en ;
+    rdfs:comment "Specific application area or field of the optimization problem"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:RoutingAndScheduling a owl:Class ;
+    rdfs:label "Routing and Scheduling"@en ;
+    rdfs:comment "Vehicle routing, job scheduling, timetabling problems"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
+
+mh:Rugged a owl:Class ;
+    rdfs:label "Rugged/Deceptive"@en ;
+    rdfs:comment "Highly irregular landscape with many valleys and plateaus"@en ;
+    rdfs:subClassOf mh:Landscape ;
+    owl:disjointWith mh:Multimodal,
+        mh:Unimodal .
+
+mh:StaticProblem a owl:Class ;
+    rdfs:label "Static Problem"@en ;
+    rdfs:subClassOf mh:ProblemDynamics ;
+    owl:disjointWith mh:DynamicProblem .
+
+mh:hasConstraintType a owl:ObjectProperty ;
+    rdfs:label "has constraint type"@en ;
+    rdfs:comment "Specifies constraint characteristics"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:Constraint .
+
+mh:hasProblemDomain a owl:ObjectProperty ;
+    rdfs:label "has problem domain"@en ;
+    rdfs:comment "Classifies the type of optimization problem"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ProblemDomain .
+
+mh:vDomain a swrl:Variable ;
+    swrl:varName "domain" .
+
+mh:vFormulation a swrl:Variable ;
+    swrl:varName "formulation" .
+
+mh:AdaptiveParameterControl a owl:Class ;
+    rdfs:label "Adaptive Parameter Control"@en ;
+    rdfs:subClassOf mh:ParameterManipulation .
+
+mh:AlgorithmRecommendation a owl:Class ;
+    rdfs:label "Algorithm Recommendation"@en ;
+    rdfs:comment "An explainable recommendation produced by a rule or scoring process"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:Combinatorial a owl:Class ;
+    rdfs:label "Combinatorial Optimization"@en ;
+    rdfs:comment "Problems with discrete solution spaces (TSP, Graph Coloring, etc.)"@en ;
+    rdfs:subClassOf mh:ProblemDomain ;
+    owl:disjointWith mh:Continuous,
+        mh:Mixed .
+
+mh:ComputationalBudget a owl:Class ;
+    rdfs:label "Computational Budget"@en ;
+    rdfs:comment "Available time and computational resources"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:Constrained a owl:Class ;
+    rdfs:label "Constrained"@en ;
+    rdfs:comment "Solution space has constraints"@en ;
+    rdfs:subClassOf mh:Constraint ;
+    owl:disjointWith mh:Unconstrained .
+
+mh:ContinuousVariable a owl:Class ;
+    rdfs:label "Continuous Variable"@en ;
+    rdfs:subClassOf mh:DecisionVariable ;
+    owl:disjointWith mh:DiscreteVariable .
+
+mh:DiscreteVariable a owl:Class ;
+    rdfs:label "Discrete Variable"@en ;
+    rdfs:subClassOf mh:DecisionVariable ;
+    owl:disjointWith mh:ContinuousVariable .
+
+mh:DynamicProblem a owl:Class ;
+    rdfs:label "Dynamic Problem"@en ;
+    rdfs:subClassOf mh:ProblemDynamics ;
+    owl:disjointWith mh:StaticProblem .
+
+mh:EvolutionaryAlgorithm a owl:Class ;
+    rdfs:label "Evolutionary Algorithm"@en ;
+    rdfs:comment "Population-based algorithm inspired by biological evolution"@en ;
+    rdfs:seeAlso mh:BiologicallyInspired ;
+    rdfs:subClassOf mh:PopulationBasedAlgorithm .
+
+mh:ExactAlgorithm a owl:Class ;
+    rdfs:label "Exact Algorithm"@en ;
+    rdfs:comment "An algorithm that guarantees an exact optimum when its assumptions and termination conditions hold"@en ;
+    rdfs:subClassOf mh:OptimizationAlgorithm .
+
+mh:HardConstraint a owl:Class ;
+    rdfs:label "Hard Constraint"@en ;
+    rdfs:comment "Constraint that must be satisfied by every accepted solution"@en ;
+    rdfs:subClassOf mh:Constraint ;
+    owl:disjointWith mh:SoftConstraint .
+
+mh:JobShopScheduling a mh:ProblemCharacteristic ;
+    rdfs:label "Job Shop Scheduling"@en ;
+    mh:hasApplicationDomain mh:Manufacturing ;
+    mh:hasComputationalBudget mh:Limited ;
+    mh:hasConstraintType mh:Constrained,
+        mh:HardConstraint ;
+    mh:hasDimensionality mh:HighDimensional ;
+    mh:hasDynamics mh:StaticProblem ;
+    mh:hasFormulation [ a mh:ProblemFormulation ;
+            mh:hasDecisionVariable [ a mh:PermutationVariable ] ] ;
+    mh:hasLandscape mh:Rugged ;
+    mh:hasObjectiveType mh:SingleObjective ;
+    mh:hasProblemDomain mh:Combinatorial ;
+    mh:hasRealTimeRequirement mh:NoRealTime ;
+    rdfs:comment "Schedule jobs on machines minimizing makespan"@en .
+
+mh:LowDimensional a owl:Class ;
+    rdfs:label "Low Dimensional"@en ;
+    rdfs:comment "Problem with few variables (< 100)"@en ;
+    rdfs:subClassOf mh:Dimensionality ;
+    owl:disjointWith mh:HighDimensional,
+        mh:VeryHighDimensional .
+
+mh:NoRealTime a owl:Class ;
+    rdfs:label "Offline Acceptable"@en ;
+    rdfs:comment "Can take time to find solution"@en ;
+    rdfs:subClassOf mh:RealTimeRequirement ;
+    owl:disjointWith mh:YesRealTime .
+
+mh:SingleObjective a owl:Class ;
+    rdfs:label "Single-Objective"@en ;
+    rdfs:comment "Optimization with single goal"@en ;
+    rdfs:subClassOf mh:ObjectiveFunction ;
+    owl:disjointWith mh:MultiObjectiveProblem .
+
+mh:SingleSolutionBased a owl:Class ;
+    rdfs:label "Single Solution-Based"@en ;
+    rdfs:comment "Algorithms that work with a single solution at a time"@en ;
+    rdfs:subClassOf mh:SolutionType ;
+    owl:disjointWith mh:PopulationSolutionBased .
+
+mh:TrajectoryBased a owl:Class ;
+    rdfs:label "Trajectory-Based Search"@en ;
+    rdfs:comment "Algorithms that maintain and improve a single solution trajectory through the search space"@en ;
+    rdfs:subClassOf mh:SearchBehavior ;
+    owl:disjointWith mh:PopulationBased .
+
+mh:hasSolutionRequirement a owl:ObjectProperty ;
+    rdfs:label "has solution requirement"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:SolutionRequirement .
+
+mh:Adequate a owl:Class ;
+    rdfs:label "Adequate Budget"@en ;
+    rdfs:comment "Good number of function evaluations (10000-100000)"@en ;
+    rdfs:subClassOf mh:ComputationalBudget ;
+    owl:disjointWith mh:Generous,
+        mh:Limited,
+        mh:VeryLimited .
+
+mh:ConstraintHandlingMethod a owl:Class ;
+    rdfs:label "Constraint Handling Method"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:Continuous a owl:Class ;
+    rdfs:label "Continuous Optimization"@en ;
+    rdfs:comment "Problems with continuous solution spaces (numerical optimization)"@en ;
+    rdfs:subClassOf mh:ProblemDomain ;
+    owl:disjointWith mh:Combinatorial,
+        mh:Mixed .
+
+mh:Landscape a owl:Class ;
+    rdfs:label "Landscape Characteristics"@en ;
+    rdfs:comment "Properties of the solution space topology"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:Multimodal a owl:Class ;
+    rdfs:label "Multimodal"@en ;
+    rdfs:comment "Multiple local and global optima"@en ;
+    rdfs:subClassOf mh:Landscape ;
+    owl:disjointWith mh:Rugged,
+        mh:Unimodal .
+
+mh:PenaltyMethod a owl:Class ;
+    rdfs:label "Penalty Method"@en ;
+    rdfs:subClassOf mh:ConstraintHandlingMethod .
+
+mh:hasComputationalBudget a owl:ObjectProperty ;
+    rdfs:label "has computational budget"@en ;
+    rdfs:comment "Available computational resources"@en ;
+    rdfs:domain mh:ProblemCharacteristic ;
+    rdfs:range mh:ComputationalBudget .
+
+mh:Constraint a owl:Class ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Limitations and restrictions on solutions"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:HighDimensional a owl:Class ;
+    rdfs:label "High Dimensional"@en ;
+    rdfs:comment "Problem with moderate-to-high number of variables (100-10000)"@en ;
+    rdfs:subClassOf mh:Dimensionality ;
+    owl:disjointWith mh:LowDimensional,
+        mh:VeryHighDimensional .
+
+mh:OptimizationAlgorithm a owl:Class ;
+    rdfs:label "Optimization Algorithm"@en ;
+    rdfs:comment "An algorithm that solves an optimization problem, including metaheuristic and exact methods"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:PopulationBasedAlgorithm a owl:Class ;
+    rdfs:label "Population-Based Algorithm"@en ;
+    rdfs:comment "Metaheuristic that maintains and evolves a population of solutions"@en ;
+    rdfs:subClassOf mh:MetaheuristicAlgorithm .
+
+mh:ProblemFormulation a owl:Class ;
+    rdfs:label "Problem Formulation"@en ;
+    rdfs:comment "Formal definition of decision variables, objectives, constraints, and feasible solutions"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:RepairOperator a owl:Class ;
+    rdfs:label "Repair Operator"@en ;
+    rdfs:subClassOf mh:ConstraintHandlingMethod .
+
+mh:TSPProblem a mh:ProblemCharacteristic ;
+    rdfs:label "Traveling Salesman Problem"@en ;
+    mh:hasApplicationDomain mh:RoutingAndScheduling ;
+    mh:hasComputationalBudget mh:Adequate ;
+    mh:hasConstraintType mh:Constrained,
+        mh:HardConstraint ;
+    mh:hasDimensionality mh:HighDimensional ;
+    mh:hasDynamics mh:StaticProblem ;
+    mh:hasFormulation [ a mh:ProblemFormulation ;
+            mh:hasDecisionVariable [ a mh:PermutationVariable ] ] ;
+    mh:hasLandscape mh:Multimodal ;
+    mh:hasObjectiveType mh:SingleObjective ;
+    mh:hasProblemDomain mh:Combinatorial ;
+    mh:hasRealTimeRequirement mh:NoRealTime ;
+    rdfs:comment "Find shortest route visiting all cities exactly once"@en .
+
+mh:TrajectoryBasedAlgorithm a owl:Class ;
+    rdfs:label "Trajectory-Based Algorithm"@en ;
+    rdfs:comment "Metaheuristic that improves a single solution iteratively"@en ;
+    rdfs:subClassOf mh:MetaheuristicAlgorithm .
+
+mh:AlgorithmParameter a owl:Class ;
+    rdfs:label "Algorithm Parameter"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:HybridMetaheuristic a owl:Class ;
+    rdfs:label "Hybrid Metaheuristic"@en ;
+    rdfs:comment "Metaheuristic combining two or more algorithms or techniques"@en ;
+    rdfs:subClassOf mh:MetaheuristicAlgorithm .
+
+mh:SwarmIntelligence a owl:Class ;
+    rdfs:label "Swarm Intelligence"@en ;
+    rdfs:comment "Population-based algorithm inspired by collective behavior of social insects or animals"@en ;
+    rdfs:seeAlso mh:BiologicallyInspired ;
+    rdfs:subClassOf mh:PopulationBasedAlgorithm .
+
+mh:ContinuousFunctionOptimization a mh:ProblemCharacteristic ;
+    rdfs:label "Continuous Function Optimization"@en ;
+    mh:hasApplicationDomain mh:Engineering ;
+    mh:hasComputationalBudget mh:Generous ;
+    mh:hasConstraintType mh:Unconstrained ;
+    mh:hasDimensionality mh:HighDimensional ;
+    mh:hasDynamics mh:StaticProblem ;
+    mh:hasFormulation [ a mh:ProblemFormulation ;
+            mh:hasDecisionVariable [ a mh:ContinuousVariable ] ] ;
+    mh:hasLandscape mh:Multimodal ;
+    mh:hasObjectiveType mh:SingleObjective ;
+    mh:hasProblemDomain mh:Continuous ;
+    mh:hasRealTimeRequirement mh:NoRealTime ;
+    rdfs:comment "Minimize/maximize continuous mathematical function"@en .
+
+mh:VeryLimited a owl:Class ;
+    rdfs:label "Very Limited Budget"@en ;
+    rdfs:comment "Very few function evaluations allowed (< 1000)"@en ;
+    rdfs:subClassOf mh:ComputationalBudget ;
+    owl:disjointWith mh:Adequate,
+        mh:Generous,
+        mh:Limited .
+
+mh:ApplicationDomain a owl:Class ;
+    rdfs:label "Application Domain"@en ;
+    rdfs:comment "Real-world application area for the optimization problem"@en ;
+    rdfs:subClassOf mh:ProblemCharacteristic .
+
+mh:Entity a owl:Class ;
+    rdfs:label "Entity"@en ;
+    rdfs:comment "Top-level entity in the ontology"@en .
+
+mh:Engineering a owl:Class ;
+    rdfs:label "Engineering Design"@en ;
+    rdfs:comment "Structural design, parameter optimization, component design"@en ;
+    rdfs:subClassOf mh:ApplicationDomain .
+
+mh:BiologicallyInspired a owl:Class ;
+    rdfs:label "Biologically-Inspired"@en ;
+    rdfs:comment "Algorithms inspired by biological processes and evolution"@en ;
+    rdfs:subClassOf mh:NatureInspired .
+
+mh:PopulationBased a owl:Class ;
+    rdfs:label "Population-Based Search"@en ;
+    rdfs:comment "Algorithms that maintain and evolve a population of solutions"@en ;
+    rdfs:subClassOf mh:SearchBehavior ;
+    owl:disjointWith mh:TrajectoryBased .
+
+mh:PopulationSolutionBased a owl:Class ;
+    rdfs:label "Population Solution-Based"@en ;
+    rdfs:comment "Algorithms that maintain multiple solutions simultaneously"@en ;
+    rdfs:subClassOf mh:SolutionType ;
+    owl:disjointWith mh:SingleSolutionBased .
+
+mh:suitableFor a owl:ObjectProperty ;
+    rdfs:label "suitable for"@en ;
+    rdfs:comment "Problem characteristics for which algorithm is suitable"@en ;
+    rdfs:domain mh:OptimizationAlgorithm ;
+    rdfs:range mh:ProblemCharacteristic .
+
+mh:MetaheuristicAlgorithm a owl:Class ;
+    rdfs:label "Metaheuristic Algorithm"@en ;
+    rdfs:comment "A high-level problem-solving algorithm that combines heuristics to efficiently explore the solution space"@en ;
+    rdfs:subClassOf mh:OptimizationAlgorithm .
+
+mh:vAlgorithm a swrl:Variable ;
+    swrl:varName "algorithm" .
+
+mh:ProblemCharacteristic a owl:Class ;
+    rdfs:label "Problem Characteristic"@en ;
+    rdfs:comment "Features that describe the optimization problem"@en ;
+    rdfs:subClassOf mh:Entity .
+
+mh:vProblem a swrl:Variable ;
+    swrl:varName "problem" .
 
