@@ -1,0 +1,8 @@
+[
+  {"id":"aco","label":"Ant Colony Optimization","legacy":"ant_colony_optimization","llm":"ACO"},
+  {"id":"branch_and_bound","label":"Branch and Bound","legacy":"BranchAndBound_instance1","llm":"BranchAndBoundAlgorithm"},
+  {"id":"ga","label":"Genetic Algorithm","legacy":"genetic_algorithm","llm":"GA"},
+  {"id":"pso","label":"Particle Swarm Optimization","legacy":"praticle_swarm_optimization","llm":"PSO"},
+  {"id":"sa","label":"Simulated Annealing","legacy":"simulated_annealing","llm":"SA"},
+  {"id":"tabu","label":"Tabu Search","legacy":"tabu_search","llm":"TS"}
+]
