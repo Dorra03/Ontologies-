@@ -2,6 +2,8 @@
 
 The selector fits an L2-regularized logistic regression to predict the better of two measured solver implementations. Each prediction exposes its fitted intercept, feature coefficients, standardized feature values, and signed contributions to the model's log odds. The decision uses the probability from that fitted model.
 
+The [final ontology choice layer](ONTOLOGY_CHOICE.md) uses these predictions to decide which of the three ontology query results to follow. This document covers the model and benchmark evaluation that support that layer.
+
 ## Protocol
 
 For every held-out group, fit feature scaling and classifier weights using the training groups. Use the same optimizer and regularization strength in every fold. Benchmark outcomes supply the training labels. The evaluations are exploratory. An initial benchmark audit informed the choice of solver portfolios, metrics, and checkpoints.
