@@ -1,0 +1,441 @@
+{
+  "table": {
+    "final:equal": {
+      "nDCG": 0.5703,
+      "P": 0.6036,
+      "P_R": 0.239,
+      "harm": 0.005,
+      "hit": 0.974,
+      "top1_RA": 0.6667,
+      "top1_R": 0.2986,
+      "top1_X": 0.0
+    },
+    "combsum:all": {
+      "nDCG": 0.4783,
+      "P": 0.4904,
+      "P_R": 0.1865,
+      "harm": 0.0015,
+      "hit": 0.9778
+    },
+    "combsum:llm+hybrid": {
+      "nDCG": 0.4562,
+      "P": 0.5017,
+      "P_R": 0.191,
+      "harm": 0.0006,
+      "hit": 0.9777
+    },
+    "final:cv_weights": {
+      "nDCG": 0.5479
+    }
+  },
+  "tests": {
+    "final:equal vs combsum:all": {
+      "W": 106.0,
+      "p": 4.3849484367442524e-05,
+      "n_nonzero": 40,
+      "median_diff": 0.050077240877753754,
+      "mean_diff": 0.09205065143085449,
+      "r_rb": 0.7414634146341463,
+      "cluster": {
+        "mean_diff": 0.09205065143085449,
+        "ci95": [
+          0.04517972424711351,
+          0.14549302324437274
+        ],
+        "p_cluster": 0.015625,
+        "clusters": 8,
+        "min_p_possible": 0.0078125
+      },
+      "p_holm": 0.00013154845310232757
+    },
+    "final:equal vs combsum:llm+hybrid": {
+      "W": 157.0,
+      "p": 0.00039388357931808307,
+      "n_nonzero": 41,
+      "median_diff": 0.051624362697753556,
+      "mean_diff": 0.11416093139196803,
+      "r_rb": 0.6353077816492451,
+      "cluster": {
+        "mean_diff": 0.11416093139196803,
+        "ci95": [
+          0.02048361518768634,
+          0.2577640941433323
+        ],
+        "p_cluster": 0.015625,
+        "clusters": 8,
+        "min_p_possible": 0.0078125
+      },
+      "p_holm": 0.0007877671586361661
+    },
+    "final:equal vs final:cv_weights": {
+      "W": 0.0,
+      "p": 0.06788915486182899,
+      "n_nonzero": 4,
+      "median_diff": 0.0,
+      "mean_diff": 0.022450876815308125,
+      "r_rb": 1.0,
+      "p_holm": 0.06788915486182899
+    }
+  },
+  "calibration": {
+    "medium": {
+      "n": 209,
+      "RA": 122,
+      "R": 45,
+      "X": 0,
+      "RA_rate": 0.584,
+      "R_rate": 0.215,
+      "X_rate": 0.0
+    },
+    "high": {
+      "n": 25,
+      "RA": 22,
+      "R": 14,
+      "X": 0,
+      "RA_rate": 0.88,
+      "R_rate": 0.56,
+      "X_rate": 0.0
+    },
+    "low": {
+      "n": 2,
+      "RA": 0,
+      "R": 0,
+      "X": 0,
+      "RA_rate": 0.0,
+      "R_rate": 0.0,
+      "X_rate": 0.0
+    }
+  },
+  "cv_chosen_weights": {
+    "COMB": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "CONS": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "CONT": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "DYN": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "LSGO": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "MO": {
+      "manual": 0.0,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "ROUT": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    },
+    "SCHED": {
+      "manual": 0.5,
+      "llm": 0.5,
+      "hybrid": 0.5
+    }
+  },
+  "picks": [
+    {
+      "problem": "C1",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "C2",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "C3",
+      "pick": "ACO",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "C4",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "C5",
+      "pick": "BNB",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "C6",
+      "pick": "GA_PSO",
+      "confidence": "high",
+      "label": "W"
+    },
+    {
+      "problem": "S1",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "S2",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "S3",
+      "pick": "TS",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "S4",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "S5",
+      "pick": "ACO",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "S6",
+      "pick": "ACO",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "R1",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "R2",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "R3",
+      "pick": "BNB",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "R4",
+      "pick": "TS",
+      "confidence": "high",
+      "label": "A"
+    },
+    {
+      "problem": "R5",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "R6",
+      "pick": "GA_PSO",
+      "confidence": "high",
+      "label": "W"
+    },
+    {
+      "problem": "F1",
+      "pick": "ILS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "F2",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "F3",
+      "pick": "ILS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "F4",
+      "pick": "DE",
+      "confidence": "medium",
+      "label": "R"
+    },
+    {
+      "problem": "F5",
+      "pick": "DE",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "F6",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "M1",
+      "pick": "MOEAD",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "M2",
+      "pick": "MOEAD",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "M3",
+      "pick": "MOEAD",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "M4",
+      "pick": "MOEAD",
+      "confidence": "high",
+      "label": "R"
+    },
+    {
+      "problem": "M5",
+      "pick": "MOEAD",
+      "confidence": "high",
+      "label": "A"
+    },
+    {
+      "problem": "M6",
+      "pick": "MOEAD",
+      "confidence": "high",
+      "label": "A"
+    },
+    {
+      "problem": "K1",
+      "pick": "GA",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "K2",
+      "pick": "GA",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "K3",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "K4",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "K5",
+      "pick": "GA",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "K6",
+      "pick": "DE",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "D1",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "D2",
+      "pick": "GA_TS",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "D3",
+      "pick": "GA_TS",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "D4",
+      "pick": "ABC_HC",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "D5",
+      "pick": "DE",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "D6",
+      "pick": "DE",
+      "confidence": "medium",
+      "label": "R"
+    },
+    {
+      "problem": "L1",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "L2",
+      "pick": "GA_PSO",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "L3",
+      "pick": "GA_PSO",
+      "confidence": "high",
+      "label": "W"
+    },
+    {
+      "problem": "L4",
+      "pick": "ACO",
+      "confidence": "medium",
+      "label": "A"
+    },
+    {
+      "problem": "L5",
+      "pick": "CS",
+      "confidence": "medium",
+      "label": "W"
+    },
+    {
+      "problem": "L6",
+      "pick": "ACO",
+      "confidence": "medium",
+      "label": "W"
+    }
+  ]
+}

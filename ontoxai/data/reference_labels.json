@@ -1,0 +1,97 @@
+{
+  "_doc": "PROVISIONAL reference sets, authored by the tool developer from the literature listed per family, BEFORE any shared rule was written (see FREEZE.md). They must be replaced or adjudicated by 2-3 independent experts before any claim about absolute recommendation quality. Labels: R = relevant (gain 2), A = acceptable (gain 1), W = weak / not recommended (gain 0), X = inappropriate (gain 0, counted as harm). Resolution order: problem.algorithms > problem.groups > family.algorithms > family.groups > default W. Sources marked 'recalled' were not re-verified in this project and must be checked before citation.",
+  "gains": {"R": 2, "A": 1, "W": 0, "X": 0},
+  "default": "W",
+  "families": {
+    "COMB": {
+      "groups": {"G_EVO": "A", "G_DE": "W", "G_PSO": "W", "G_ES": "W", "G_ACO": "A", "G_PROG": "X", "G_META": "W", "G_TRAJ": "R", "G_HC": "A", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "W", "G_HYB_COMB": "R", "G_HYB_CONT": "W"},
+      "algorithms": {"GDA": "A", "GLS": "A"},
+      "sources": ["Blum & Roli 2003, ACM CSUR 35(3) (recalled)", "Dorigo & Gambardella 1997, IEEE TEVC 1(1), ACS for TSP (recalled)", "Hertz & de Werra 1987, Computing 39, TabuCol (recalled)", "Galinier & Hao 1999, J. Comb. Optim. 3(4), hybrid evolutionary colouring (recalled)", "Taillard 1991, Parallel Computing 17, robust tabu search for QAP (recalled)", "Chu & Beasley 1998, J. Heuristics 4(1), GA for knapsack (recalled)"]
+    },
+    "SCHED": {
+      "groups": {"G_EVO": "A", "G_DE": "W", "G_PSO": "W", "G_ES": "W", "G_ACO": "A", "G_PROG": "W", "G_META": "W", "G_TRAJ": "A", "G_HC": "W", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "W", "G_HYB_COMB": "R", "G_HYB_CONT": "W"},
+      "algorithms": {"TS": "R", "GDA": "W"},
+      "sources": ["Nowicki & Smutnicki 1996, Management Science 42(6), tabu search for job shop (recalled)", "Ruiz & Stützle 2007, EJOR 177(3), iterated greedy for flow shop (recalled)", "Hartmann 1998, Naval Research Logistics 45, GA for RCPSP (recalled)", "Kolisch & Hartmann 2006, EJOR 174, RCPSP heuristics review (recalled)"]
+    },
+    "ROUT": {
+      "groups": {"G_EVO": "A", "G_DE": "W", "G_PSO": "W", "G_ES": "W", "G_ACO": "A", "G_PROG": "X", "G_META": "W", "G_TRAJ": "A", "G_HC": "W", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "W", "G_HYB_COMB": "R", "G_HYB_CONT": "W"},
+      "algorithms": {"TS": "R", "ILS": "R", "VNS": "R", "GDA": "W"},
+      "sources": ["Gendreau, Hertz & Laporte 1994, Management Science 40(10), TABUROUTE (recalled)", "Laporte 2009, Transportation Science 43(4), fifty years of vehicle routing (recalled)", "Pisinger & Ropke 2007, Computers & OR 34(8), ALNS (recalled)", "Gambardella, Taillard & Agazzi 1999, MACS-VRPTW (recalled)"]
+    },
+    "CONT": {
+      "groups": {"G_EVO": "A", "G_DE": "R", "G_PSO": "R", "G_ES": "R", "G_ACO": "W", "G_PROG": "X", "G_META": "W", "G_TRAJ": "W", "G_HC": "W", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "X", "G_HYB_COMB": "W", "G_HYB_CONT": "A"},
+      "algorithms": {"EP": "A", "SA": "A", "ABC": "A"},
+      "sources": ["Storn & Price 1997, J. Global Optimization 11, differential evolution (recalled)", "Hansen & Ostermeier 2001, Evolutionary Computation 9(2), CMA-ES (recalled)", "Kennedy & Eberhart 1995, ICNN, PSO (recalled)", "Hansen et al., COCO/BBOB platform results (recalled)"]
+    },
+    "MO": {
+      "groups": {"G_EVO": "A", "G_DE": "W", "G_PSO": "W", "G_ES": "W", "G_ACO": "W", "G_PROG": "X", "G_META": "W", "G_TRAJ": "W", "G_HC": "W", "G_RW": "X", "G_MOEA": "R", "G_EXACT": "W", "G_HYB_COMB": "W", "G_HYB_CONT": "W"},
+      "algorithms": {},
+      "sources": ["Deb, Pratap, Agarwal & Meyarivan 2002, IEEE TEVC 6(2), NSGA-II (recalled)", "Zhang & Li 2007, IEEE TEVC 11(6), MOEA/D (recalled)", "Zitzler, Laumanns & Thiele 2001, TIK report 103, SPEA2 (recalled)"]
+    },
+    "CONS": {
+      "groups": {"G_EVO": "A", "G_DE": "R", "G_PSO": "R", "G_ES": "A", "G_ACO": "W", "G_PROG": "X", "G_META": "W", "G_TRAJ": "W", "G_HC": "W", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "W", "G_HYB_COMB": "W", "G_HYB_CONT": "A"},
+      "algorithms": {"SA": "A", "EP": "A"},
+      "sources": ["Mezura-Montes & Coello Coello 2011, Swarm and Evolutionary Computation 1(4), constraint handling survey (recalled)", "Coello Coello 2002, CMAME 191, constraint-handling techniques survey (recalled)"]
+    },
+    "DYN": {
+      "groups": {"G_EVO": "A", "G_DE": "R", "G_PSO": "R", "G_ES": "A", "G_ACO": "A", "G_PROG": "W", "G_META": "W", "G_TRAJ": "A", "G_HC": "W", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "X", "G_HYB_COMB": "A", "G_HYB_CONT": "A"},
+      "algorithms": {"GDA": "W", "GLS": "W"},
+      "sources": ["Jin & Branke 2005, IEEE TEVC 9(3), evolutionary optimization in uncertain environments (recalled)", "Cruz, González & Pelta 2011, Soft Computing 15(7), dynamic optimization survey (recalled)", "Blackwell & Branke 2006, IEEE TEVC 10(4), multiswarms for dynamic environments (recalled)"]
+    },
+    "LSGO": {
+      "groups": {"G_EVO": "W", "G_DE": "R", "G_PSO": "A", "G_ES": "A", "G_ACO": "W", "G_PROG": "X", "G_META": "W", "G_TRAJ": "W", "G_HC": "W", "G_RW": "X", "G_MOEA": "W", "G_EXACT": "X", "G_HYB_COMB": "W", "G_HYB_CONT": "W"},
+      "algorithms": {},
+      "sources": ["Mahdavi, Shiri & Rahnamayan 2015, Information Sciences 295, large-scale continuous metaheuristics survey (recalled)", "Omidvar, Li & Yao 2022, IEEE TEVC 26(5), review of large-scale global optimization (recalled)"]
+    }
+  },
+  "problems": {
+    "C1": {"algorithms": {"ACO": "R", "ILS": "R", "GLS": "R", "VNS": "A", "GDA": "A"}, "rationale": "ACS/MMAS and LK-based ILS are standard for Euclidean TSP; GLS is a classic TSP method."},
+    "C2": {"algorithms": {"GA": "R", "DP": "A", "BNB": "A", "SA": "A", "TS": "A", "ILS": "A", "VNS": "A"}, "rationale": "GA with repair is standard for knapsack; pseudo-polynomial DP and B&B are viable for 200 items even though approximation is allowed."},
+    "C3": {"algorithms": {"TS": "R", "SA": "R", "GA_TS": "R", "ILS": "A", "VNS": "A", "ACO": "A", "GA": "W"}, "rationale": "TabuCol and the hybrid evolutionary algorithm (GA + tabu) dominate graph colouring; plain GA is weak."},
+    "C4": {"algorithms": {"TS": "R", "ACO": "R", "ILS": "R", "SA": "A", "GA_TS": "R"}, "rationale": "Robust tabu search, MMAS-QAP and ILS are the reference QAP heuristics."},
+    "C5": {"groups": {"G_EXACT": "R", "G_EVO": "X", "G_DE": "X", "G_PSO": "X", "G_ES": "X", "G_ACO": "X", "G_META": "X", "G_TRAJ": "X", "G_HC": "X", "G_HYB_COMB": "X", "G_HYB_CONT": "X", "G_MOEA": "X"}, "algorithms": {"BF": "A"}, "rationale": "A certified optimum is required: exact methods only. Enumeration of 2^20 subsets is feasible but dominated by DP/B&B."},
+    "C6": {"algorithms": {"TS": "R", "ILS": "R", "GA_TS": "R", "ACO": "A", "SA": "A", "GA": "A"}, "rationale": "Constrained routing heuristics with few, expensive, noisy evaluations; no catalogue algorithm is surrogate-assisted."},
+    "S1": {"algorithms": {"TS": "R", "GA_TS": "R", "SA": "A", "GA": "A", "ILS": "A", "VNS": "A"}, "rationale": "Nowicki-Smutnicki tabu search and GA+tabu memetics are the job-shop references."},
+    "S2": {"algorithms": {"ILS": "R", "TS": "A", "SA": "A", "GA": "A", "VNS": "A", "GA_TS": "A"}, "rationale": "Iterated greedy (an ILS variant) is the flow-shop reference."},
+    "S3": {"algorithms": {"TS": "R", "ILS": "R", "SA": "A", "GA": "W", "GA_TS": "A", "ACO": "W"}, "rationale": "Tight solving time favours fast trajectory methods; population methods converge too slowly."},
+    "S4": {"algorithms": {"GA": "R", "TS": "R", "GA_TS": "R", "SA": "A", "VNS": "A"}, "rationale": "GA (e.g. Pezzella et al.) and tabu (Brandimarte) are standard for flexible job shop (recalled)."},
+    "S5": {"algorithms": {"TS": "R", "VNS": "R", "SA": "A", "GA": "A", "ILS": "A", "GA_TS": "A"}, "rationale": "Nurse rostering literature is dominated by tabu/VNS hybrids (recalled)."},
+    "S6": {"algorithms": {"GA": "R", "SA": "A", "TS": "A", "ILS": "A", "GA_TS": "A"}, "rationale": "Activity-list GAs are the RCPSP reference heuristics (Hartmann 1998; Kolisch & Hartmann 2006)."},
+    "R1": {"algorithms": {"GA_TS": "R", "SA": "A", "ACO": "A", "GA": "A"}, "rationale": "Tabu, ILS, VNS and memetic (GA + local search) methods are the CVRP references."},
+    "R2": {"algorithms": {"ACO": "R", "GA_TS": "R", "VNS": "A", "ILS": "A"}, "rationale": "MACS-VRPTW and tabu/memetic methods are VRPTW references."},
+    "R3": {"groups": {"G_EXACT": "R", "G_EVO": "X", "G_DE": "X", "G_PSO": "X", "G_ES": "X", "G_ACO": "X", "G_META": "X", "G_TRAJ": "X", "G_HC": "X", "G_HYB_COMB": "X", "G_HYB_CONT": "X", "G_MOEA": "X"}, "algorithms": {"BF": "W", "DP": "A"}, "rationale": "A proven optimum is required; branch-and-cut style B&B is the reference, DP is viable at this size."},
+    "R4": {"algorithms": {"ILS": "R", "TS": "A", "VNS": "A", "SA": "A", "ACO": "W", "GA_TS": "A", "GA": "W"}, "rationale": "Ten-minute limit on 3000 stops favours fast local-search based methods."},
+    "R5": {"algorithms": {"TS": "R", "GA_TS": "R", "SA": "A", "ILS": "A", "VNS": "A", "ACO": "A"}, "rationale": "CARPET (tabu) and memetic algorithms are CARP references (recalled)."},
+    "R6": {"algorithms": {"TS": "R", "ILS": "A", "GA": "A", "ACO": "A", "SA": "A", "GA_TS": "A", "VNS": "A"}, "rationale": "Stochastic VRP work relies on tabu search with simulation; expensive evaluation limits population methods (recalled)."},
+    "F1": {"algorithms": {"HC": "R", "ES": "R", "DE": "A", "PSO": "A", "SA": "A", "GA": "A"}, "rationale": "Unimodal and smooth: local search and (1+1)/CMA evolution strategies converge fastest."},
+    "F2": {"algorithms": {"HC": "X", "SA": "W", "ABC": "A"}, "rationale": "Strongly multimodal: global population methods; pure hill climbing stalls."},
+    "F3": {"algorithms": {"ES": "R", "DE": "R", "PSO": "A", "HC": "A", "GA": "W"}, "rationale": "Ill-conditioned valley: CMA-ES and DE handle it; GA is weak."},
+    "F4": {"algorithms": {"ES": "R", "DE": "R", "PSO": "A", "GA": "A", "SA": "W"}, "rationale": "CMA-ES and DE are standard for ODE parameter estimation with expensive simulations (recalled)."},
+    "F5": {"algorithms": {"ES": "A", "DE": "A", "GA": "A", "PSO": "A", "SA": "A"}, "out_of_catalog_relevant": ["Bayesian optimization", "SMAC", "Hyperband"], "rationale": "With 50 noisy expensive evaluations, model-based methods are the reference and none is in any catalogue; catalogue algorithms are at best acceptable."},
+    "F6": {"algorithms": {"ES": "R", "DE": "A", "PSO": "A", "GA": "A", "HC": "X"}, "rationale": "Noisy deceptive high-dimensional search: large-population CMA-ES variants are most robust."},
+    "M1": {"rationale": "Standard MOEA benchmark: NSGA-II, SPEA2, MOEA/D."},
+    "M2": {"algorithms": {"ILS": "A"}, "rationale": "MOEAs plus Pareto local search."},
+    "M3": {"algorithms": {"MOEAD": "R", "NSGA2": "A", "SPEA2": "A"}, "out_of_catalog_relevant": ["NSGA-III"], "rationale": "Many-objective: decomposition outperforms Pareto ranking; NSGA-III absent from catalogues."},
+    "M4": {"algorithms": {"TS": "A", "SA": "A"}, "rationale": "Cardinality-constrained portfolio: MOEAs; Chang et al. (2000) also used GA, TS and SA (recalled)."},
+    "M5": {"algorithms": {"MOEAD": "A", "SPEA2": "A", "GA_TS": "A", "TS": "A", "ACO": "A"}, "rationale": "Green VRP literature mostly uses NSGA-II with local search (recalled)."},
+    "M6": {"algorithms": {"NSGA2": "A", "SPEA2": "A", "MOEAD": "A"}, "out_of_catalog_relevant": ["ParEGO", "surrogate-assisted MOEAs"], "rationale": "200 expensive evaluations: surrogate-assisted methods are the reference; catalogue MOEAs only acceptable."},
+    "K1": {"algorithms": {"GA": "A", "ES": "A"}, "rationale": "Mixed discrete-continuous engineering benchmark commonly solved with DE/PSO variants with constraint handling."},
+    "K2": {"rationale": "Classic constrained engineering benchmark: DE and PSO with constraint handling."},
+    "K3": {"algorithms": {"ES": "R", "PSO": "A"}, "rationale": "CEC constrained competitions were won by epsilon-DE and CMA-ES variants (recalled)."},
+    "K4": {"algorithms": {"GA": "R", "HS": "A", "SA": "A", "TS": "A", "DE": "A", "PSO": "A"}, "rationale": "Discrete truss sizing is classically solved with GAs; harmony search has been applied (Lee & Geem 2004, recalled)."},
+    "K5": {"algorithms": {"DE": "R", "GA": "A", "ES": "A", "PSO": "A", "SA": "A", "BNB": "A"}, "out_of_catalog_relevant": ["MINLP solvers (outer approximation, spatial B&B)"], "rationale": "DE is widely used for chemical process MINLP; deterministic MINLP solvers are the exact reference (recalled)."},
+    "K6": {"algorithms": {"DE": "A", "ES": "A", "PSO": "A", "GA": "A"}, "out_of_catalog_relevant": ["surrogate-assisted EAs"], "rationale": "Expensive noisy constrained design: surrogate methods are the reference."},
+    "D1": {"algorithms": {"PSO": "R", "DE": "R", "ES": "A", "GA": "A"}, "rationale": "Multi-swarm PSO and dynamic DE are moving-peaks references."},
+    "D2": {"algorithms": {"ACO": "R", "GA": "A", "ILS": "A", "TS": "A", "SA": "A", "DE": "W", "PSO": "W"}, "rationale": "Population-based ACO (Guntsch & Middendorf) is the dynamic TSP reference (recalled)."},
+    "D3": {"algorithms": {"TS": "R", "ACO": "R", "ILS": "A", "GA": "A", "VNS": "A", "DE": "W", "PSO": "W"}, "rationale": "Parallel tabu search (Gendreau et al. 1999) and ACS-DVRP (Montemanni et al. 2005) (recalled)."},
+    "D4": {"algorithms": {"GP": "R", "TS": "A", "GA": "A", "ILS": "A", "SA": "A", "DE": "W", "PSO": "W"}, "rationale": "Instant dispatching decisions: GP-evolved dispatching rules are the reference (Branke et al. 2016, recalled)."},
+    "D5": {"algorithms": {"PSO": "R", "DE": "A", "ES": "A", "GA": "A", "SA": "A"}, "rationale": "PSO is common for real-time path replanning (recalled)."},
+    "D6": {"algorithms": {"PSO": "R", "DE": "R", "ES": "A", "GA": "A"}, "rationale": "Economic dispatch literature is dominated by PSO and DE variants (recalled)."},
+    "L1": {"algorithms": {"DE": "R", "ES": "A", "PSO": "A"}, "out_of_catalog_relevant": ["cooperative co-evolution", "MOS/SHADE-ILS"], "rationale": "LSGO competitions: DE-based and CC methods (recalled)."},
+    "L2": {"algorithms": {"ILS": "R", "GLS": "A", "TS": "A", "SA": "A", "ACO": "W", "GA": "W"}, "out_of_catalog_relevant": ["LKH"], "rationale": "Lin-Kernighan based ILS dominates very large TSP."},
+    "L3": {"algorithms": {"GA": "R", "PSO": "A", "TS": "A", "SA": "A", "DE": "W"}, "rationale": "GAs are the most used EC method for wrapper feature selection (Xue et al. 2016, IEEE TEVC 20(4), recalled)."},
+    "L4": {"algorithms": {"GA": "R", "TS": "R", "GA_TS": "R", "SA": "A", "ACO": "A", "ILS": "A", "DE": "W", "PSO": "W"}, "rationale": "Chu-Beasley GA and Vasquez-Hao hybrid tabu are MKP references (recalled)."},
+    "L5": {"algorithms": {"ES": "R", "GA": "A", "DE": "W", "PSO": "W"}, "rationale": "Natural evolution strategies scale to 1e5+ parameters with parallel workers (Salimans et al. 2017, recalled)."},
+    "L6": {"algorithms": {"GA": "A", "TS": "A", "SA": "A", "ILS": "A", "VNS": "A", "BNB": "A"}, "out_of_catalog_relevant": ["branch-and-price / column generation"], "rationale": "Set partitioning at airline scale is solved by column generation; metaheuristics (e.g. Beasley-Chu GA) are acceptable."}
+  }
+}

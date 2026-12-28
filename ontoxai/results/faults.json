@@ -1,0 +1,4877 @@
+{
+  "summary": {
+    "native:hybrid|knowledge": {
+      "injected": 21,
+      "detected": 10,
+      "detection_rate": 0.476,
+      "recall": 1.0,
+      "top1": 0.9,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 4,
+      "mean_seconds": 3.105
+    },
+    "native:hybrid|adapter": {
+      "injected": 5,
+      "detected": 5,
+      "detection_rate": 1.0,
+      "recall": 1.0,
+      "top1": 0.8,
+      "top3": 1.0,
+      "layer_acc": 0.8,
+      "mean_set_size": 1.2,
+      "mean_seconds": 1.178
+    },
+    "native:hybrid|rule": {
+      "injected": 15,
+      "detected": 10,
+      "detection_rate": 0.667,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1,
+      "mean_seconds": 4.886
+    },
+    "native:hybrid|input": {
+      "injected": 20,
+      "detected": 7,
+      "detection_rate": 0.35,
+      "recall": 1.0,
+      "top1": 0.8571,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 2.4286,
+      "mean_seconds": 0.1643
+    },
+    "native:hybrid|any": {
+      "injected": 61,
+      "detected": 32,
+      "detection_rate": 0.525,
+      "recall": 1.0,
+      "top1": 0.9062,
+      "top3": 1.0,
+      "layer_acc": 0.9688,
+      "mean_set_size": 2.2812,
+      "mean_seconds": 2.7172
+    },
+    "native:llm|knowledge": {
+      "injected": 30,
+      "detected": 3,
+      "detection_rate": 0.1,
+      "recall": 1.0,
+      "top1": 0.6667,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 3.3333,
+      "mean_seconds": 0.3467
+    },
+    "native:llm|adapter": {
+      "injected": 4,
+      "detected": 4,
+      "detection_rate": 1.0,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1,
+      "mean_seconds": 1.88
+    },
+    "native:llm|rule": {
+      "injected": 14,
+      "detected": 10,
+      "detection_rate": 0.714,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1,
+      "mean_seconds": 2.406
+    },
+    "native:llm|input": {
+      "injected": 20,
+      "detected": 2,
+      "detection_rate": 0.1,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1.5,
+      "mean_seconds": 0.055
+    },
+    "native:llm|any": {
+      "injected": 68,
+      "detected": 19,
+      "detection_rate": 0.279,
+      "recall": 1.0,
+      "top1": 0.9474,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1.4211,
+      "mean_seconds": 1.7226
+    },
+    "native:manual|knowledge": {
+      "injected": 30,
+      "detected": 2,
+      "detection_rate": 0.067,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 7,
+      "mean_seconds": 0.61
+    },
+    "native:manual|adapter": {
+      "injected": 5,
+      "detected": 3,
+      "detection_rate": 0.6,
+      "recall": 1.0,
+      "top1": 0.3333,
+      "top3": 1.0,
+      "layer_acc": 0.3333,
+      "mean_set_size": 2.3333,
+      "mean_seconds": 1.5967
+    },
+    "native:manual|rule": {
+      "injected": 20,
+      "detected": 7,
+      "detection_rate": 0.35,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 2,
+      "mean_seconds": 4.6843
+    },
+    "native:manual|input": {
+      "injected": 20,
+      "detected": 4,
+      "detection_rate": 0.2,
+      "recall": 1.0,
+      "top1": 0.75,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 4,
+      "mean_seconds": 0.2025
+    },
+    "native:manual|any": {
+      "injected": 75,
+      "detected": 16,
+      "detection_rate": 0.213,
+      "recall": 1.0,
+      "top1": 0.8125,
+      "top3": 1.0,
+      "layer_acc": 0.875,
+      "mean_set_size": 3.1875,
+      "mean_seconds": 2.4756
+    },
+    "shared:hybrid|knowledge": {
+      "injected": 14,
+      "detected": 10,
+      "detection_rate": 0.714,
+      "recall": 1.0,
+      "top1": 0.9,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 5.3,
+      "mean_seconds": 4.503
+    },
+    "shared:hybrid|adapter": {
+      "injected": 10,
+      "detected": 7,
+      "detection_rate": 0.7,
+      "recall": 1.0,
+      "top1": 0.8571,
+      "top3": 1.0,
+      "layer_acc": 0.8571,
+      "mean_set_size": 1.2857,
+      "mean_seconds": 13.4557
+    },
+    "shared:hybrid|rule": {
+      "injected": 20,
+      "detected": 4,
+      "detection_rate": 0.2,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1.5,
+      "mean_seconds": 7.35
+    },
+    "shared:hybrid|input": {
+      "injected": 20,
+      "detected": 1,
+      "detection_rate": 0.05,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1,
+      "mean_seconds": 0.11
+    },
+    "shared:hybrid|any": {
+      "injected": 64,
+      "detected": 22,
+      "detection_rate": 0.344,
+      "recall": 1.0,
+      "top1": 0.9091,
+      "top3": 1.0,
+      "layer_acc": 0.9545,
+      "mean_set_size": 3.1364,
+      "mean_seconds": 7.6695
+    },
+    "shared:llm|knowledge": {
+      "injected": 20,
+      "detected": 10,
+      "detection_rate": 0.5,
+      "recall": 1.0,
+      "top1": 0.9,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1.9,
+      "mean_seconds": 0.91
+    },
+    "shared:llm|adapter": {
+      "injected": 13,
+      "detected": 10,
+      "detection_rate": 0.769,
+      "recall": 1.0,
+      "top1": 0.8,
+      "top3": 1.0,
+      "layer_acc": 0.8,
+      "mean_set_size": 1.6,
+      "mean_seconds": 1.958
+    },
+    "shared:llm|rule": {
+      "injected": 15,
+      "detected": 10,
+      "detection_rate": 0.667,
+      "recall": 1.0,
+      "top1": 1.0,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 1.2,
+      "mean_seconds": 1.784
+    },
+    "shared:llm|input": {
+      "injected": 19,
+      "detected": 10,
+      "detection_rate": 0.526,
+      "recall": 1.0,
+      "top1": 0.6,
+      "top3": 1.0,
+      "layer_acc": 0.8,
+      "mean_set_size": 5,
+      "mean_seconds": 0.145
+    },
+    "shared:llm|any": {
+      "injected": 67,
+      "detected": 40,
+      "detection_rate": 0.597,
+      "recall": 1.0,
+      "top1": 0.825,
+      "top3": 1.0,
+      "layer_acc": 0.9,
+      "mean_set_size": 2.425,
+      "mean_seconds": 1.1992
+    },
+    "shared:manual|knowledge": {
+      "injected": 14,
+      "detected": 10,
+      "detection_rate": 0.714,
+      "recall": 1.0,
+      "top1": 0.9,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 6.2,
+      "mean_seconds": 1.341
+    },
+    "shared:manual|adapter": {
+      "injected": 12,
+      "detected": 6,
+      "detection_rate": 0.5,
+      "recall": 1.0,
+      "top1": 0.8333,
+      "top3": 1.0,
+      "layer_acc": 0.8333,
+      "mean_set_size": 1.1667,
+      "mean_seconds": 9.325
+    },
+    "shared:manual|rule": {
+      "injected": 20,
+      "detected": 9,
+      "detection_rate": 0.45,
+      "recall": 1.0,
+      "top1": 0.8889,
+      "top3": 1.0,
+      "layer_acc": 0.8889,
+      "mean_set_size": 3.7778,
+      "mean_seconds": 16.1222
+    },
+    "shared:manual|input": {
+      "injected": 20,
+      "detected": 6,
+      "detection_rate": 0.3,
+      "recall": 1.0,
+      "top1": 0.6667,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 2.6667,
+      "mean_seconds": 0.3267
+    },
+    "shared:manual|any": {
+      "injected": 66,
+      "detected": 31,
+      "detection_rate": 0.47,
+      "recall": 1.0,
+      "top1": 0.8387,
+      "top3": 1.0,
+      "layer_acc": 0.9355,
+      "mean_set_size": 3.8387,
+      "mean_seconds": 6.9813
+    },
+    "ALL|knowledge": {
+      "injected": 129,
+      "detected": 45,
+      "detection_rate": 0.349,
+      "recall": 1.0,
+      "top1": 0.8889,
+      "top3": 1.0,
+      "layer_acc": 1.0,
+      "mean_set_size": 4.4,
+      "mean_seconds": 2.2411
+    },
+    "ALL|adapter": {
+      "injected": 49,
+      "detected": 35,
+      "detection_rate": 0.714,
+      "recall": 1.0,
+      "top1": 0.8,
+      "top3": 1.0,
+      "layer_acc": 0.8,
+      "mean_set_size": 1.4,
+      "mean_seconds": 5.3691
+    },
+    "ALL|rule": {
+      "injected": 104,
+      "detected": 50,
+      "detection_rate": 0.481,
+      "recall": 1.0,
+      "top1": 0.98,
+      "top3": 1.0,
+      "layer_acc": 0.98,
+      "mean_set_size": 1.72,
+      "mean_seconds": 5.961
+    },
+    "ALL|input": {
+      "injected": 119,
+      "detected": 30,
+      "detection_rate": 0.252,
+      "recall": 1.0,
+      "top1": 0.7333,
+      "top3": 1.0,
+      "layer_acc": 0.9333,
+      "mean_set_size": 3.4333,
+      "mean_seconds": 0.1863
+    },
+    "ALL|any": {
+      "injected": 401,
+      "detected": 160,
+      "detection_rate": 0.399,
+      "recall": 1.0,
+      "top1": 0.8688,
+      "top3": 1.0,
+      "layer_acc": 0.9375,
+      "mean_set_size": 2.725,
+      "mean_seconds": 3.7026
+    }
+  },
+  "rows": [
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO_TS.search=trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_SA.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO_SA.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_SA.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ABC_HC.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:YYPO.search=trajectory",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 7,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:YYPO.search=trajectory",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.4
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:BBO.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:NSGA2.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO_GA.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:MOEAD.search=trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ALO.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:SPEA2.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:AOA.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:HC.search=trajectory",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 7,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:HC.search=trajectory",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.82
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ACMO.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.search=trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO_GA.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ARA.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:MOEAD.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:MOEAD.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:BAT.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ABC_HC.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_PSO.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:MOEAD.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:GDA.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:HC.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO_SA.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:BH.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:nat.search.population",
+      "detected": true,
+      "failing_tests": 60,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "rule:nat1.mem_true",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 3.73
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:nat.kind.approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:nat.kind.exact",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:BNB.kind=exact",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:nat.search.trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:nat.memory.uses",
+      "detected": true,
+      "failing_tests": 160,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:nat.memory.uses",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.95
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": true,
+      "failing_tests": 104,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_false",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 0.15
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.pop",
+      "detected": true,
+      "failing_tests": 200,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 5.09
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": true,
+      "failing_tests": 104,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_false",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 0.15
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.pop",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.pop",
+      "detected": true,
+      "failing_tests": 200,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 4.84
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": true,
+      "failing_tests": 196,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_true",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 8.79
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.pop",
+      "detected": true,
+      "failing_tests": 200,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 4.95
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": true,
+      "failing_tests": 196,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_true",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 8.82
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:C1:uncertainty",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:K2:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F4:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:D4:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F6:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L2:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F2:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L6:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:L6:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.06
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:C6:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:D3:dimensionality",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F4:uncertainty",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:R6:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:S5:constraints",
+      "detected": true,
+      "failing_tests": 7,
+      "n_diagnoses": 8,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:S5:constraints",
+      "top1_layer": "input",
+      "layers_present": [
+        "adapter",
+        "input",
+        "rule"
+      ],
+      "seconds": 0.39
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L4:dimensionality",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:R6:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:C5:landscape",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:R5:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:R5:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.13
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:D6:real_time",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L6:real_time",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 3,
+      "top1": "input:L6:constraints",
+      "top1_layer": "input",
+      "layers_present": [
+        "adapter",
+        "input",
+        "rule"
+      ],
+      "seconds": 0.23
+    },
+    {
+      "ruleset": "native",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F4:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.memory_footprint=low",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.memory_footprint=low",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:CS.memory_footprint=low",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:CS.memory_footprint=low",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.64
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BF.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:TS.memory_footprint=medium",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:TS.memory_footprint=high",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.32
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BF.memory_footprint=high",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.search=trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.kind=approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BF.memory_footprint=low",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:FA.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:VNS.search=trajectory",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:VNS.search=trajectory",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.08
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_SA.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.search=trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_PSO.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:EP.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BF.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.memory_footprint=low",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BF.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DE.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BF.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:EP.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.memory_footprint=low",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:DP.memory_footprint=medium",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.memory_footprint=high",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.kind.approximate",
+      "detected": true,
+      "failing_tests": 46,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.kind.approximate",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.33
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.search.population",
+      "detected": true,
+      "failing_tests": 22,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.search.population",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.93
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.memory.footprint",
+      "detected": true,
+      "failing_tests": 120,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.memory.footprint",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 6.13
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.search.trajectory",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.search.trajectory",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.13
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.74
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.7
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.71
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.68
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.traj",
+      "detected": true,
+      "failing_tests": 42,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.27
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.71
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.74
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.pop",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.pop",
+      "detected": true,
+      "failing_tests": 136,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 4.58
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.mem_hard",
+      "detected": true,
+      "failing_tests": 134,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.mem_hard",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.66
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:nat2.traj",
+      "detected": true,
+      "failing_tests": 42,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat2.traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.27
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D4:uncertainty",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D4:landscape",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:L5:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:S4:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:L4:solution",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D3:constraints",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:D3:constraints",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.08
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:K2:time_budget",
+      "detected": true,
+      "failing_tests": 4,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:K2:time_budget",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.03
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:R3:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:S1:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:R6:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D2:real_time",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:L4:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:M1:dimensionality",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:C2:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:M5:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:K5:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:L5:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:L3:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:F1:solution",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:R1:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:ILS.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:ARA.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:HC.search=trajectory",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:MOEAD.search=trajectory",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:MOEAD.kind=approximate",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 1.0
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:AOA.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:ACP.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_PSO.adaptive_memory=False",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA_PSO.adaptive_memory=False",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 3.05
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:HC.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:SA.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_PSO.adaptive_memory=True",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA_PSO.adaptive_memory=True",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:NSGA2.adaptive_memory=True",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:NSGA2.adaptive_memory=True",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:YYPO.search=trajectory",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:YYPO.search=trajectory",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.64
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:SPEA2.adaptive_memory=False",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SPEA2.adaptive_memory=False",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 3.05
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO.search=population",
+      "detected": true,
+      "failing_tests": 36,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:PSO.search=population",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 14.93
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:AOA.search=population",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO_TS.adaptive_memory=False",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:PSO_TS.adaptive_memory=False",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 3.01
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO_SA.adaptive_memory=False",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:PSO_SA.adaptive_memory=False",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 2.96
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:GLS.adaptive_memory=False",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:YYPO.adaptive_memory=True",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:YYPO.adaptive_memory=True",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.61
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:nat.memory.uses",
+      "detected": true,
+      "failing_tests": 20,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:nat.memory.uses",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.74
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:nat.search.trajectory",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:nat.search.trajectory",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.68
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:nat.kind.exact",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:BNB.kind=exact",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge"
+      ],
+      "seconds": 0.21
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:nat.search.population",
+      "detected": true,
+      "failing_tests": 60,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:nat.search.population",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 4.09
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:nat.kind.approximate",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:nat.kind.approximate",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.17
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.pop",
+      "detected": true,
+      "failing_tests": 400,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 5.88
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": true,
+      "failing_tests": 136,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 1.47
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": true,
+      "failing_tests": 136,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 1.56
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": true,
+      "failing_tests": 356,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_true",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 10.33
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_false",
+      "detected": true,
+      "failing_tests": 124,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_false",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.25
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": true,
+      "failing_tests": 136,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 1.55
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": true,
+      "failing_tests": 356,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_true",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 10.24
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.mem_true",
+      "detected": true,
+      "failing_tests": 356,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.mem_true",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 10.33
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.pop",
+      "detected": true,
+      "failing_tests": 400,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 5.76
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:nat1.traj",
+      "detected": true,
+      "failing_tests": 136,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:nat1.traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 1.49
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:C2:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:M5:real_time",
+      "detected": true,
+      "failing_tests": 10,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:M5:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.12
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:K5:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:F1:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:F1:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.08
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:F2:landscape",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D5:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:C2:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D2:time_budget",
+      "detected": true,
+      "failing_tests": 49,
+      "n_diagnoses": 8,
+      "truth_in_set": true,
+      "truth_rank": 3,
+      "top1": "input:D2:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "adapter",
+        "input",
+        "rule"
+      ],
+      "seconds": 0.47
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L3:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:M4:real_time",
+      "detected": true,
+      "failing_tests": 10,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:M4:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.12
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D1:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:D1:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.08
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L2:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:M5:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:M5:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.08
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D4:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L2:dimensionality",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:F2:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:F3:dimensionality",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L6:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L3:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "native",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:C2:real_time",
+      "detected": true,
+      "failing_tests": 10,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:C2:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.2
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ABC_HC.constraint_handling=penalty",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 11,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:ABC_HC.constraint_handling=penalty",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.85
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:SWO.variables=continuous",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SWO.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.65
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:GWO.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 8,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GWO.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.65
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:TLBO.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 8,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:TLBO.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.64
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:SSA.variables=continuous",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SSA.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.64
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ETO.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ETO.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:BBO.convergence=fast",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:BBO.convergence=fast",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.44
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:SCA.variables=continuous",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SCA.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.63
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:MOEAD.hybrid=True",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:HS.exploration=high",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:GBMO.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 8,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GBMO.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.63
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:ABC_HC.memory_footprint=low",
+      "detected": true,
+      "failing_tests": 12,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:ABC_HC.kind=approximate",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 3.7
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "knowledge",
+      "truth": "knowledge:HC.variables=continuous",
+      "detected": true,
+      "failing_tests": 15,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:HC.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 4.58
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.kind.approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.search.trajectory",
+      "detected": true,
+      "failing_tests": 175,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.search.trajectory",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 1.77
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.memory.uses",
+      "detected": true,
+      "failing_tests": 130,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.memory.uses",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 9.6
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.kind.exact",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:BNB.kind=exact",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge"
+      ],
+      "seconds": 0.2
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.hybrid.typed",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.mo.supports",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.vars.continuous",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.mo.typed",
+      "detected": true,
+      "failing_tests": 18,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.mo.typed",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 1.16
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.kind.legacy_catalogue",
+      "detected": true,
+      "failing_tests": 28,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.kind.legacy_catalogue",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.39
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.hybrid.inherit",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.search.population",
+      "detected": true,
+      "failing_tests": 451,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.search.population",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 42.83
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "adapter",
+      "truth": "adapter:mh.vars.discrete",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.unknown_adapt",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.unknown_adapt",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.noise_pop",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.comb_mem",
+      "detected": true,
+      "failing_tests": 151,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.comb_mem",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 45.86
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.explore_pop",
+      "detected": true,
+      "failing_tests": 424,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.explore_pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 78.5
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.explore_pop",
+      "detected": true,
+      "failing_tests": 15,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.explore_pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 3.01
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.rep_cont",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.comb_hybrid",
+      "detected": true,
+      "failing_tests": 6,
+      "n_diagnoses": 10,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "adapter:mh.hybrid.typed",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 3.08
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.so_mo",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.unknown_adapt",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_mem",
+      "detected": true,
+      "failing_tests": 21,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.dyn_mem",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 3.07
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.rep_mixed_d",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_mem",
+      "detected": true,
+      "failing_tests": 21,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.dyn_mem",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.93
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.time_traj",
+      "detected": true,
+      "failing_tests": 61,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.time_traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 3.54
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.explore_high",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.noise_pop",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.noise_pop",
+      "detected": true,
+      "failing_tests": 90,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.noise_pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 4.05
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.rep_disc",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.soft_ch",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "rule",
+      "truth": "rule:sh.explore_pop",
+      "detected": true,
+      "failing_tests": 15,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.explore_pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 1.06
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:D3:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L6:uncertainty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:S2:real_time",
+      "detected": true,
+      "failing_tests": 17,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:S2:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.26
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F4:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L4:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:K2:time_budget",
+      "detected": true,
+      "failing_tests": 9,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "input:K2:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.32
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F4:uncertainty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:R1:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:C5:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:D4:dynamicity",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:D4:dynamicity",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.49
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L3:objective",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "input:L3:dynamicity",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.52
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F2:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:M1:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:L4:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:R2:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:R2:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:M6:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:D4:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:M1:landscape",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:C1:real_time",
+      "detected": true,
+      "failing_tests": 17,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:C1:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.26
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "manual",
+      "layer": "input",
+      "truth": "input:F4:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.constraint_handling=feasibility",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:HS.variables=continuous",
+      "detected": true,
+      "failing_tests": 18,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:HS.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 2.13
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BAT.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:SA.search=trajectory",
+      "detected": true,
+      "failing_tests": 4,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SA.search=trajectory",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.19
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.variables=continuous",
+      "detected": true,
+      "failing_tests": 15,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:ACO.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 1.12
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_SA.constraint_handling=feasibility",
+      "detected": true,
+      "failing_tests": 17,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA_SA.constraint_handling=feasibility",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 1.12
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.exploration=high",
+      "detected": true,
+      "failing_tests": 23,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:ACO.exploration=high",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 1.74
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:GA.constraint_handling=feasibility",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.72
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:VNS.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:TS.adaptive_parameters=True",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BEES.constraint_handling=feasibility",
+      "detected": true,
+      "failing_tests": 7,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:BEES.constraint_handling=feasibility",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.34
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA.variables=continuous",
+      "detected": true,
+      "failing_tests": 16,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.67
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.hybrid=True",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_TS.variables=continuous",
+      "detected": true,
+      "failing_tests": 11,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA_TS.variables=continuous",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.86
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:EP.hybrid=True",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:FA.adaptive_parameters=True",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:BNB.variables=continuous",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GP.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_PSO.convergence=fast",
+      "detected": true,
+      "failing_tests": 19,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA_PSO.convergence=fast",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.21
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.ch.repair",
+      "detected": true,
+      "failing_tests": 32,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.ch.repair",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 1.68
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.convergence",
+      "detected": true,
+      "failing_tests": 39,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.convergence",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 1.61
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.kind.exact",
+      "detected": true,
+      "failing_tests": 6,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.kind.exact",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.15
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.ch.penalty",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.ch.penalty",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter",
+        "input"
+      ],
+      "seconds": 0.09
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.ch.feasibility",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.search.population",
+      "detected": true,
+      "failing_tests": 86,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.search.population",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 6.77
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.hybrid.typed",
+      "detected": true,
+      "failing_tests": 13,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:GA_PSO.hybrid=True",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge"
+      ],
+      "seconds": 0.23
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.memory.footprint",
+      "detected": true,
+      "failing_tests": 39,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.memory.footprint",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 1.37
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.vars.continuous",
+      "detected": true,
+      "failing_tests": 114,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.vars.continuous",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 2.61
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.vars.discrete",
+      "detected": true,
+      "failing_tests": 131,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:a2.vars.discrete",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 4.98
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.mo.typed",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.memory.augmented",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "adapter",
+      "truth": "adapter:a2.adaptive_params",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 3,
+      "top1": "input:F5:constraints",
+      "top1_layer": "input",
+      "layers_present": [
+        "adapter",
+        "input"
+      ],
+      "seconds": 0.09
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.comb_hybrid",
+      "detected": true,
+      "failing_tests": 70,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.comb_hybrid",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 2.57
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.hard_ch",
+      "detected": true,
+      "failing_tests": 141,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.hard_ch",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 5.85
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.large_lowmem",
+      "detected": true,
+      "failing_tests": 47,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.large_lowmem",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 1.71
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.unimodal_traj",
+      "detected": true,
+      "failing_tests": 4,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.unimodal_traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.19
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.so_mo",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.comb_mem",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_mem",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.hard_ch",
+      "detected": true,
+      "failing_tests": 141,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.hard_ch",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 5.76
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.time_fast",
+      "detected": true,
+      "failing_tests": 22,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.time_fast",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.69
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.so_mo",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.time_fast",
+      "detected": true,
+      "failing_tests": 23,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.time_fast",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.34
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.mo",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.time_fast",
+      "detected": true,
+      "failing_tests": 23,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.time_fast",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.45
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.unimodal_traj",
+      "detected": true,
+      "failing_tests": 4,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.unimodal_traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.07
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_pop",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.dyn_pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 0.21
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:R6:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:R1:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:K1:objective",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D3:dynamicity",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:D3:dynamicity",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.17
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:K3:real_time",
+      "detected": true,
+      "failing_tests": 7,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:K3:real_time",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.05
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:S3:scale",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 3,
+      "top1": "input:S3:constraints",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:L4:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:C2:dynamicity",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:C2:dynamicity",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.24
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:F1:eval_cost",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 9,
+      "truth_in_set": true,
+      "truth_rank": 3,
+      "top1": "rule:sh.expensive_fast",
+      "top1_layer": "rule",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.12
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:F2:eval_cost",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "rule:sh.expensive_fast",
+      "top1_layer": "rule",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:K6:real_time",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D4:dynamicity",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:D4:dynamicity",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:M2:constraints",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 15,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:M2:constraints",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.33
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:C4:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:C4:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:M6:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:D1:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:F1:solution",
+      "detected": true,
+      "failing_tests": 5,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:F1:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "llm",
+      "layer": "input",
+      "truth": "input:F1:uncertainty",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 5,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "input:F1:scale",
+      "top1_layer": "input",
+      "layers_present": [
+        "input",
+        "rule"
+      ],
+      "seconds": 0.1
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:AOA.adaptive_memory=True",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:AOA.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:RW.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:RW.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 2.31
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:PSO_TS.convergence=fast",
+      "detected": true,
+      "failing_tests": 12,
+      "n_diagnoses": 3,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:PSO_TS.convergence=fast",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 2.18
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:BAT.constraint_handling=feasibility",
+      "detected": true,
+      "failing_tests": 82,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:BAT.constraint_handling=feasibility",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 8.76
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:ACO.multiobjective=True",
+      "detected": true,
+      "failing_tests": 3,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:ACO.kind=approximate",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge"
+      ],
+      "seconds": 0.76
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:SA.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SA.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 2.23
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:ECO.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 82,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:ECO.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 8.94
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:FFO.memory_footprint=low",
+      "detected": true,
+      "failing_tests": 50,
+      "n_diagnoses": 8,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:FFO.memory_footprint=low",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 3.57
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:DE.variables=discrete",
+      "detected": true,
+      "failing_tests": 112,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:DE.variables=discrete",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 13.46
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:GWO.constraint_handling=penalty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_TS.exploration=high",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:GA_PSO.variables=discrete",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 4,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:GA_PSO.variables=discrete",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 0.63
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "knowledge",
+      "truth": "knowledge:SA.constraint_handling=repair",
+      "detected": true,
+      "failing_tests": 8,
+      "n_diagnoses": 6,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "knowledge:SA.constraint_handling=repair",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge",
+        "rule"
+      ],
+      "seconds": 2.19
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.kind.exact",
+      "detected": true,
+      "failing_tests": 2,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 2,
+      "top1": "knowledge:BNB.kind=exact",
+      "top1_layer": "knowledge",
+      "layers_present": [
+        "adapter",
+        "knowledge"
+      ],
+      "seconds": 0.31
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.memory.uses",
+      "detected": true,
+      "failing_tests": 21,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.memory.uses",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 0.55
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.kind.legacy_catalogue",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.mo.typed",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.mo.hybridization_value",
+      "detected": true,
+      "failing_tests": 18,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.mo.hybridization_value",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 1.28
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.search.population",
+      "detected": true,
+      "failing_tests": 328,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.search.population",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 29.73
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.hybrid.inherit",
+      "detected": true,
+      "failing_tests": 1205,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.hybrid.inherit",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 34.96
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.search.trajectory",
+      "detected": true,
+      "failing_tests": 281,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.search.trajectory",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 8.1
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.kind.approximate",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "adapter",
+      "truth": "adapter:mh.hybrid.typed",
+      "detected": true,
+      "failing_tests": 1070,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "adapter:mh.hybrid.typed",
+      "top1_layer": "adapter",
+      "layers_present": [
+        "adapter"
+      ],
+      "seconds": 19.26
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_mem",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.explore_pop",
+      "detected": true,
+      "failing_tests": 15,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.explore_pop",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 1.07
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.time_fast",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.explore_high",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.explore_high",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_pop",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.comb_mem",
+      "detected": true,
+      "failing_tests": 21,
+      "n_diagnoses": 2,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.comb_mem",
+      "top1_layer": "rule",
+      "layers_present": [
+        "adapter",
+        "rule"
+      ],
+      "seconds": 0.56
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.unimodal_traj",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.rep_cont",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.large_lowmem",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.rep_disc",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.rep_mixed_c",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.expensive_fast",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.noise_pop",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.dyn_pop",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.explore_high",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.comb_hybrid",
+      "detected": true,
+      "failing_tests": 1076,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.comb_hybrid",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 20.03
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.unimodal_traj",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.rep_disc",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "rule",
+      "truth": "rule:sh.time_traj",
+      "detected": true,
+      "failing_tests": 177,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "rule:sh.time_traj",
+      "top1_layer": "rule",
+      "layers_present": [
+        "rule"
+      ],
+      "seconds": 7.74
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D6:dimensionality",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:S4:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:C3:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:M5:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:S5:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:S2:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D2:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:R2:landscape",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D1:uncertainty",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L1:solution",
+      "detected": true,
+      "failing_tests": 1,
+      "n_diagnoses": 1,
+      "truth_in_set": true,
+      "truth_rank": 1,
+      "top1": "input:L1:solution",
+      "top1_layer": "input",
+      "layers_present": [
+        "input"
+      ],
+      "seconds": 0.11
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:C3:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:D3:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:M1:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:R5:variables",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:L5:eval_cost",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:S5:scale",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:S5:dynamicity",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:K6:constraints",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:C5:time_budget",
+      "detected": false
+    },
+    {
+      "ruleset": "shared",
+      "ontology": "hybrid",
+      "layer": "input",
+      "truth": "input:F4:dynamicity",
+      "detected": false
+    }
+  ]
+}

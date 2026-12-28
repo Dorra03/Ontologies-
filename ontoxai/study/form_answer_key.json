@@ -1,0 +1,672 @@
+[
+ {
+  "problem": "C3",
+  "algorithm": "GA",
+  "provisional": "W"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "ACO_GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "GA_PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "C3",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "ACO_GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "GA_TS",
+  "provisional": "R"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "GA_PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "GA_SA",
+  "provisional": "R"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "C2",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "ABC_HC",
+  "provisional": "A"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "ACO",
+  "provisional": "W"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "GA_PSO",
+  "provisional": "A"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "ACO_GA",
+  "provisional": "W"
+ },
+ {
+  "problem": "K4",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "DE",
+  "provisional": "R"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "ACO",
+  "provisional": "W"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "ILS",
+  "provisional": "W"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "K1",
+  "algorithm": "ABC_HC",
+  "provisional": "A"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "SA",
+  "provisional": "A"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "GA_SA",
+  "provisional": "W"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "BAT",
+  "provisional": "W"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "HC",
+  "provisional": "R"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "GDA",
+  "provisional": "W"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "GLS",
+  "provisional": "W"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "ILS",
+  "provisional": "W"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "GA_TS",
+  "provisional": "W"
+ },
+ {
+  "problem": "F1",
+  "algorithm": "ABC_HC",
+  "provisional": "A"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "GA_TS",
+  "provisional": "W"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "ACO",
+  "provisional": "W"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "ABC",
+  "provisional": "A"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "DE",
+  "provisional": "A"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "PSO",
+  "provisional": "A"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "ABC_HC",
+  "provisional": "A"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "GA_SA",
+  "provisional": "W"
+ },
+ {
+  "problem": "F5",
+  "algorithm": "ILS",
+  "provisional": "W"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "ABC_HC",
+  "provisional": "A"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "BAT",
+  "provisional": "W"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "DE",
+  "provisional": "R"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "ES",
+  "provisional": "A"
+ },
+ {
+  "problem": "D1",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "GA_SA",
+  "provisional": "A"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "GA_TS",
+  "provisional": "A"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "HS",
+  "provisional": "W"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "ACO",
+  "provisional": "R"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "D3",
+  "algorithm": "ABC_HC",
+  "provisional": "A"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "ACO",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "BAT",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "FA",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "L5",
+  "algorithm": "DE",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "BAT",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "ACO",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "DE",
+  "provisional": "R"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "PSO",
+  "provisional": "A"
+ },
+ {
+  "problem": "L1",
+  "algorithm": "GA",
+  "provisional": "W"
+ },
+ {
+  "problem": "M5",
+  "algorithm": "SPEA2",
+  "provisional": "A"
+ },
+ {
+  "problem": "M5",
+  "algorithm": "NSGA2",
+  "provisional": "R"
+ },
+ {
+  "problem": "M5",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "M5",
+  "algorithm": "MOEAD",
+  "provisional": "A"
+ },
+ {
+  "problem": "M5",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "M5",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "M2",
+  "algorithm": "MOEAD",
+  "provisional": "R"
+ },
+ {
+  "problem": "M2",
+  "algorithm": "NSGA2",
+  "provisional": "R"
+ },
+ {
+  "problem": "M2",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "M2",
+  "algorithm": "ACO",
+  "provisional": "W"
+ },
+ {
+  "problem": "M2",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "M2",
+  "algorithm": "SPEA2",
+  "provisional": "R"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "ACO_GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "GA_TS",
+  "provisional": "R"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "GA_SA",
+  "provisional": "R"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "GA_PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "R1",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "ACO_GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "GA_PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "HS",
+  "provisional": "W"
+ },
+ {
+  "problem": "R6",
+  "algorithm": "GA",
+  "provisional": "A"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "ILS",
+  "provisional": "A"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "S4",
+  "algorithm": "CS",
+  "provisional": "W"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "ACMO",
+  "provisional": "W"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "ABC",
+  "provisional": "W"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "ACO_GA",
+  "provisional": "R"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "ABC_HC",
+  "provisional": "W"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "ACO",
+  "provisional": "A"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "GA_PSO",
+  "provisional": "W"
+ },
+ {
+  "problem": "S6",
+  "algorithm": "CS",
+  "provisional": "W"
+ }
+]
