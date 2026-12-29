@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metaheuristic advisor</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1d1d1b; --muted:#6b6a64; --line:#e2e0d8;
+  --accent:#1f5f8b; --accent-soft:#e6eff6; --high:#2f7a3d; --med:#a86b00; --low:#9a3b2e;
+  --stated:#2f7a3d; --inferred:#6b5bb5; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 28px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:650}
+header p{margin:0;color:var(--muted);font-size:13.5px}
+main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding:20px 28px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:14px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:600}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:3px}
+textarea,select,input{font:inherit;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,select:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{white-space:nowrap;font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:7px 13px;cursor:pointer;font-weight:550}
+button.ghost{background:#fff;color:var(--accent)}
+button:disabled{opacity:.55;cursor:progress}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.warn{color:var(--low)}
+.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.pick{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.pick .name{font-size:28px;font-weight:700;line-height:1.15}
+.pick .full{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:99px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.04em}
+.c-high{color:var(--high)} .c-medium{color:var(--med)} .c-low{color:var(--low)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:1150px){.cols{grid-template-columns:1fr}}
+.onto h3{font-size:15px;margin:0 0 2px}
+.onto .meta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+ol.top{margin:0;padding:0;list-style:none}
+ol.top li{border-top:1px solid var(--line);padding:7px 0}
+ol.top li:first-child{border-top:0}
+.alg{font-weight:650}
+.score{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary .chev{display:inline-block;transition:transform .15s;color:var(--muted);width:12px}
+details[open] summary .chev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){details summary .chev{transition:none}}
+.reason{margin:6px 0 0 14px;font-size:13.5px}
+.reason .w{font-family:var(--mono);font-size:12.5px;display:inline-block;min-width:28px}
+.reason .fact{display:block;margin-left:28px}
+.tag{font-size:11px;font-weight:650;padding:0 6px;border-radius:4px;margin-left:4px;vertical-align:1px}
+.tag.stated{background:#e7f2e9;color:var(--stated)} .tag.inferred{background:#eeebf8;color:var(--inferred)}
+.tag.decisive{background:var(--accent-soft);color:var(--accent)}
+.triples{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:3px 0 0 28px;white-space:pre-wrap;word-break:break-all}
+.per{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media (max-width:1150px){.per{grid-template-columns:1fr}}
+.per > div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.per h4{margin:0 0 4px;font-size:13.5px}
+.fix{font-size:13.5px;margin:4px 0}
+.fix .layer{font-size:11px;font-weight:650;text-transform:uppercase;color:var(--accent);margin-right:5px}
+table.alts{width:100%;border-collapse:collapse;font-size:14px}
+table.alts td,table.alts th{padding:6px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.alts th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
+.bar{display:inline-block;height:7px;border-radius:4px;background:var(--accent);vertical-align:middle}
+.empty{color:var(--muted);padding:30px 4px;text-align:center}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.stack > * + *{margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Metaheuristic advisor</h1>
+  <p>One recommendation from three ontologies (manual, LLM-generated, hybrid), each step traced to the ontology facts behind it.</p>
+</header>
+<main>
+  <section class="stack">
+    <div class="card">
+      <h2>1 · Describe your problem</h2>
+      <label for="text">In your own words</label>
+      <textarea id="text" placeholder="e.g. I need to schedule 100 jobs on 10 machines, with hard deadlines, and get a good plan within two minutes."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="parse" class="ghost" type="button">Read description</button>
+        <span id="parseNote" class="note" role="status"></span>
+      </div>
+      <hr class="sep">
+      <label for="example">…or start from a benchmark problem</label>
+      <select id="example"><option value="">Choose an example</option></select>
+    </div>
+    <div class="card">
+      <h2>2 · Constraints</h2>
+      <div id="g_Constraints" class="grid2"></div>
+    </div>
+    <div class="card">
+      <h2>3 · Problem parameters</h2>
+      <div id="g_Problem parameters" class="grid2"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="go" type="button">Recommend</button>
+        <span id="goNote" class="note" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" id="out" aria-live="polite">
+    <div class="card empty">Describe a problem and press <b>Recommend</b>.</div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let META = null;
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+function profile(){
+  const p = {};
+  for(const d of Object.keys(META.dimensions)) p[d] = $("#d_"+d).value;
+  return p;
+}
+function setProfile(p){ for(const [d,v] of Object.entries(p)) { const el = $("#d_"+d); if(el) el.value = String(v); } }
+
+async function init(){
+  META = await api("/api/meta");
+  for(const [grp, ds] of Object.entries(META.groups)){
+    const box = document.getElementById("g_" + grp);
+    for(const d of ds){
+      const vals = META.dimensions[d];
+      const w = document.createElement("div");
+      w.innerHTML = `<label for="d_${d}">${esc(META.dimension_text[d] || d)}</label>
+        <select id="d_${d}">${vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select>`;
+      box.appendChild(w);
+    }
+  }
+  const ex = $("#example");
+  for(const e of META.examples){
+    const o = document.createElement("option"); o.value = e.id; o.textContent = `${e.id} · ${e.name}`; ex.appendChild(o);
+  }
+  ex.onchange = () => {
+    const e = META.examples.find(x => x.id === ex.value); if(!e) return;
+    $("#text").value = e.description; setProfile(e.profile); $("#parseNote").textContent = "Profile from the benchmark.";
+  };
+}
+
+$("#parse").onclick = async () => {
+  const t = $("#text").value.trim(); if(!t) return;
+  const b = $("#parse"); b.disabled = true; $("#parseNote").innerHTML = '<span class="spinner"></span> Reading with the local language model…';
+  try{
+    const r = await api("/api/parse", {text:t});
+    if(r.error){ $("#parseNote").innerHTML = `<span class="warn">${esc(r.error)}</span>`; return; }
+    setProfile(r.profile);
+    $("#parseNote").innerHTML = r.unparsed.length
+      ? `<span class="warn">Check these, they were not clear in the text: ${r.unparsed.map(d => esc(META.dimension_text[d]||d)).join(", ")}.</span>`
+      : "Profile filled in. Check it before recommending.";
+  }catch(e){ $("#parseNote").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+  finally{ b.disabled = false; }
+};
+
+function reasonsHTML(w){
+  if(!w || !w.reasons) return "";
+  if(w.status === "excluded") return `<div class="reason">Excluded by: ${w.failed_gates.map(esc).join("; ")}</div>`;
+  if(!w.reasons.length) return `<div class="reason note">No rule raised its score; it is here only through a tie.</div>`;
+  return w.reasons.map(r => `<div class="reason">
+      <span class="w">${r.weight > 0 ? "+" : ""}${r.weight}</span>${esc(r.rule)}
+      <span class="fact">→ ${esc(r.fact)}<span class="tag ${r.inferred ? "inferred" : "stated"}">${r.inferred ? "inferred" : "stated"}</span>${r.decisive ? '<span class="tag decisive">decisive</span>' : ""}</span>
+      ${r.triples.length ? `<div class="triples">${r.triples.map(esc).join("\n")}</div>` : ""}
+    </div>`).join("");
+}
+
+function fixesHTML(fixes, note){
+  let h = (fixes || []).map(f => `<div class="fix"><span class="layer">${esc(f.layer)}</span>It would support it ${esc(f.text)}.</div>`).join("");
+  if(note) h += `<div class="fix note">${esc(note)}</div>`;
+  return h || '<div class="fix note">No small change found.</div>';
+}
+
+function render(r){
+  const out = $("#out"); const pk = r.pick;
+  if(!pk){ out.innerHTML = '<div class="card empty">No algorithm is suitable under these conditions.</div>'; return; }
+  const ontos = META.ontologies;
+  const per = Object.entries(pk.per_ontology).map(([o,v]) => `<div>
+      <h4>${esc(ontos[o])}</h4>
+      ${v.supports ? `<div class="note">Supports it${v.why.rank ? ` (rank ${v.why.rank[0]}${v.why.rank[1] !== v.why.rank[0] ? "–"+v.why.rank[1] : ""})` : ""}</div>${reasonsHTML(v.why)}`
+                   : (v.note ? `<div class="note">${esc(v.note)}</div>` : `<div class="note">Does not rank it top 5.</div>${fixesHTML(v.fixes)}`)}
+    </div>`).join("");
+  const contrast = pk.contrast ? `<p class="note" style="margin-top:12px">Why ${esc(pk.alg)} rather than ${esc(pk.contrast.rival_label || pk.contrast.rival)}: ${pk.contrast.rules.map(x => `${esc(x.rule)} (${x.pick > x.rival ? "favours "+esc(pk.alg) : "favours "+esc(pk.contrast.rival)})`).join("; ")}.</p>` : "";
+  const supp = it => Object.entries(it.support).map(([o,p]) => `${esc(ontos[o].split(" ")[0])} ${Math.round(p*100)}%`).join(" · ");
+  const alts = r.items.slice(1, 7).map(it => `<tr>
+      <td><span class="alg">${esc(it.alg)}</span><br><span class="note">${esc(it.label)}</span></td>
+      <td><span class="badge c-${it.confidence}">${it.confidence}</span></td>
+      <td class="note">${supp(it)}</td>
+      <td><button class="ghost" type="button" data-wn="${esc(it.alg)}">Why not?</button></td></tr>`).join("");
+  const changes = r.if_changes.length ? `<ul style="margin:6px 0 0;padding-left:18px">${r.if_changes.map(c => `<li>${esc(c.condition)}: <b>${esc(c.pick)}</b> (${esc(c.label)})</li>`).join("")}</ul>` : '<p class="note">The recommendation does not change under the usual alternatives.</p>';
+  const cols = Object.entries(r.per_ontology).map(([o,v]) => `<div class="onto">
+      <h3>${esc(v.name)}</h3>
+      <div class="meta">${v.catalogue} algorithms · ${v.decisive} of 5 decided${v.tie ? ` · ${v.tie}-way tie at the cut-off, order arbitrary` : ""}</div>
+      <ol class="top">${v.top.map((t,i) => `<li><details><summary><span class="chev">›</span> <span class="alg">${i+1}. ${esc(t.alg)}</span> <span class="note">${esc(t.label)}</span> <span class="score">score ${t.score}</span></summary>${reasonsHTML(t.why)}</details></li>`).join("")}</ol>
+    </div>`).join("");
+  const algOpts = META.algorithms.map(a => `<option value="${esc(a.id)}">${esc(a.id)} · ${esc(a.label)}</option>`).join("");
+  out.innerHTML = `
+    <div class="card">
+      <h2>Recommendation</h2>
+      <div class="pick">
+        <div><div class="name">${esc(pk.alg)}</div><div class="full">${esc(pk.label)}</div></div>
+        <div><span class="badge c-${pk.confidence}">${pk.confidence} confidence</span>
+          <p class="note" style="max-width:520px">Ranked first by combining the three ontologies' top-5 lists. Confidence is high when two or more ontologies place it in their top 5 for certain, not merely through a tie.</p></div>
+      </div>
+      <div class="per">${per}</div>
+      ${contrast}
+    </div>
+    <div class="card">
+      <h2>Parameters to set for ${esc(pk.alg)}</h2>${paramsHTML(pk.parameters)}
+    </div>
+    <div class="card">
+      <h2>If your situation changes</h2>${changes}
+    </div>
+    <div class="card">
+      <h2>Alternatives</h2>
+      <table class="alts"><thead><tr><th>Algorithm</th><th>Confidence</th><th>Support per ontology (chance of top 5)</th><th></th></tr></thead><tbody>${alts}</tbody></table>
+      <hr class="sep">
+      <div class="row"><label for="wnAlg" style="margin:0">Why is this not recommended?</label>
+        <select id="wnAlg" style="max-width:320px">${algOpts}</select>
+        <button class="ghost" type="button" id="wnGo">Explain</button></div>
+      <div id="wnOut"></div>
+    </div>
+    <div class="card">
+      <h2>What each ontology says (shared rules)</h2>
+      <div class="cols">${cols}</div>
+    </div>
+    <div class="card">
+      <h2>Each ontology's own recommender, as built</h2>
+      <p class="note">The SPARQL recommender shipped with each ontology, reproduced exactly. Its scores take few values, so its top 5 is usually one order of a large tie; items not guaranteed in the top 5 are marked.</p>
+      <div class="cols">${nativeHTML(r.native)}</div>
+    </div>`;
+  out.querySelectorAll("[data-wn]").forEach(b => b.onclick = () => { $("#wnAlg").value = b.dataset.wn; whyNot(); });
+  $("#wnGo").onclick = whyNot;
+}
+
+function paramsHTML(pr){
+  if(!pr || pr.empty) return '<p class="note">None of the three ontologies states parameters for this algorithm. Use the defaults of your implementation and tune them.</p>';
+  const rows = pr.rows.map(r => `<tr><td>${esc(r.name)}${r.family_only ? ' <span class="tag inferred">family-level</span>' : ""}</td>
+      <td>${Object.keys(r.values).length ? Object.entries(r.values).map(([o,v]) => `<b>${esc(v)}</b> <span class="note">(${esc(o)})</span>`).join("<br>") : '<span class="note">no value stated</span>'}</td>
+      <td class="note">${r.named_by.map(esc).join(", ")}</td></tr>`).join("");
+  let extra = "";
+  for(const [o, d] of Object.entries(pr.detail)){
+    for(const p of d.preferences) extra += `<p class="note"><b>${esc(o)}</b>: preference “${esc(p.name)}”: ${esc(p.preferred)} (confidence ${esc(p.confidence)}). ${esc(p.justification)} Source: ${esc(p.source)}.</p>`;
+    if(d.control.length) extra += `<p class="note"><b>${esc(o)}</b>: parameter control: ${d.control.map(esc).join(", ")}.</p>`;
+  }
+  const prov = Object.entries(pr.detail).filter(([o,d]) => d.parameters.length).map(([o,d]) => `<div><h4>${esc(o)}</h4>${d.parameters.map(p => `<div class="reason">${esc(p.name)} <span class="note">· ${esc(p.level)}${p.value !== null ? " · value " + esc(p.value) : ""}</span>${p.interpretive ? '<span class="tag inferred">interpretive</span>' : '<span class="tag stated">stated</span>'}<div class="triples">${p.triples.map(esc).join("\n")}</div></div>`).join("")}</div>`).join("");
+  return `${pr.has_values ? "" : '<p class="note">The ontologies name these parameters but give no values; only names are shown.</p>'}
+    <table class="alts"><thead><tr><th>Parameter</th><th>Value stated</th><th>Named by</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="note">Family-level: the ontology attaches the parameter to the algorithm's inspiration family, not to the algorithm itself.</p>${extra}
+    <details style="margin-top:8px"><summary><span class="chev">›</span> Where each parameter comes from</summary><div class="per">${prov}</div></details>`;
+}
+
+function nativeHTML(nat){
+  return Object.values(nat).map(v => `<div class="onto"><h3>${esc(v.name)}</h3>
+    <ol class="top">${v.top.map((t,i) => `<li><details><summary><span class="chev">›</span> <span class="alg">${i+1}. ${esc(t.alg)}</span> <span class="note">${esc(t.label)}</span> <span class="score">score ${t.score}${t.guaranteed ? "" : " · tie"}</span></summary>${reasonsHTML(t.why)}</details></li>`).join("") || '<li class="note">No candidate.</li>'}</ol></div>`).join("");
+}
+
+async function whyNot(){
+  const alg = $("#wnAlg").value, box = $("#wnOut");
+  box.innerHTML = '<p class="note"><span class="spinner"></span> Searching for the smallest change, checked by re-running the recommender…</p>';
+  try{
+    const r = await api("/api/whynot", {profile:profile(), text:$("#text").value, alg});
+    box.innerHTML = `<div class="per">${Object.values(r.per_ontology).map(v => `<div><h4>${esc(v.name)}</h4>${v.fixes ? fixesHTML(v.fixes, v.note) : `<div class="note">${esc(v.note)}</div>`}</div>`).join("")}</div>`;
+  }catch(e){ box.innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
+}
+
+$("#go").onclick = async () => {
+  const b = $("#go"); b.disabled = true; $("#goNote").innerHTML = '<span class="spinner"></span> Running three ontologies…';
+  try{ render(await api("/api/recommend", {profile:profile(), text:$("#text").value})); $("#goNote").textContent = ""; }
+  catch(e){ $("#goNote").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+  finally{ b.disabled = false; }
+};
+
+async function boot(){
+  await init();
+  const q = new URLSearchParams(location.search).get("example");
+  if(q && META.examples.some(e => e.id === q)){ const ex = $("#example"); ex.value = q; ex.onchange(); $("#go").click(); }
+}
+boot().catch(e => { $("#out").innerHTML = `<div class="card warn">Could not reach the tool: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+{
+  "summary": {
+    "coverage": {
+      "manual": {
+        "catalogue": 70,
+        "with_algorithm_params": 7,
+        "with_family_params": 44,
+        "with_values": 0,
+        "with_preferences": 1,
+        "with_control": 0,
+        "any": 44
+      },
+      "llm": {
+        "catalogue": 23,
+        "with_algorithm_params": 4,
+        "with_family_params": 0,
+        "with_values": 4,
+        "with_preferences": 0,
+        "with_control": 3,
+        "any": 4
+      },
+      "hybrid": {
+        "catalogue": 70,
+        "with_algorithm_params": 7,
+        "with_family_params": 44,
+        "with_values": 0,
+        "with_preferences": 1,
+        "with_control": 0,
+        "any": 44
+      },
+      "unmatched_family_literals": [
+        "Chemistry Based"
+      ]
+    },
+    "n_picks": 48,
+    "picks_any_param": 20,
+    "picks_algorithm_param": 8,
+    "picks_with_value": 8,
+    "distinct_picks": 11
+  },
+  "picks": {
+    "C1": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "C2": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "C3": {
+      "pick": "ACO",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "C4": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "C5": {
+      "pick": "BNB",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "C6": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "S1": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "S2": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "S3": {
+      "pick": "TS",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "S4": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "S5": {
+      "pick": "ACO",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "S6": {
+      "pick": "ACO",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "R1": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "R2": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "R3": {
+      "pick": "BNB",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "R4": {
+      "pick": "TS",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "R5": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "R6": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "F1": {
+      "pick": "ILS",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "F2": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "F3": {
+      "pick": "ILS",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "F4": {
+      "pick": "DE",
+      "named": 5,
+      "algorithm_level": 1,
+      "with_value": 1
+    },
+    "F5": {
+      "pick": "DE",
+      "named": 5,
+      "algorithm_level": 1,
+      "with_value": 1
+    },
+    "F6": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "M1": {
+      "pick": "MOEAD",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "M2": {
+      "pick": "MOEAD",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "M3": {
+      "pick": "MOEAD",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "M4": {
+      "pick": "MOEAD",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "M5": {
+      "pick": "MOEAD",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "M6": {
+      "pick": "MOEAD",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "K1": {
+      "pick": "GA",
+      "named": 9,
+      "algorithm_level": 5,
+      "with_value": 3
+    },
+    "K2": {
+      "pick": "GA",
+      "named": 9,
+      "algorithm_level": 5,
+      "with_value": 3
+    },
+    "K3": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "K4": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "K5": {
+      "pick": "GA",
+      "named": 9,
+      "algorithm_level": 5,
+      "with_value": 3
+    },
+    "K6": {
+      "pick": "DE",
+      "named": 5,
+      "algorithm_level": 1,
+      "with_value": 1
+    },
+    "D1": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "D2": {
+      "pick": "GA_TS",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "D3": {
+      "pick": "GA_TS",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "D4": {
+      "pick": "ABC_HC",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "D5": {
+      "pick": "DE",
+      "named": 5,
+      "algorithm_level": 1,
+      "with_value": 1
+    },
+    "D6": {
+      "pick": "DE",
+      "named": 5,
+      "algorithm_level": 1,
+      "with_value": 1
+    },
+    "L1": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "L2": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "L3": {
+      "pick": "GA_PSO",
+      "named": 0,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "L4": {
+      "pick": "ACO",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "L5": {
+      "pick": "CS",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    },
+    "L6": {
+      "pick": "ACO",
+      "named": 4,
+      "algorithm_level": 0,
+      "with_value": 0
+    }
+  }
+}

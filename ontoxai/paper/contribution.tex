@@ -1,0 +1,172 @@
+% ---------------------------------------------------------------------------
+% Contribution section: explainable recommendation over the three ontologies.
+% Drop-in file for the main paper:  \input{contribution}
+% Needs: amsmath, booktabs, graphicx, natbib, enumitem; figure figures/tool.png;
+% citation keys from references.bib.  Every number below is produced by the
+% ontoxai package (results/final.json, explanations.json, faults.json,
+% parameters.json) and can be regenerated with paper/make_tables.py.
+% Rename the three ontologies here to match the main paper.
+% ---------------------------------------------------------------------------
+\providecommand{\OntMan}{\textsc{Manual}}
+\providecommand{\OntLLM}{\textsc{LLM}}
+\providecommand{\OntHyb}{\textsc{Hybrid}}
+
+\section{Explainable recommendation over the three ontologies}\label{sec:xai}
+
+The three ontologies serve one goal: given an optimisation problem, recommend the
+metaheuristic to use. A practitioner who queries all three receives three top-5 lists. This
+section adds the final step. Each result is explained down to the RDF triples behind it, and
+the three lists are turned into one recommendation with a confidence level and the parameter
+settings the ontologies state for the chosen algorithm. The layer reads the ontologies and
+never modifies them; a SHA-256 check over every ontology and query file guards this.
+
+\subsection{From the problem to ontology facts}\label{sec:xai-input}
+A problem is given by a short description, its \emph{constraints} (constraint type, exact or
+approximate solution, time budget, real-time decisions) and its \emph{parameters} (variable
+type, number of objectives, dimensionality, instance size, landscape, dynamics, uncertainty,
+evaluation cost). An optional LLM parser fills these twelve fields from the description, and
+the user confirms them before recommending.
+
+Each ontology describes algorithms in its own vocabulary. A declared adapter maps that
+vocabulary to a common set of algorithm features, for example
+\texttt{mh:usesMemory "true"} or \texttt{a2:hasSearchBehavior a2:TrajectoryBased} to
+\emph{uses memory} and \emph{trajectory search}. Every feature value keeps its provenance: the
+asserted triple, or the subclass chain through which it is inferred, and the adapter entry
+that read it.
+
+Each ontology's SPARQL query filters candidates on exact or approximate solution and ranks them
+on two criteria, search type and memory use, so
+many candidates share a score. To rank them finely, the layer also applies one common rule set
+to every ontology. It has two gates, which exclude candidates (\emph{a proven optimum requires
+an exact method}, and its converse), and 21 scoring rules, each taken from the metaheuristics
+literature \citep{talbi2009,blum2003}. Together they cover all twelve fields, and they were
+frozen before evaluation. Because the rules are the same for all three ontologies, each ontology's
+knowledge is the only thing that changes between their lists. The output of each ontology's
+own query is reproduced exactly and explained in the same way, so the user sees both.
+
+\subsection{Explanations}\label{sec:xai-explain}
+Ranked lists contain ties, so every explanation is about a \emph{rank condition}: whether an
+algorithm is \emph{guaranteed} in the top $k$ (in every order of the tied candidates) or only
+\emph{possible}. Four kinds of explanation are produced.
+\begin{description}
+\item[Why.] The rule contributions that place the algorithm in the top 5, each traced to its
+  feature values and their triples. A fact is \emph{decisive} if removing it drops the
+  algorithm from the guaranteed top 5. Each fact is tagged as stated, inferred through
+  subclass reasoning, or interpretive (read through an adapter entry that involves a modelling
+  choice), so the user can see how much of an explanation rests on inference.
+\item[Why not.] For an algorithm outside the top 5, the smallest set of changes that would
+  bring it in: facts to add or remove in the ontology, adapter entries, rules, or problem
+  fields. This follows test-case-driven diagnosis of knowledge bases
+  \citep{reiter1987,felfernig2004} and gives the contrastive answer users ask for
+  \citep{miller2019}, in the spirit of why-not answering for queries \citep{wang2019anna}.
+\item[What if.] The recommendation under a changed problem, for example a tighter time budget,
+  a proven optimum, or several objectives.
+\item[Contrast.] Why the pick is ranked above the runner-up, rule by rule.
+\end{description}
+Every why-not and what-if answer is checked by re-running the full pipeline with the proposed
+change, so no answer is reported that the system does not actually produce.
+
+\paragraph{Diagnosis of a wrong recommendation.} When a recommendation contradicts a reference
+judgement, the same machinery locates the cause. Each failing problem is a test case, and the
+diagnoser searches for the smallest change, in one of four layers (ontology knowledge, adapter,
+rules, problem input), that makes all test cases pass. Candidates are ranked by parsimony.
+The result points the ontology engineer to a named triple, mapping entry or rule.
+
+\subsection{One recommendation}\label{sec:xai-final}
+Let $\pi_o(a)$ be the probability that ontology $o$ places algorithm $a$ in its top 5,
+computed exactly over all orders of tied candidates. The recommendation ranks algorithms by
+\[ S(a) = \sum_{o\in\{\text{\OntMan},\,\text{\OntLLM},\,\text{\OntHyb}\}} \pi_o(a), \]
+breaking ties by the mean normalised score across the ontologies. The rule has no fitted
+parameters. An ontology whose top 5 is undecided spreads $\pi_o$ over many candidates and so
+weighs little, without any special case. Confidence is \emph{high} when the pick is guaranteed
+in the top 5 of at least two ontologies, \emph{medium} when it is guaranteed in one or possible
+in two, and \emph{low} otherwise.
+
+The answer comes with its explanations: why each supporting ontology ranks the pick high, the
+smallest change that would make each other ontology agree, the contrast with the runner-up,
+and how the pick changes under common changes of circumstance.
+
+\paragraph{Parameter guidance.} The layer then reads what the ontologies state about the
+chosen algorithm's parameters, with the triples behind them. These are algorithm-specific
+parameters (\texttt{algorithmParameterOf}), parameters of the algorithm's inspiration family
+(\texttt{familyParameterOf}), recorded preferences (\texttt{Parameter\_Preference} with its
+level, justification and source), stated values (\texttt{parameterValue}, for example a GA
+mutation rate of 0.01) and parameter-control requirements (adaptive control or tuning).
+Values are shown only where an ontology states them; otherwise the tool lists the parameters
+to set and says no value is given.
+
+\subsection{Evaluation}\label{sec:xai-eval}
+We use the 48-problem benchmark (8 families of 6) with reference labels (relevant, acceptable, weak,
+inappropriate) written before the rules were fixed. An annotation form for domain experts is
+prepared. Statistics treat the family as the unit where stated (exact sign-flip test over the
+8 families).
+
+\begin{table}[t]\centering\small
+\caption{Recommendation and explanation results on the 48-problem benchmark.}\label{tab:xai}
+\begin{tabular}{lr}
+\toprule
+\multicolumn{2}{l}{\emph{One recommendation}}\\
+nDCG@5 of the combined list & 0.570\\
+\quad CombSUM score fusion of the three ontologies & 0.478\\
+\quad weights chosen by leave-one-family-out cross-validation & 0.548\\
+Pick relevant or acceptable & 0.67\\
+Pick inappropriate & 0.00\\
+High-confidence items relevant or acceptable ($n=25$) & 0.88\\
+Medium-confidence items relevant or acceptable ($n=209$) & 0.58\\
+\midrule
+\multicolumn{2}{l}{\emph{Explanations} (three ontologies; both rankings unless marked)}\\
+Why-explanations with complete triple provenance ($n=370$) & 1.00\\
+Removing the decisive facts removes the item from the top 5 & 0.96\\
+Decisive facts per explanation (common rules) & 1.1--3.4\\
+Why-not questions answered by knowledge edits (common rules) & 0.79--1.00\\
+Edits per why-not answer (common rules) & 1.1--1.4\\
+Time: why / why-not & $<$1\,ms / $<$0.5\,s\\
+\midrule
+\multicolumn{2}{l}{\emph{Diagnosis} (planted single faults that change an output, $n=160$)}\\
+True fault among the diagnoses & 1.00\\
+True fault ranked first / in the top 3 & 0.87 / 1.00\\
+Correct layer ranked first & 0.94\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Recommendation.} The combined list reaches nDCG@5 0.570
+(Table~\ref{tab:xai}). It outperforms CombSUM fusion of the three ontologies' normalised scores
+(+0.092; $p<0.001$ over problems, $p=0.016$ over families): counting top-5 support is more
+informative than adding scores that contain many ties. Weights tuned by leave-one-family-out
+cross-validation do not improve on the equal weights ($p=0.068$), so the parameter-free rule
+is sufficient. The single pick is relevant or acceptable for two thirds of the problems and
+inappropriate for none. The confidence level is informative: 88\% of high-confidence items
+are relevant or acceptable, against 58\% of medium-confidence items.
+
+\paragraph{Explanations.} All 370 why-explanations, over both rankings and the three
+ontologies, trace every decisive fact to triples. Their decisive facts are also necessary:
+removing them takes the item out of the guaranteed top 5 in 96\% of cases. Under the common
+rules, explanations are short, at 1.1 to 3.4 decisive facts, and knowledge edits alone answer
+79--100\% of why-not questions, with 1.1 to 1.4 changes on average. Explanations are computed in under a millisecond, why-not answers in under half a
+second.
+
+\paragraph{Diagnosis.} We planted 401 single faults across the four layers and the three
+ontologies; 160 changed an output and are thus visible to any output-based method. For every
+one of them the true fault was among the diagnoses. It was ranked first in 87\% of cases and
+within the first three in all, and the first-ranked diagnosis named the correct layer in 94\%.
+
+\paragraph{Parameter guidance.} Over the 48 problems the combination makes 11 distinct picks.
+For 20 of them the ontologies name parameters to set, and for 8 they state values. When no
+parameter is stated, the tool says so rather than suggesting values.
+
+\subsection{Tool}\label{sec:xai-tool}
+The pipeline runs as a local web page and a command-line tool (Fig.~\ref{fig:tool}). The user
+describes the problem, sets its constraints and parameters (or lets the parser fill them), and
+receives the recommendation with its confidence and parameters to set. The page also shows
+each ontology's reasons with the triples behind them, the pick under changed circumstances,
+alternatives with their support in each ontology, each ontology's own query result with its
+explanation, and a why-not answer for any algorithm on request.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/tool.png}
+\caption{The tool on a large job-shop problem with a two-minute deadline. Left: description,
+constraints and problem parameters. Right: tabu search, recommended with high confidence; the
+reasons from each ontology with their triples; parameter guidance; the pick under changed
+circumstances; and alternatives with why-not.}\label{fig:tool}
+\end{figure}
